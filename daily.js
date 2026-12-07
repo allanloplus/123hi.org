@@ -1,4 +1,6 @@
 /* 今日資安 3 分鐘：各版首頁共用的每日卡片（頁面放 <div id="daily"></div> 並載入本檔）。
+   ・本檔會在頁面最上方（首頁風格切換列下方）畫一條金色橫條 #dailyBar，並把 #daily 搬到橫條正下方；預設收合，點橫條展開。
+     紅色「每日更新」標記在當天答完今日一題後消失。網址加 #daily 會直接展開。
    ・最新情資＋稽核觀點：讀情資蒐集紀錄網站最近一天的資料挑一則，用 AUDIT_RULES 依標題關鍵字對應附錄 A 控制措施。
      規則由上往下比對，第一條符合的就採用；都不符合時依情資類別套用 AUDIT_FALLBACK。
      每條規則：[比對條件, 控制措施, [稽核員會問的問題…（依日期輪流）], 建議備妥的佐證]。
@@ -226,8 +228,22 @@ css.textContent = `
 #daily .dy-c3 .ev b{color:#7a5300}
 @media (max-width:980px){#daily .dy-c3{grid-template-columns:1fr}}
 @media (max-width:600px){#daily .dy-cname{font-size:17px}}
-#dailyPill{position:fixed;left:12px;bottom:12px;z-index:55;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,#ffd23f,#f0a92b);color:#3a2600;font:700 14px/1.2 "Noto Sans TC",system-ui,-apple-system,"Microsoft JhengHei",sans-serif;box-shadow:0 8px 20px rgba(13,23,48,.35);cursor:pointer;transition:opacity .25s ease,transform .25s ease}
-#dailyPill.off{opacity:0;transform:translateY(20px);pointer-events:none}
+#daily[hidden]{display:none}
+#dailyBar{position:relative;z-index:50;display:flex;align-items:center;gap:8px 12px;width:100%;margin:0;padding:9px 16px;border:0;border-bottom:3px solid #14213d;border-radius:0;background:linear-gradient(90deg,#ffd23f,#ffb347 55%,#ffd23f);color:#14213d;font:700 15px/1.35 "Noto Sans TC",system-ui,-apple-system,"Microsoft JhengHei",sans-serif;text-align:left;cursor:pointer;letter-spacing:normal;text-shadow:none;box-shadow:0 4px 14px rgba(13,23,48,.25)}
+#dailyBar:hover{filter:brightness(1.05)}
+#dailyBar .db-t{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:900;white-space:nowrap}
+#dailyBar .db-d{background:#14213d;color:#ffd23f;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+#dailyBar .db-n{background:#e5484d;color:#fff;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;animation:dbPing 1.6s ease-in-out infinite}
+#dailyBar.done .db-n{display:none}
+@keyframes dbPing{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.6)}60%{box-shadow:0 0 0 7px rgba(229,72,77,0)}}
+#dailyBar .db-x{flex:1;min-width:0;display:flex;gap:8px;overflow:hidden}
+#dailyBar .db-x span{flex:0 1 auto;min-width:0;background:rgba(255,255,255,.72);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dailyBar .db-x span:first-child{flex:1 1 0}
+#dailyBar .db-x span:not(:first-child){flex:none}
+#dailyBar .db-go{flex:none;background:#14213d;color:#fff;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap}
+@media (max-width:900px){#dailyBar .db-x span:not(:first-child){display:none}}
+@media (max-width:600px){#dailyBar{flex-wrap:wrap;padding:8px 12px}#dailyBar .db-t{font-size:15px;flex:1;gap:6px;min-width:0}#dailyBar .db-d{font-size:12px;padding:2px 8px}#dailyBar .db-n{font-size:0;padding:5px}#dailyBar .db-go{font-size:13px;padding:5px 12px}#dailyBar .db-x{order:3;flex:1 1 100%}#dailyBar .db-x span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){#dailyBar .db-n{animation:none}}
 `;
 document.head.appendChild(css);
 box0.innerHTML = `
@@ -247,12 +263,23 @@ $(".dy-date").textContent = `${TODAY.getMonth() + 1}/${TODAY.getDate()}（${"日
     <div class="dy-c3"><div><b>💬 白話說</b>${esc(plain)}</div><div class="warn"><b>⚠️ 稽核常見缺失</b>${esc(miss)}</div><div class="ev"><b>📂 建議備妥</b>${esc(ev)}</div></div>`;
 })();
 
-/* 左下角的小按鈕：捲到卡片；卡片在畫面內時隱藏 */
-const pill = document.createElement("button");
-pill.id = "dailyPill"; pill.type = "button"; pill.className = "off"; pill.textContent = "☀️ 今日資安 3 分鐘";
-pill.onclick = () => box0.scrollIntoView({ behavior: "smooth", block: "start" });
-document.body.appendChild(pill);
-if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => pill.classList.toggle("off", e.isIntersecting), { threshold: .15 }).observe(box0);
+/* 頁面最上方的每日橫條（首頁風格切換列下方）：顯示當天三項內容的預告，點了在橫條正下方展開卡片 */
+const bar = document.createElement("button");
+bar.id = "dailyBar"; bar.type = "button"; bar.setAttribute("aria-expanded", "false");
+{
+  const c = DAILY_CONTROLS[DAY_NO % DAILY_CONTROLS.length];
+  bar.innerHTML = `<span class="db-t">☀️ 今日資安 3 分鐘 <span class="db-d">${TODAY.getMonth() + 1}/${TODAY.getDate()}（${"日一二三四五六"[TODAY.getDay()]}）</span><span class="db-n">每日更新</span></span>
+    <span class="db-x"><span class="db-i">📰 今日情資＋稽核觀點</span><span>🧠 今日一題</span><span>📘 ${esc(c[0])} ${esc(c[1])}</span></span><span class="db-go">展開 ▼</span>`;
+}
+const toggle = open => {
+  box0.hidden = !open; bar.setAttribute("aria-expanded", open);
+  bar.querySelector(".db-go").textContent = open ? "收合 ▲" : "展開 ▼";
+  if (open) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+bar.onclick = () => toggle(box0.hidden);
+document.body.insertBefore(bar, document.body.firstChild);
+bar.after(box0);
+toggle(location.hash === "#daily");
 
 /* 今日一題：作答狀態與連續天數存在瀏覽器（localStorage）；嵌入框擋掉儲存時仍可作答，只是不記錄 */
 (() => {
@@ -270,12 +297,12 @@ if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => pill.cla
   };
   const st = load();
   streak(st);
-  if (st.day === DAY_NO && Number.isInteger(st.pick)) show(st.pick);
+  if (st.day === DAY_NO && Number.isInteger(st.pick)) { show(st.pick); bar.classList.add("done"); }
   box.querySelector(".dy-opts").addEventListener("click", ev => {
     const b = ev.target.closest("button"); if (!b || b.disabled) return;
     const pick = +b.dataset.i, s = load();
     const next = { day: DAY_NO, pick, streak: s.day === DAY_NO - 1 ? (s.streak || 0) + 1 : 1 };
-    save(next); show(pick); streak(next);
+    save(next); show(pick); streak(next); bar.classList.add("done");
   });
 })();
 
@@ -303,6 +330,7 @@ if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => pill.cla
   const due = /天/.test(x.duePublic || "") ? `<p class="due">📅 弱點處置期限：對外系統 ${esc(x.duePublic)}${/天/.test(x.dueInternal || "") ? `、內部系統 ${esc(x.dueInternal)}` : ""}（自知悉日起算）</p>` : "";
   const badge = (x.kev === "是" ? ` <span class="dy-bd kev">KEV 已知被利用</span>` : "") + (x.severity === "高" ? ` <span class="dy-bd">威脅程度高</span>` : "");
   const title = /^https?:\/\//i.test(x.url) ? `<a class="dy-title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : `<span class="dy-title">${esc(x.title)}</span>`;
+  bar.querySelector(".db-i").textContent = `📰 ${x.title}`;
   $(".dy-ih").textContent = age ? "最新情資" : "今日情資";
   $(".dy-im").innerHTML = `${last.getMonth() + 1}/${last.getDate()} · ${esc(x.source)}${badge}`;
   $(".dy-intel").innerHTML = `${title}
