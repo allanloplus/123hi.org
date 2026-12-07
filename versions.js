@@ -1,5 +1,5 @@
 /* 首頁版本清單＋切換列（每頁最上方，Allan 指定要醒目、不低調）。
-   ・順序就是切換列由左到右的順序，經典版固定放最後。
+   ・順序就是切換列由左到右的順序；不參加每日輪替的經典版與天空白雲版放最後。
    ・每日輪替（Allan 指定）：首頁 index.html 只是轉向頁，依星期幾轉到當天的版本——星期一到星期日依序是清單由左到右的前七個（daily:false 的經典版不納入）。
      index.html?style=<id>（例如 ?style=sticker）會轉到指定版本。測試星期幾可加 ?day=1～7（7＝星期日）。
    ・頁面在頁尾放 <div id="verSwitch" data-current="版本 id"></div> 並載入本檔：切換列畫在頁面最上方、這個框隱藏，並在它的位置加上頁尾署名「創意設計：Allan Lo」。
@@ -12,7 +12,8 @@ window.HOME_VERSIONS = [
   { id: "tarot", emo: "🔮", name: "塔羅牌版", file: "home-tarot.html" },
   { id: "greek", emo: "🏛️", name: "希臘神話版", file: "home-greek.html" },
   { id: "alien", emo: "👽", name: "外星人風格版", file: "home-alien.html" },
-  { id: "classic", emo: "🌌", name: "經典版", file: "home-classic.html", daily: false }   /* Allan 指定：經典版放最後，不參加每日輪替 */
+  { id: "classic", emo: "🌌", name: "經典版", file: "home-classic.html", daily: false },   /* Allan 指定：經典版不參加每日輪替 */
+  { id: "sky", emo: "☁️", name: "天空白雲版", file: "home-sky.html", daily: false }   /* Allan 指定：純粹乾淨版，放最後，不參加每日輪替 */
 ];
 /* 今天的預設首頁：星期一＝輪替清單第 1 個 … 星期日＝第 7 個 */
 window.HOME_TODAY = function () {
