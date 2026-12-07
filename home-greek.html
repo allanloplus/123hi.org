@@ -447,7 +447,12 @@ const ARCADE = [
   { ic: "🍜", t: "Allan 在哪裡？要吃甚麼？", d: "選心情、看天氣、挑飯友，阿拉蕾從 373 道台灣美食幫你挑", u: "https://allanloplus.github.io/What-to-eat/", c: "#ffd43b" },
   { ic: "🌴", t: "Allan 下南洋（光榮徽章版）", d: "馬來西亞駐外 878 天：357 篇日誌、台北⇄檳城航線地圖與南洋奇幻之旅勳章", u: "https://allanloplus.github.io/AllanWentToNayang/", c: "#a9e34b" },
   { ic: "🏯", t: "Allan Lo 和你逛文化", d: "臺灣文化資產知性旅遊地圖：嘉義市、嘉義縣、雲林縣、臺南市，語音導覽、老地圖時光機與文資護照", u: "https://cultural.123hi.org/guide/", c: "#e8a87c" },
-  { ic: "🚉", t: "Allan's 文化知識學習：影片導讀", d: "嘉義與臺南車站：同一位建築師，一座風華再現、一座風華再見？", u: "https://allanlo-g.github.io/Train_Station/", c: "#74c0fc" }
+  { ic: "🚉", t: "Allan's 文化知識學習：影片導讀", d: "嘉義與臺南車站：同一位建築師，一座風華再現、一座風華再見？", u: "https://allanlo-g.github.io/Train_Station/", c: "#74c0fc" },
+  { ic: "🏭", t: "Allan's 幻想工廠", d: "AI 生成的虛擬磁鐵工廠系列：從 3D 廠區、生產線到智慧工廠構想，全部是虛構的模擬遊戲", u: "https://allanlo-g.github.io/Magnet_plant/site.html", c: "#ffa8a8",
+    /* 系列作品：main＝主要入口那顆按鈕的文字；sub＝附屬遊戲 */
+    main: "🏭 主入口：工廠活動",
+    sub: [["🧲 工廠生產線", "https://allanlo-g.github.io/Magnet_plant/"], ["🤖 AI 智慧工廠建構構想", "https://allanlo-g.github.io/Magnet_plant/ai_factory.html"], ["📋 MES 建置藍圖", "https://allanlo-g.github.io/Magnet_plant/mes_plan.html"], ["🦾 機器手臂導入", "https://allanlo-g.github.io/Magnet_plant/robot_arm.html"], ["📐 排列自動化", "https://allanlo-g.github.io/Magnet_plant/arrange_auto.html"], ["🪔 拿督公祈福卡", "https://allanlo-g.github.io/Magnet_plant/blessing.html"], ["✨ 無人機夜空表演", "https://allanlo-g.github.io/Magnet_plant/drone_show.html"]] },
+  { ic: "🌆", t: "Allan's 城市烏托邦", d: "一座把「陪伴」當成市政的想像城市：每天六則街區小事、陪伴地圖、心事信箱與心情日記", u: "https://allanloplus.github.io/City_Vision/", c: "#91a7ff" }
 ];
 const COURSES = [
   { big: "ISO<br>27001", badge: "互動教材", name: "ISO27001 完整線上互動教材", p: "課程動畫/iso27001完整線上互動教材", img: "allan-point", bg: "linear-gradient(160deg,#1d4ed8,#14213d)" },
@@ -627,7 +632,12 @@ $("#quiz").innerHTML = QUIZ.map(([t, p]) => { const [ic, ...rest] = t.split(" ")
 const lk = ([ic, t, d, u, c]) => row(siteUrl(u), esc(ic), esc(t), esc(d), c, "txt");
 $("#resList").innerHTML = RES.map(lk).join("");
 $("#srcList").innerHTML = SRC.map(lk).join("");
-$("#arcade").innerHTML = ARCADE.map(g => `<a class="tile" style="--c:${g.c}" href="${esc(g.u)}" rel="noopener"><span class="e">${g.ic}</span><b>${esc(g.t)}</b><span class="d clamp">${esc(g.d)}</span></a>`).join("");
+/* 系列作品（有 sub 的項目）：整列顯示，主入口與附屬遊戲各是一顆連結 */
+const serChip = "display:inline-block;margin:4px 3px 0;padding:4px 11px;border:1px solid currentColor;border-radius:999px;font-size:13px;font-weight:700;line-height:1.4;text-decoration:none;color:inherit";
+const serLinks = g => `<a style="${serChip};background:${g.c};color:#1b1230;border-color:${g.c}" href="${esc(g.u)}" rel="noopener">${esc(g.main)}</a>` + g.sub.map(([t, u]) => `<a style="${serChip}" href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join("");
+$("#arcade").innerHTML = ARCADE.map(g => g.sub
+  ? `<div class="tile" style="--c:${g.c};grid-column:1/-1"><span class="e">${g.ic}</span><b>${esc(g.t)}</b><span class="d clamp">${esc(g.d)}</span><span style="display:block">${serLinks(g)}</span></div>`
+  : `<a class="tile" style="--c:${g.c}" href="${esc(g.u)}" rel="noopener"><span class="e">${g.ic}</span><b>${esc(g.t)}</b><span class="d clamp">${esc(g.d)}</span></a>`).join("");
 
 
 /* ================= 銅幣對話 ================= */
