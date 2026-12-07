@@ -1,5 +1,5 @@
 /* 今日資安 3 分鐘：各版首頁共用的每日卡片（頁面放 <div id="daily"></div> 並載入本檔）。
-   ・本檔會在頁面最上方（首頁風格切換列下方）畫一條金色橫條 #dailyBar，並把 #daily 搬到橫條正下方；預設收合，點橫條展開。
+   ・本檔會在頁面最上方（首頁風格切換列下方）畫一條金色橫條 #dailyBar，並把 #daily 搬到橫條正下方；每天第一次進站自動展開，同一天再進來則收合，點橫條可展開／收合。
      紅色「每日更新」標記在當天答完今日一題後消失。網址加 #daily 會直接展開。
    ・最新情資＋稽核觀點：讀情資蒐集紀錄網站最近一天的資料挑一則，用 AUDIT_RULES 依標題關鍵字對應附錄 A 控制措施。
      規則由上往下比對，第一條符合的就採用；都不符合時依情資類別套用 AUDIT_FALLBACK。
@@ -271,15 +271,18 @@ bar.id = "dailyBar"; bar.type = "button"; bar.setAttribute("aria-expanded", "fal
   bar.innerHTML = `<span class="db-t">☀️ 今日資安 3 分鐘 <span class="db-d">${TODAY.getMonth() + 1}/${TODAY.getDate()}（${"日一二三四五六"[TODAY.getDay()]}）</span><span class="db-n">每日更新</span></span>
     <span class="db-x"><span class="db-i">📰 今日情資＋稽核觀點</span><span>🧠 今日一題</span><span>📘 ${esc(c[0])} ${esc(c[1])}</span></span><span class="db-go">展開 ▼</span>`;
 }
-const toggle = open => {
+const toggle = (open, scroll) => {
   box0.hidden = !open; bar.setAttribute("aria-expanded", open);
   bar.querySelector(".db-go").textContent = open ? "收合 ▲" : "展開 ▼";
-  if (open) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (open && scroll) bar.scrollIntoView({ behavior: "smooth", block: "start" });
 };
-bar.onclick = () => toggle(box0.hidden);
+bar.onclick = () => toggle(box0.hidden, true);
 document.body.insertBefore(bar, document.body.firstChild);
 bar.after(box0);
-toggle(location.hash === "#daily");
+/* 每天第一次進站自動展開（記在瀏覽器；同一天再進來維持收合，不擋住各版主畫面） */
+let first = true;
+try { first = +localStorage.getItem("dailySeen") !== DAY_NO; localStorage.setItem("dailySeen", DAY_NO); } catch (e) {}
+toggle(first || location.hash === "#daily");
 
 /* 今日一題：作答狀態與連續天數存在瀏覽器（localStorage）；嵌入框擋掉儲存時仍可作答，只是不記錄 */
 (() => {
