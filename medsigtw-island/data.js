@@ -189,6 +189,7 @@ export const ISLANDS = [
       { t: "Allan 下南洋（光榮徽章版）", d: "馬來西亞駐外 878 天的人生紀念頁", tag: "南洋", u: "https://allanloplus.github.io/AllanWentToNayang/" },
       { t: "Allan Lo 和你逛文化", d: "臺灣文化資產知性旅遊地圖", tag: "文化", u: "https://cultural.123hi.org/guide/" },
       { t: "影片導讀：嘉義與臺南車站", d: "Allan's 文化知識學習", tag: "導讀", u: "https://allanlo-g.github.io/Train_Station/" },
+      { t: "Allan's 城市烏托邦", d: "把「陪伴」當成市政的想像城市", tag: "城市", u: "https://allanloplus.github.io/City_Vision/" },
       /* Allan's 幻想工廠是一個系列：「工廠活動」是主要入口，其餘是附屬遊戲 */
       { t: "Allan's 幻想工廠：工廠活動", d: "系列主入口：3D 廠區與廠區活動", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/site.html" },
       { t: "幻想工廠｜工廠生產線", d: "磁鐵工廠 9 大工段 3D 互動模擬", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/" },
@@ -197,8 +198,7 @@ export const ISLANDS = [
       { t: "幻想工廠｜機器手臂導入", d: "包裝工段六軸協作型手臂的試運行紀錄", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/robot_arm.html" },
       { t: "幻想工廠｜排列自動化", d: "成型工段視覺定位與取放的專案完成報告", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/arrange_auto.html" },
       { t: "幻想工廠｜拿督公祈福卡", d: "寫下祝福，產生一張馬來風光祈福卡", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/blessing.html" },
-      { t: "幻想工廠｜無人機夜空表演", d: "4,000 架無人機在工廠夜空排出感謝", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/drone_show.html" },
-      { t: "Allan's 城市烏托邦", d: "把「陪伴」當成市政的想像城市", tag: "城市", u: "https://allanloplus.github.io/City_Vision/" }
+      { t: "幻想工廠｜無人機夜空表演", d: "4,000 架無人機在工廠夜空排出感謝", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/drone_show.html" }
     ]
   }
 ];
