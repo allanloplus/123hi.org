@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISMS·普拉斯·AllanLo｜地球資安標本採集（外星人風格版）</title>
+<meta name="description" content="Allan 幫客戶整理及分享的資安知識庫：每月資安內外部情資、課程動畫、課後測驗與教學資源。外星人風格版：從偵察艦舷窗用光束採集八個地球資安標本。">
+<base target="_blank">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Orbitron:wght@700;900&family=Share+Tech+Mono&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+<style>
+/* 外星人風格版首頁「地球資安標本採集」：
+   你是外星偵察艦 ZORG-27001 的艦員。舷窗下的地面有八個「地球資安標本」＝八個分類，
+   點標本，飛碟飛過去用光束吸上來，下方換成「標本分析報告」（面板）。
+   文字以外星符文出現再解碼成中文；翻譯機可關掉看外星原文。Zorg 觀察員會誤解地球習慣，由 Allan 與阿拉蕾解釋。
+   其他版本見 versions.js（頁尾可切換）；資料陣列與情資邏輯與各版首頁相同。 */
+:root{
+  --void:#07040f; --hull:#120c24; --hull2:#1a1233; --panel:#150f2b; --ink:#eef0ff; --muted:#a9a3cc; --line:#2e2552;
+  --acid:#b6ff3b; --mag:#ff3df2; --cyan:#3df2ff; --amber:#ffb703; --tc:#b6ff3b;
+  --sci:"Orbitron","Noto Sans TC",sans-serif; --mono:"Share Tech Mono",ui-monospace,monospace; --rune:"Noto Sans Runic","Segoe UI Symbol",serif;
+  --cut:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--void)}
+body{margin:0;color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"Microsoft JhengHei",sans-serif;font-weight:500;line-height:1.55;overflow-x:hidden;
+  background:radial-gradient(ellipse at 50% -10%,rgba(255,61,242,.18),transparent 55%),radial-gradient(ellipse at 100% 60%,rgba(61,242,255,.08),transparent 50%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 48px),var(--void)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.rune{font-family:var(--rune);letter-spacing:.12em}
+
+/* ---------- 艦橋狀態列 ---------- */
+.console{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 16px;background:rgba(7,4,15,.92);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--muted);backdrop-filter:blur(6px)}
+.console .ship{color:var(--acid);font-family:var(--sci);font-weight:900;font-size:12px;letter-spacing:.16em;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--acid);box-shadow:0 0 8px var(--acid);animation:blink 2.4s infinite}
+.chip.m i{background:var(--mag);box-shadow:0 0 8px var(--mag);animation-delay:-1.2s}
+@keyframes blink{50%{opacity:.35}}
+.console .sp{flex:1}
+.xlbtn{border:1px solid var(--acid);border-radius:999px;background:transparent;padding:2px 12px;color:var(--acid);font-family:var(--mono);font-size:13px;white-space:nowrap}
+.xlbtn[aria-pressed="false"]{border-color:var(--mag);color:var(--mag)}
+
+.wrap{max-width:1100px;margin:0 auto;padding:14px 16px 0}
+
+/* ---------- 標題 ---------- */
+.title{text-align:center;margin:4px 0 14px}
+.title .eb{font-family:var(--mono);font-size:13px;color:var(--mag);letter-spacing:.2em}
+h1{margin:2px 0 0;font-family:var(--sci);font-weight:900;font-size:clamp(25px,4vw,42px);line-height:1.15;letter-spacing:.02em;color:#fff;text-shadow:0 0 18px rgba(182,255,59,.35)}
+h1 i{font-style:normal;color:var(--acid)}
+.title p{margin:4px 0 0;font-weight:700;color:var(--muted)}
+.title p b{color:var(--acid)}
+.cta-m{display:none}
+
+/* ---------- 駕駛艙三欄 ---------- */
+.cockpit{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;gap:16px;align-items:start}
+.card{position:relative;background:linear-gradient(160deg,var(--hull2),var(--hull));clip-path:var(--cut);box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px}
+.card h3{margin:0 0 8px;font-family:var(--mono);font-size:13px;font-weight:400;letter-spacing:.14em;color:var(--cyan);display:flex;justify-content:space-between;gap:8px}
+
+/* 通訊螢幕 */
+.screen{min-height:178px;display:flex;flex-direction:column}
+.screen .who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.avatar{position:relative;flex:none;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#0d2a2f;box-shadow:inset 0 0 0 1px var(--cyan)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:top}
+.avatar .al{display:grid;place-items:center;width:100%;height:100%;font-size:36px;background:radial-gradient(circle,#2d5a10,#0b1a05)}
+.avatar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(61,242,255,.16) 0 1px,transparent 1px 3px);pointer-events:none}
+.screen .nm{font-weight:900;font-size:15px}
+.screen .nm small{display:block;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--muted)}
+.say{flex:1;margin:0;font-weight:700;font-size:15.5px;line-height:1.55;min-height:72px}
+.say.z{color:var(--acid)}
+.say .rune{color:var(--mag)}
+.picker{display:flex;gap:6px;margin-top:8px}
+.picker button{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.04);font-size:12.5px;font-weight:700}
+.picker button:hover{border-color:var(--cyan)}
+/* 全像投影 */
+.pad{position:relative;margin-top:12px;height:268px;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.pad::before{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:30px;border-radius:50%;background:radial-gradient(ellipse,rgba(61,242,255,.55),rgba(61,242,255,.1) 60%,transparent 72%);box-shadow:0 0 0 2px rgba(61,242,255,.35)}
+.pad::after{content:"";position:absolute;left:12%;right:12%;bottom:6px;top:0;background:linear-gradient(0deg,rgba(61,242,255,.22),transparent 85%);clip-path:polygon(6% 100%,94% 100%,78% 0,22% 0);pointer-events:none}
+.holo{position:relative;border:0;background:none;padding:0;animation:flick 6s infinite}
+.holo img{height:236px;width:auto;opacity:.92;filter:drop-shadow(0 0 6px rgba(61,242,255,.8)) saturate(.85) hue-rotate(-8deg)}
+.holo.b img{height:218px}
+.holo.b{animation-delay:-2.7s}
+.holo.talk img{animation:talk .5s ease-in-out 2}
+@keyframes flick{0%,92%,100%{opacity:1;transform:none}93%{opacity:.5;transform:translateX(2px)}95%{opacity:.85;transform:translateX(-1px)}}
+@keyframes talk{50%{transform:translateY(-8px)}}
+
+/* 舷窗 */
+.port{position:relative;width:100%;aspect-ratio:1;border-radius:50%;padding:12px;background:conic-gradient(from 0deg,#3a3352,#1b1530,#3a3352,#1b1530,#3a3352);box-shadow:0 0 0 2px #0a0716,0 0 40px rgba(255,61,242,.22)}
+.port::before{content:"";position:absolute;inset:3px;border-radius:50%;background:repeating-conic-gradient(from 7deg,#7d73a8 0 1.2deg,transparent 1.2deg 30deg);-webkit-mask:radial-gradient(circle,transparent 0 calc(50% - 7px),#000 calc(50% - 6px) calc(50% - 4px),transparent calc(50% - 3px));mask:radial-gradient(circle,transparent 0 calc(50% - 7px),#000 calc(50% - 6px) calc(50% - 4px),transparent calc(50% - 3px));pointer-events:none}
+.glass{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.85);
+  background:radial-gradient(circle at 18% 22%,#fff 0 .8px,transparent 1.2px) 0 0/63px 57px,radial-gradient(circle at 70% 40%,#fff 0 .6px,transparent 1px) 0 0/41px 47px,radial-gradient(circle at 40% 70%,rgba(255,255,255,.7) 0 .7px,transparent 1.1px) 0 0/89px 71px,linear-gradient(180deg,#0b0624 0,#2a0f4a 42%,#5a1f6b 55%,#0e1a12 56%)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.16),transparent 32%);pointer-events:none;z-index:6}
+.moon{position:absolute;left:16%;top:13%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9e0,#d9cfa8 60%,#a89c74);box-shadow:0 0 30px rgba(255,249,224,.5)}
+.ringed{position:absolute;right:15%;top:22%;width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb3f8,#b03ca6);box-shadow:0 0 14px rgba(255,61,242,.5)}
+.ringed::after{content:"";position:absolute;left:-55%;right:-55%;top:38%;height:24%;border:2px solid rgba(255,200,250,.7);border-radius:50%;transform:rotate(-18deg)}
+.skyline{position:absolute;left:0;right:0;top:44%;height:12%;width:100%}
+.ground{position:absolute;left:-10%;right:-10%;top:55%;bottom:-10%;border-radius:50% 50% 0 0/14% 14% 0 0;background:radial-gradient(ellipse at 50% 0,#2f5d24,#14300f 55%,#0a1808);box-shadow:0 -2px 18px rgba(182,255,59,.25)}
+.cow{position:absolute;left:73%;top:53.5%;font-size:15px;border:0;background:none;padding:0;transform:translate(-50%,-50%) scaleX(-1);z-index:3;line-height:1}
+.cow.up{animation:cowup 2.4s ease-in-out}
+@keyframes cowup{40%,60%{transform:translate(-50%,-260%) scaleX(-1) rotate(20deg)}}
+.ufo{position:absolute;left:calc(var(--x) * 1%);top:13%;width:21%;margin-left:-10.5%;z-index:5;transition:left .6s cubic-bezier(.5,0,.3,1);pointer-events:none;animation:bob 3s ease-in-out infinite}
+.ufo svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 10px rgba(182,255,59,.55))}
+.ufo .lt{animation:lights 1.2s steps(1) infinite}
+.ufo .lt:nth-of-type(2n){animation-delay:-.6s}
+@keyframes lights{50%{fill:#ff3df2}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.beam{position:absolute;left:calc(var(--x) * 1%);top:22%;height:calc((var(--y) - 22) * 1% + 2%);width:22%;margin-left:-11%;z-index:2;opacity:0;transition:opacity .3s ease,left .6s cubic-bezier(.5,0,.3,1),height .6s ease;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(182,255,59,.75),rgba(182,255,59,.18)),repeating-linear-gradient(180deg,rgba(255,255,255,.3) 0 2px,transparent 2px 9px);pointer-events:none}
+.beam.on{opacity:.75;animation:beamflow .6s linear infinite}
+@keyframes beamflow{to{background-position:0 0,0 -9px}}
+.spc{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:1px;width:19%;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.spc .o{position:relative;display:grid;place-items:center;width:clamp(30px,8.4cqw,46px);aspect-ratio:1;font-size:clamp(18px,5.2cqw,28px);line-height:1;transition:transform .2s ease}
+.spc .o::after{content:"";position:absolute;left:10%;right:10%;bottom:-4px;height:8px;border-radius:50%;background:rgba(0,0,0,.55);transition:opacity .3s}
+.spc .lb{padding:0 6px;border-radius:5px;background:rgba(7,4,15,.78);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 70%,transparent);font-size:clamp(10px,2.5cqw,12.5px);font-weight:900;white-space:nowrap;line-height:1.5}
+.spc .lb small{font-family:var(--mono);font-weight:400;color:var(--c);margin-right:3px}
+.spc.got .o::before{content:"✓";position:absolute;right:-6px;top:-4px;font-size:11px;font-weight:900;color:#07040f;background:var(--acid);border-radius:50%;width:15px;height:15px;display:grid;place-items:center}
+.spc:hover .o{transform:scale(1.15) rotate(-6deg)}
+.spc[aria-selected="true"]{z-index:5;transform:translate(-50%,calc(-50% - var(--lift)))}
+.spc[aria-selected="true"] .o{animation:spin3 2.6s ease-in-out infinite;filter:drop-shadow(0 0 10px var(--c))}
+.spc[aria-selected="true"] .o::after{opacity:0}
+.spc[aria-selected="true"] .lb{background:var(--c);color:#07040f}
+.spc[aria-selected="true"] .lb small{color:#07040f}
+@keyframes spin3{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg) translateY(-3px)}}
+.glass{container-type:inline-size}
+.hint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:5;font-family:var(--mono);font-size:clamp(9px,2.3cqw,12px);color:rgba(238,240,255,.65);white-space:nowrap;letter-spacing:.08em}
+
+/* 右側儀表 */
+.gauge svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.gauge .lv{text-align:center;margin:-6px 0 6px;font-weight:900;font-size:16px}
+.gauge .lv b{color:var(--amber)}
+.reads{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-family:var(--mono);text-align:center}
+.reads div{padding:4px 2px;border-radius:6px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.reads b{display:block;font-family:var(--sci);font-size:17px;color:#fff}
+.reads small{font-size:11px;color:var(--muted)}
+.needle{transition:transform 1.4s cubic-bezier(.3,1.5,.5,1);transform-origin:100px 100px}
+.prog{margin-top:12px}
+.dots{display:flex;gap:6px;justify-content:space-between}
+.dots span{flex:1;height:10px;border-radius:3px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s}
+.dots span.on{background:var(--acid);box-shadow:0 0 8px var(--acid)}
+.prog p{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.prog p b{color:var(--acid)}
+.cmd{display:grid;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:0;clip-path:var(--cut);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font-weight:900;font-size:14.5px;line-height:1.3;text-decoration:none;text-align:center;transition:background .15s ease,box-shadow .15s ease,transform .12s ease}
+.btn:hover{box-shadow:inset 0 0 0 1px var(--acid);background:rgba(182,255,59,.12)}
+.btn:active{transform:translateY(1px)}
+.btn.acid{background:var(--acid);color:#07040f;box-shadow:none}
+.btn.acid:hover{background:#d4ff86}
+.btn.mag{background:linear-gradient(135deg,var(--mag),#8b3dff);color:#fff;box-shadow:none}
+.btn.amb{background:var(--amber);color:#1a1000;box-shadow:none}
+.btn.sm{padding:6px 12px;font-size:13px}
+
+/* ---------- 標本分析報告（面板） ---------- */
+.lab{margin-top:18px;background:var(--panel);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));box-shadow:inset 0 0 0 1px var(--line);scroll-margin-top:44px}
+.spec{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px 18px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tc) 16%,transparent),transparent),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px);border-bottom:1px solid color-mix(in srgb,var(--tc) 60%,transparent)}
+.spec .mid{display:flex;align-items:center;gap:14px;min-width:0}
+.spec .sp{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px;font-size:34px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tc) 35%,transparent),transparent 70%);box-shadow:inset 0 0 0 1px var(--tc)}
+.spec .sp::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed var(--tc);animation:rot 12s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.spec small{display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--tc)}
+.spec h2{margin:0;font-weight:900;font-size:clamp(21px,3vw,28px);line-height:1.25;color:#fff}
+.spec p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.spec .rn{font-family:var(--rune);font-size:12px;color:rgba(255,61,242,.75);letter-spacing:.14em;white-space:nowrap;overflow:hidden;max-width:420px}
+.nb{border:0;background:none;padding:6px 4px;font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.3;text-align:left}
+.nb b{display:block;font-family:"Noto Sans TC",sans-serif;font-size:15px;color:#fff}
+.nb.next{text-align:right;justify-self:end}
+.nb:hover b{color:var(--acid)}
+.body{padding:18px}
+.body section{animation:mat .45s ease-out}
+@keyframes mat{from{opacity:0;filter:blur(6px);transform:scale(.985)}}
+.sub{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:20px 0 10px;font-size:17px;font-weight:900;color:#fff}
+.sub::before{content:"▸";color:var(--tc)}
+.sub small{font-size:13px;font-weight:500;color:var(--muted)}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+
+.row,.tile,.case{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:box-shadow .15s ease,background .15s ease,transform .12s ease}
+.row:hover,.tile:hover,a.case:hover{box-shadow:inset 0 0 0 1px var(--c,var(--tc));background:color-mix(in srgb,var(--c,var(--tc)) 12%,transparent);transform:translateY(-2px)}
+.row{display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 12px}
+.row .ic{flex:none;min-width:42px;height:42px;padding:0 6px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:21px;background:color-mix(in srgb,var(--c,var(--tc)) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--tc)) 60%,transparent)}
+.row .ic.txt{border-radius:8px;font-size:12px;font-weight:900;color:#fff;background:var(--c);line-height:1.15}
+.row .ic.wide{width:66px;height:46px}
+.row .tx{min-width:0;font-weight:700;font-size:15px;line-height:1.35}
+.row .tx small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);line-height:1.4}
+.tg{display:table;margin-bottom:2px;padding:0 7px;border-radius:3px;background:var(--c,var(--tc));color:#07040f;font-family:var(--mono);font-size:11.5px}
+.clamp{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;text-align:center}
+.tile .e{font-size:28px;line-height:1.2}
+.tile small{font-family:var(--mono);font-size:12px;color:var(--c,var(--tc))}
+.tile b{font-size:14px;line-height:1.3}
+.tile .d{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* 情資：截收報告 */
+.intel{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.ticket{position:relative;padding:14px 18px 16px;clip-path:var(--cut);background:linear-gradient(160deg,rgba(182,255,59,.12),rgba(182,255,59,.02)),repeating-linear-gradient(0deg,rgba(182,255,59,.05) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px rgba(182,255,59,.55)}
+.ticket .kind{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--acid);border-bottom:1px dashed rgba(182,255,59,.45);padding-bottom:5px;margin-bottom:8px}
+.ticket h3{margin:0 0 4px;font-size:clamp(18px,2.2vw,22px);font-weight:900;line-height:1.3;color:#fff}
+.ticket h3 span{display:inline-block;padding:0 8px;border-radius:3px;background:var(--acid);color:#07040f;font-family:var(--mono);font-size:.7em;vertical-align:2px}
+.route{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-weight:900;font-size:14px}
+.route i{flex:1 1 20px;min-width:20px;height:0;border-top:2px dotted var(--acid)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;font-weight:700;margin:0 4px 6px 0}
+.pill.risk{background:#c92a2a;box-shadow:none;color:#fff}
+.ticket p{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.focus{padding:14px;clip-path:var(--cut);background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.focus h3{margin:0 0 6px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}
+.live{width:9px;height:9px;border-radius:50%;background:var(--mag);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,61,242,.6)}70%,100%{box-shadow:0 0 0 9px rgba(255,61,242,0)}}
+.focus a,.focus .ph{display:block;padding:7px 8px;border-radius:6px;text-decoration:none;font-size:14px;font-weight:700;line-height:1.4}
+.focus a+a{border-top:1px dashed var(--line)}
+.focus a:hover{background:rgba(255,61,242,.1)}
+.focus small{display:block;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted)}
+.focus .ph{color:var(--muted);font-weight:500}
+.bd{display:inline-block;margin-left:4px;padding:0 5px;border-radius:3px;background:#5c1f2a;color:#ffc9c9;font-size:11px;font-weight:900}
+.bd.kev{background:#e03131;color:#fff}
+
+/* 個案 */
+.seg{display:inline-flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{border:0;border-radius:6px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);padding:7px 14px;font-weight:900;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--tc);color:#07040f;box-shadow:none}
+.case{display:flex;flex-direction:column;gap:4px;padding:12px}
+.case .no{font-family:var(--mono);font-size:12px;color:var(--amber)}
+.case .no .tg{display:inline-block;margin:0 6px 0 0}
+.case b{font-size:15px;line-height:1.4}
+.case small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.case .acts{margin-top:auto;padding-top:6px;gap:8px}
+.sev{background:#f76707;color:#fff}.sev.urgent{background:#e03131}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.foot .note{flex:1 1 260px;margin:0;font-size:12px;color:var(--muted)}
+
+/* ---------- 頁尾：外星觀察日誌 ---------- */
+footer{max-width:1100px;margin:22px auto 0;padding:0 16px 28px;font-size:13.5px}
+.log{padding:14px 18px;font-family:var(--mono);font-size:14px}
+.log h3{font-size:14px}
+.log ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.log li{color:var(--muted)}
+.log li span{color:var(--mag);margin-right:8px}
+.log li b{font-family:"Noto Sans TC",sans-serif;color:var(--ink)}
+.log li.end b{color:var(--acid)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 14px}
+.about>div{display:flex;align-items:center;gap:10px;padding:10px 14px;clip-path:var(--cut);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.about img{flex:none;width:48px;height:48px;border-radius:50%;background:#0d2a2f;object-fit:cover;object-position:top;box-shadow:0 0 0 2px var(--cyan)}
+.about b{display:block;font-size:15px}
+.about small{color:var(--muted)}
+.contact{text-align:center;color:var(--muted)}
+.contact a{color:var(--ink);font-weight:700}
+#verSwitch{color:var(--acid)}
+.fab{position:fixed;right:12px;bottom:12px;z-index:10;display:flex;align-items:center;gap:4px;padding:7px 14px;border:0;clip-path:var(--cut);background:var(--acid);color:#07040f;font-weight:900;font-size:13px;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+.toast{position:fixed;left:50%;top:56px;z-index:30;transform:translate(-50%,-20px);padding:10px 18px;clip-path:var(--cut);background:var(--acid);color:#07040f;font-weight:900;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;text-align:center;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 斷點 ---------- */
+@media (max-width:1000px){
+  .cockpit{grid-template-columns:240px minmax(0,1fr)}
+  .gauge-col{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .gauge-col .prog,.gauge-col .cmd{margin-top:0}
+  .gauge-col{align-items:start}.gauge-col .cmd{align-content:start}
+  .g5{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}
+  .holo img{height:200px}.holo.b img{height:186px}.pad{height:226px}
+}
+@media (max-width:760px){
+  .console{padding:5px 12px;font-size:12px;gap:8px}
+  .console .chip,.console .clock{display:none}
+  .wrap{padding:10px 12px 0}
+  .title{margin:0 0 10px}
+  .title .eb{font-size:11px}
+  .title p{display:none}
+  .cta-m{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .cta-m .btn{padding:6px;font-size:13px}
+  .cockpit{display:flex;flex-direction:column;gap:12px}
+  .port-col{order:0;width:100%}
+  .comm-col{order:1;width:100%}
+  .gauge-col{order:2;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gauge-col .cmd{display:none}
+  .pad{display:none}
+  .port{padding:8px}
+  .screen{min-height:0}
+  .say{min-height:0;font-size:14.5px}
+  .avatar{width:48px;height:48px}
+  .reads b{font-size:15px}
+  .spec{grid-template-columns:1fr 1fr;padding:12px}
+  .spec .mid{grid-column:1/-1;grid-row:1}
+  .spec .sp{width:52px;height:52px;font-size:28px}
+  .spec .rn{max-width:230px}
+  .body{padding:14px 12px 16px}
+  .intel,.g3,.g2.stack{grid-template-columns:1fr}
+  .acts .btn.wide{flex:1 1 100%}
+  .tile .d,.ticket p{display:none!important}
+  .about{grid-template-columns:1fr}
+  .log{font-size:13px}
+  footer{padding-bottom:70px}
+}
+@media (max-width:420px){.gauge-col{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- 頁首醒目的情資下載列（Allan 指定：情資下載對客戶很重要） ---------- */
+.dlbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1080px;margin:0 auto 14px;padding:12px 16px;clip-path:var(--cut);background:linear-gradient(90deg,rgba(182,255,59,.14),rgba(26,18,51,.95) 45%),var(--hull);box-shadow:inset 0 0 0 1px rgba(182,255,59,.6)}
+.dlbar .dl-l{display:flex;align-items:center;gap:12px;min-width:0}
+.dlbar .dl-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-size:24px;background:radial-gradient(circle,#2d5a10,#0b1a05);box-shadow:0 0 14px rgba(182,255,59,.5)}
+.dlbar .dl-l b{display:block;font-size:18px;letter-spacing:.1em;color:var(--acid);font-family:var(--sci)}
+.dlbar .dl-l b em{font-style:normal;font-size:12.5px;letter-spacing:.14em;margin-left:8px;opacity:.75}
+.dlbar small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:13px;line-height:1.5;color:var(--ink)}
+.dlbar small b.n{display:inline;font-size:inherit;letter-spacing:0}
+.dlbar small .rk{font-weight:700;color:#ff7a9a}
+.dlbar .dl-r{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none}
+.dlbar .dl-s{display:flex;gap:6px;justify-content:flex-end}
+.dlbar .btn.dl{padding:10px 20px;font-size:16px;font-weight:900;animation:dlglow 2.6s ease-in-out infinite}
+@keyframes dlglow{50%{background:#d4ff86;filter:drop-shadow(0 0 8px rgba(182,255,59,.7))}}
+@media (max-width:760px){.dlbar{flex-direction:column;align-items:stretch;gap:10px;margin:0 0 12px;padding:11px 12px}.dlbar .dl-ic{width:38px;height:38px;font-size:19px}.dlbar .dl-l b{font-size:16px}.dlbar .dl-s .btn{flex:1}.dlbar .btn.dl{font-size:15px;padding:9px 10px}}
+
+.dlflash{animation:dlflash 2.2s ease-out}
+@keyframes dlflash{0%,100%{box-shadow:none}20%,55%{box-shadow:0 0 0 4px rgba(255,200,60,.9),0 0 34px rgba(255,200,60,.65)}}
+</style>
+</head>
+<body>
+<div class="console">
+  <span class="ship">🛸 ZORG-27001</span>
+  <span class="chip"><i></i>護盾 ISO 27001 ONLINE</span>
+  <span class="chip m"><i></i>情資截收中</span>
+  <span class="sp"></span>
+  <span class="clock" id="clock"></span>
+  <button class="xlbtn" id="xlBtn" aria-pressed="true" title="關掉翻譯機，看外星原文">🔤 翻譯機 ON</button>
+</div>
+
+<div class="wrap">
+<div class="title">
+  <div class="eb">◤ 外星偵察艦 · 地球資安標本採集任務 ◢</div>
+  <h1>ISMS<i>·</i>普拉斯<i>·</i>AllanLo</h1>
+  <p class="xl" data-t="Allan 幫客戶整理及分享的資安知識庫｜點地面上的標本，用光束吸上來分析">Allan 幫客戶整理及分享的資安知識庫｜點地面上的標本，用光束吸上來分析</p>
+  <div class="cta-m"><a class="btn acid think" href="#">📚 ISMS智庫 月刊</a><a class="btn mag" href="https://allanlo.123hi.org/isms_island/" rel="noopener">🏝️ 登陸資安島</a></div>
+</div>
+
+<section class="dlbar" aria-label="本月資安情資下載">
+  <div class="dl-l"><span class="dl-ic" aria-hidden="true">📡</span><div><b>本月情資截收<em>INTERCEPT</em></b><small id="heroMeta">資安內外部情資蒐集紀錄・每日更新・留存作為 A.5.7 稽核佐證</small></div></div>
+  <div class="dl-r"><a class="btn acid dl" id="heroXlsx" href="#p-intel" target="_self">📥 前往本月情資下載</a></div>
+</section>
+<!-- ================= 駕駛艙：通訊｜舷窗｜儀表 ================= -->
+<header class="cockpit">
+  <div class="comm-col">
+    <div class="card screen">
+      <h3><span>◉ 星際通訊</span><span>CH-27001</span></h3>
+      <div class="who">
+        <div class="avatar"><img id="cFace" src="assets/img/allan-smile.webp" alt=""><span class="al" id="cAlien" hidden>👽</span></div>
+        <div class="nm"><span id="cName">Allan</span><small id="cRole">地球聯絡官</small></div>
+      </div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="picker" aria-label="選擇誰說話">
+        <button data-w="z">👽 Zorg</button><button data-w="a">Allan</button><button data-w="b">阿拉蕾</button>
+      </div>
+    </div>
+    <div class="pad">
+      <button class="holo a" data-w="a" aria-label="聽 Allan 說"><img src="assets/img/allan-main.webp" alt="Allan Lo 顧問（全像投影）" width="560" height="1128"></button>
+      <button class="holo b" data-w="b" aria-label="聽阿拉蕾說"><img src="assets/img/arale-wave.webp" alt="AI 小助手 阿拉蕾（全像投影）" width="560" height="1006"></button>
+    </div>
+  </div>
+
+  <div class="port-col">
+    <nav class="port" id="port" aria-label="地球資安標本：八個分類">
+      <div class="glass" id="glass" role="tablist">
+        <span class="moon"></span><span class="ringed"></span>
+        <svg class="skyline" id="skyline" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <span class="ground"></span>
+        <button class="cow" id="cow" aria-label="一頭乳牛">🐄</button>
+        <div class="beam" id="beam"></div>
+        <div class="ufo" id="ufo" aria-hidden="true"><svg viewBox="0 0 120 56">
+          <ellipse cx="60" cy="22" rx="24" ry="20" fill="rgba(61,242,255,.35)" stroke="#bff" stroke-width="1.5"/>
+          <text x="60" y="27" text-anchor="middle" font-size="18">👽</text>
+          <ellipse cx="60" cy="34" rx="58" ry="13" fill="#6b6590"/><ellipse cx="60" cy="31" rx="56" ry="9" fill="#a8a2cf"/>
+          <ellipse cx="60" cy="42" rx="26" ry="5" fill="#b6ff3b"/>
+          <circle class="lt" cx="18" cy="35" r="3" fill="#b6ff3b"/><circle class="lt" cx="39" cy="38" r="3" fill="#b6ff3b"/><circle class="lt" cx="60" cy="39" r="3" fill="#b6ff3b"/><circle class="lt" cx="81" cy="38" r="3" fill="#b6ff3b"/><circle class="lt" cx="102" cy="35" r="3" fill="#b6ff3b"/></svg></div>
+        <span class="hint xl" id="hint" data-t="▼ 點標本 · 光束採集">▼ 點標本 · 光束採集</span>
+      </div>
+    </nav>
+  </div>
+
+  <aside class="gauge-col">
+    <div class="card gauge">
+      <h3><span>地球威脅指數</span><span id="gMonth">SCAN…</span></h3>
+      <svg viewBox="0 0 200 112" aria-hidden="true">
+        <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#b6ff3b"/><stop offset=".55" stop-color="#ffb703"/><stop offset="1" stop-color="#ff3d5a"/></linearGradient></defs>
+        <path d="M18,100 A82,82 0 0 1 182,100" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>
+        <path d="M18,100 A82,82 0 0 1 182,100" fill="none" stroke="url(#gg)" stroke-width="14" stroke-dasharray="4 3"/>
+        <g class="needle" id="needle" style="transform:rotate(-90deg)"><line x1="100" y1="100" x2="100" y2="30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="100" cy="100" r="7" fill="#fff"/>
+      </svg>
+      <div class="lv" id="gLevel">掃描中…</div>
+      <div class="reads"><div><b id="gTotal">–</b><small>截收</small></div><div><b id="gHigh">–</b><small>高風險</small></div><div><b id="gKev">–</b><small>KEV</small></div></div>
+    </div>
+    <div class="card prog">
+      <h3><span>標本採集進度</span><span id="pCount">0/8</span></h3>
+      <div class="dots" id="dots"></div>
+      <p id="pMsg">採集八個標本，完成地球資安文明評估。</p>
+    </div>
+    <div class="cmd">
+      <button class="btn acid" id="goIntel">📥 截收本月情資 Excel</button>
+      <a class="btn mag think" id="heroThink" href="#">📚 ISMS智庫 月刊</a>
+      <a class="btn" href="https://allanlo.123hi.org/isms_island/" rel="noopener">🏝️ 登陸資安島</a>
+    </div>
+  </aside>
+</header>
+
+<!-- ================= 標本分析報告 ================= -->
+<main class="lab" id="panel">
+  <div class="spec">
+    <button class="nb prev" id="prevBtn"></button>
+    <div class="mid"><span class="sp" id="sSp"></span><div><small id="sNo"></small><h2 id="sTitle"></h2><p id="sDesc"></p><div class="rn" id="sRune" aria-hidden="true"></div></div></div>
+    <button class="nb next" id="nextBtn"></button>
+  </div>
+  <div class="body">
+  <section id="p-intel" role="tabpanel">
+    <div class="intel">
+      <div class="ticket">
+        <div class="kind"><span>地球情資 截收報告</span><span>INTERCEPT</span></div>
+        <h3>資安內外部情資蒐集紀錄 <span id="fileYear">每月 Excel</span></h3>
+        <div class="route"><span>內外部情資</span><i></i><span>🛸</span><i></i><span>A.5.7 稽核佐證</span></div>
+        <span class="pill" id="monthLabel">🗓️ 每日更新</span><span class="pill risk" id="riskPill" hidden></span>
+        <p>每日自動蒐集 TWCERT、NICS、iThome、TechNews 的漏洞與安全事件，並評估弱點處置期限；每月 Excel 下載留存，就是稽核佐證。</p>
+        <div class="acts">
+          <a class="btn acid wide" id="btnXlsx" href="#">⬇️ 下載本月 Excel</a>
+          <a class="btn sm" id="btnOther" href="#" hidden></a>
+          <a class="btn sm amb" id="btnOpen" href="#">🔎 查詢與下載專區</a>
+          <a class="btn sm" href="https://allanloplus.github.io/intelligence/" rel="noopener">📊 情資戰情看板</a>
+        </div>
+      </div>
+      <div class="focus">
+        <h3><span class="live"></span><span id="focusTitle">本月焦點情資</span></h3>
+        <div id="focusList"><div class="ph">正在解碼地球訊號…</div></div>
+      </div>
+    </div>
+    <h3 class="sub xl" data-t="情資官養成之路">情資官養成之路</h3>
+    <div class="grid g4" id="lvs"></div>
+  </section>
+  <section id="p-courses" role="tabpanel" hidden><div class="grid g3" id="courses"></div></section>
+  <section id="p-flows" role="tabpanel" hidden><div class="grid g5" id="flows"></div></section>
+  <section id="p-park" role="tabpanel" hidden><div class="grid g2 stack" id="park"></div></section>
+  <section id="p-cases" role="tabpanel" hidden>
+    <div class="seg" id="seg">
+      <button aria-pressed="true" data-v="files">🗂️ 企業個案</button><button aria-pressed="false" data-v="news">📰 資安日報</button><button aria-pressed="false" data-v="aicase">🤖 AI 開發個案</button>
+    </div>
+    <div class="grid g3" id="files"></div>
+    <div class="grid g3" id="news" hidden></div>
+    <div class="grid g3" id="aicase" hidden></div>
+    <div class="foot">
+      <a class="btn sm amb" id="caseRoom" href="#">🔍 進入資安個案研究室 ↗</a>
+      <a class="btn sm" id="newsAll" href="#">📰 看全部新聞個案 ↗</a>
+      <p class="note">每案含動畫閱讀、討論互動、決策模擬與教學手冊（90 分鐘）。個案改編自公開資料，人物與公司名稱均為虛構，僅供教學討論。</p>
+    </div>
+  </section>
+  <section id="p-quiz" role="tabpanel" hidden><div class="grid g2 stack" id="quiz"></div></section>
+  <section id="p-res" role="tabpanel" hidden>
+    <h3 class="sub xl" style="margin-top:0" data-t="教學資源">教學資源</h3>
+    <div class="grid g4" id="resList"></div>
+    <h3 class="sub xl" data-t="外部情資來源">外部情資來源</h3>
+    <div class="grid g4" id="srcList"></div>
+  </section>
+  <section id="p-arcade" role="tabpanel" hidden><div class="grid g5" id="arcade"></div></section>
+  </div>
+</main>
+</div>
+
+<div id="daily"></div>
+<script src="daily.js?v=20261208b"></script>
+<footer>
+  <div class="card log">
+    <h3><span>📓 ZORG 的地球觀察日誌</span><span>LOG-27001</span></h3>
+    <ol>
+      <li><span>#001</span><b>地球人以為資安是 IT 一個人的事。（觀察結果：錯誤）</b></li>
+      <li><span>#002</span><b>最強的防火牆，是每位員工的好習慣。</b></li>
+      <li><span>#003</span><b>稽核員不是敵人，是幫你找到護盾裂縫的人。</b></li>
+      <li><span>#004</span><b>管理階層定方向、資安長訂制度、IT 守系統——整艘船一起守。</b></li>
+      <li class="end"><span>結論</span><b>此星球值得保護。建議與 Allan × 阿拉蕾 建立外交關係。</b></li>
+    </ol>
+  </div>
+  <div class="about">
+    <div><img src="assets/img/allan-wink.webp" alt=""><span><b>Allan Lo 顧問</b><small>ISMS／PIMS 輔導顧問 · 驗證機構稽核員 · 專長資安與企業 MIS 管理</small></span></div>
+    <div><img src="assets/img/arale-laugh.webp" alt=""><span><b>阿拉蕾 ARALE</b><small>AI 小助手 · 課程動畫搭檔 · 口頭禪「幫腔上課囉！」</small></span></div>
+  </div>
+  <div class="contact">🌐 <a href="https://www.123hi.org/">www.123hi.org</a> · ✉️ <a href="mailto:allanlo.plus@gmail.com">allanlo.plus@gmail.com</a></div>
+  <div id="verSwitch" data-current="alien"></div>
+</footer>
+<script src="versions.js"></script>
+
+<button class="fab" id="fab" aria-label="回到艦橋">🛸 回到艦橋 ↑</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= 資料（各版首頁相同；新增資源時每個 home-*.html 都要一起改） ================= */
+const INTEL = "https://allanloplus.github.io/intelligence/";
+const INTEL_PAGE = "資安情資/資安情資蒐集紀錄";
+
+const SITE = "https://www.123hi.org/";
+
+const LEVELS = [
+  { ic: "📺", t: "情資作業動畫解說", d: "13 段動畫簡報：情資蒐集、脆弱性識別、AI 風險排序到稽核證據", p: "資安情資/資安情資作業動畫解說", c: "#15aabf" },
+  { ic: "🗺️", t: "內外部情資地圖", d: "內部事件與外部來源一張圖掌握", p: "資安情資/內外部情資地圖", c: "#4c6ef5" },
+  { ic: "📊", t: "資安情資戰情室", d: "內外部情資、脆弱性與處置成效儀表板，阿拉蕾語音導覽", p: "資安情資/資安情資戰情室dashboard", c: "#7950f2" },
+  { ic: "🎮", t: "情資官特訓營", d: "7 個關卡＋稽核大魔王，過關領結訓證書", p: "資安情資/遊戲學習-情資官特訓營", c: "#f08c00" }
+];
+const PARK = [
+  { ic: "🗓️", t: "ISMS 的一年", tag: "動畫", d: "每天像刷牙、每月像量血壓、每年像全身健檢：ISMS 的工作節奏", p: "isms工作觀/isms工作的一年", c: "#1c7ed6", x: 13, y: 30 },
+  { ic: "🗺️", t: "ISMS 工作地圖", tag: "互動動畫", d: "時間、流程、工作類別三種視角，看紀錄如何一天天累積", p: "isms工作觀/isms工作地圖", c: "#0ca678", x: 32, y: 68, low: true },
+  { ic: "🧭", t: "ISMS 工作地圖－系統體驗", tag: "系統體驗", d: "把程序書變成每天做得完的工作：每日巡檢、情資、月報與量測依頻率排好，點一下留紀錄", p: "isms工作觀/isms工作地圖_系統體驗", c: "#1098ad" },
+  { ic: "🏘️", t: "ISMS 資安小鎮", tag: "互動地圖", d: "點建築，阿拉蕾帶路認識各部門的 ISMS 工作與稽核準備度", p: "isms工作觀/isms資安小鎮", c: "#e8590c", x: 52, y: 28 },
+  { ic: "🎲", t: "ISMS 大富翁", tag: "桌遊 1～4 人", d: "擲骰子走完資安一年，蒐集紀錄卡、擋下事件，年底外部稽核拿驗證", p: "isms工作觀/isms大富翁遊戲", c: "#e03131", x: 70, y: 66, low: true },
+  { ic: "🏰", t: "實體安全大冒險", tag: "自由探索", d: "探索 16 個 A.7 實體安全控制項，區域安全與設備安全一次認識", p: "isms工作觀/實體安全大冒險", c: "#7048e8", x: 88, y: 30 }
+];
+const CASE_URL = "https://allanloplus.github.io/CASE/";
+const CASES = [
+  { id: "S115001", cat: "威脅情資", t: "總經理先看到新聞：PHP2Shell 情資應變的 48 小時", o: "PHP2Shell 重大漏洞外洩與緊急修補", tags: ["威脅情資", "漏洞管理", "資產盤點", "委外管理"] },
+  { id: "S111001", cat: "資訊保護", t: "倒數十天：艾倫建設的勒索軟體風暴", o: "上市公司遭勒索軟體攻擊，海量資料遭洩", tags: ["勒索軟體", "雙重勒索", "備份與復原", "重大訊息"] },
+  { id: "S111002", cat: "資訊保護", t: "補丁之後：艾倫普拉斯科技的 Log4j 供應鏈風暴", o: "Log4j 重大資安漏洞揭露半年後仍不可大意", tags: ["Log4Shell", "軟體供應鏈", "修補管理", "SBOM"] },
+  { id: "S111003", cat: "資訊保護", t: "沒收回的那把鑰匙：艾倫普拉斯傳媒的跨年直播危機", o: "離職員工偷刪前東家資料，該當何罪？", tags: ["離職管理", "帳號註銷", "雲端金鑰", "共用帳號"] },
+  { id: "S111004", cat: "資訊保護", t: "畫面不能重拍：曦光傳媒的片庫歸零事件", o: "電視台新聞片庫慘遭協力廠商刪除", tags: ["委外管理", "備份與復原", "RPO／RTO", "變更管理"] },
+  { id: "S111005", cat: "資訊保護", t: "起飛之前：艾倫普拉斯科技的營業秘密保衛戰", o: "離職時請別帶走公司的營業秘密", tags: ["營業秘密", "內部威脅", "離職管理", "日誌監控"] }
+];
+const THINKTANK = "isms智庫";   /* Allan's ISMS智庫（每月一期） */
+const AICASE = [
+  { ic: "🤝", t: "上集：AI 協作開發過程紀錄", d: "ISMS 顧問與 AI 小助理約 49 小時，把一張心智圖變成上線系統", p: "ai寫的個案/ai協作開發系統個案" },
+  { ic: "🧭", t: "下集：AI 開發系統之安全檢測（總覽）", d: "同一套系統從盤點、檢測到報告的完整案例", p: "ai寫的個案/ai開發系統之安全檢測個案/總覽ai系統安全檢測個案" },
+  { ic: "🧾", t: "XBOM 對話教學", d: "XBOM 是什麼、怎麼做、能證明什麼，對應 SSDLC 與 ISO 27001", p: "ai寫的個案/ai開發系統之安全檢測個案/xbom-對話教學" },
+  { ic: "🔬", t: "安全檢測對話教學", d: "源碼檢測、存取控制測試、滲透測試各自證明什麼", p: "ai寫的個案/ai開發系統之安全檢測個案/安全檢測對話教學" },
+  { ic: "📑", t: "解讀第三方檢測報告", d: "先看的五件事、逐節讀法與品質判斷", p: "ai寫的個案/ai開發系統之安全檢測個案/解讀第三方檢測報告" },
+  { ic: "🧑‍🏫", t: "延伸：安全檢測顧問輔導實務", d: "顧問如何帶客戶從接案做到移交", p: "ai寫的個案/ai開發系統之安全檢測個案/延伸安全檢測顧問輔導實務" },
+  { ic: "🖥️", t: "本個案的 PMS 系統", d: "以 ISMS 為基礎的專案安全管理系統", p: "https://pms.medsigtw.com/" },
+  { ic: "📡", t: "AI 開發個案：資安情資蒐集自動化", d: "會自我檢查的自動化：從一張表長成每日自動蒐集的情資網站", p: "ai寫的個案/ai開發個案-資安情資蒐集自動化" },
+];
+const NEWS_URL = "https://allanloplus.github.io/case_isnews/";
+const NEWS = [
+  { slug: "2026-10-synology-c3rb3r", sev: "重大", date: "2026-10-30", src: "iThome 新聞", t: "群暉 NAS 遭 C3RB3R 勒索軟體攻擊：被遺忘的更新與備份", d: "鎖定未更新的群暉 NAS 加密勒索；「沒更新、對外曝露、備份放同一台」是共同破口。附互動式勒索攻防模擬器。", tp: ["勒索軟體", "備份與復原", "漏洞管理"] },
+  { slug: "2026-10-91app-breach", sev: "重大", date: "2026-10-30", src: "今周刊", t: "91APP 資料庫遭 AI 代理攻擊：一個未更新的內部工具，波及 1,329 個品牌", d: "內部工具未更新被 AI 自主滲透工具打入，再從 GitLab 取得資料庫金鑰；SaaS 供應鏈與個資責任一次看。", tp: ["個資保護", "供應鏈", "AI 資安"] },
+  { slug: "2026-10-php2shell", sev: "緊急", date: "2026-10-29", src: "非凡商業台", t: "AI 揪出潛藏十多年的 PHP 漏洞：PHP2Shell 與資安雙面刃", d: "全球約七成網站使用的 PHP 爆出免登入 RCE 漏洞，攻擊早於修補，日本與歐洲大量預防性關站。", tp: ["漏洞管理", "事件應變", "AI 資安"] }
+];
+const ARCADE = [
+  { ic: "📖", t: "ALLAN 家族說故事劇場", d: "第一號作品《花草派》：2010 年手繪繪本，由 Allan 家族重新配音演出", u: "https://allanloplus.github.io/picture-book99/", c: "#ff8cf5" },
+  { ic: "⛰️", t: "跟著 Allan 走一趟特富野古道", d: "Allan 當領隊：鄒族獵徑、運材鐵道、交通路線與古道小遊戲", u: "https://allanloplus.github.io/Tefuye_Historic_Trail/", c: "#69db7c" },
+  { ic: "🃏", t: "Allan 與阿拉蕾的橋牌桌", d: "四人合約橋牌：和阿拉蕾搭檔，對抗駭客小黑與釣魚怪", u: "https://allanloplus.github.io/bridge/", c: "#4dabf7" },
+  { ic: "🐷", t: "Allan 的拱豬夜市", d: "夜市開桌拱豬：♠Q 是勒索豬，♦J 是資安預算羊", u: "https://allanloplus.github.io/Gong_Zhu/", c: "#ffa94d" },
+  { ic: "🎴", t: "Allan's 資安大老二", d: "環島攻防戰：出一張牌走一站，先回台北 101 拿資安認證；鐵支＝零時差攻擊", u: "https://allanloplus.github.io/big2/", c: "#ff6b6b" },
+  { ic: "🧋", t: "Allan's 資安大富翁－快樂遊台灣", d: "22 縣市環島大富翁：吃在地美食、認養縣市當資安守護者，把韌性指數推到 100%", u: "https://allanloplus.github.io/Monopoly/", c: "#38d9a9" },
+  { ic: "🍜", t: "Allan 在哪裡？要吃甚麼？", d: "選心情、看天氣、挑飯友，阿拉蕾從 373 道台灣美食幫你挑", u: "https://allanloplus.github.io/What-to-eat/", c: "#ffd43b" },
+  { ic: "🌴", t: "Allan 下南洋（光榮徽章版）", d: "馬來西亞駐外 878 天：357 篇日誌、台北⇄檳城航線地圖與南洋奇幻之旅勳章", u: "https://allanloplus.github.io/AllanWentToNayang/", c: "#a9e34b" },
+  { ic: "🏯", t: "Allan Lo 和你逛文化", d: "臺灣文化資產知性旅遊地圖：嘉義市、嘉義縣、雲林縣、臺南市，語音導覽、老地圖時光機與文資護照", u: "https://cultural.123hi.org/guide/", c: "#e8a87c" },
+  { ic: "🚉", t: "Allan's 文化知識學習：影片導讀", d: "嘉義與臺南車站：同一位建築師，一座風華再現、一座風華再見？", u: "https://allanlo-g.github.io/Train_Station/", c: "#74c0fc" },
+  { ic: "🌆", t: "Allan's 城市烏托邦", d: "一座把「陪伴」當成市政的想像城市：每天六則街區小事、陪伴地圖、心事信箱與心情日記", u: "https://allanloplus.github.io/City_Vision/", c: "#91a7ff" },
+  /* 系列作品固定放最後（Allan 指定），整列顯示才不會在中間留空格 */
+  { ic: "🏭", t: "Allan's 幻想工廠", d: "AI 生成的虛擬磁鐵工廠系列：從 3D 廠區、生產線到智慧工廠構想，全部是虛構的模擬遊戲", u: "https://allanlo-g.github.io/Magnet_plant/site.html", c: "#ffa8a8",
+    /* 系列作品：main＝主要入口那顆按鈕的文字；sub＝附屬遊戲 */
+    main: "🏭 主入口：工廠活動",
+    sub: [["🧲 工廠生產線", "https://allanlo-g.github.io/Magnet_plant/"], ["🤖 AI 智慧工廠建構構想", "https://allanlo-g.github.io/Magnet_plant/ai_factory.html"], ["📋 MES 建置藍圖", "https://allanlo-g.github.io/Magnet_plant/mes_plan.html"], ["🦾 機器手臂導入", "https://allanlo-g.github.io/Magnet_plant/robot_arm.html"], ["📐 排列自動化", "https://allanlo-g.github.io/Magnet_plant/arrange_auto.html"], ["🪔 拿督公祈福卡", "https://allanlo-g.github.io/Magnet_plant/blessing.html"], ["✨ 無人機夜空表演", "https://allanlo-g.github.io/Magnet_plant/drone_show.html"]] }
+];
+const COURSES = [
+  { big: "資安<br>學堂", badge: "訓練平台", name: "資安學堂・企業教育訓練", p: "資安學堂", img: "arale-thumb", bg: "linear-gradient(160deg,#0ca678,#1d4ed8)" },
+  { big: "ISO<br>27001", badge: "互動教材", name: "ISO27001 完整線上互動教材", p: "課程動畫/iso27001完整線上互動教材", img: "allan-point", bg: "linear-gradient(160deg,#1d4ed8,#14213d)" },
+  { big: "ISO<br>27701", badge: "隱私管理", name: "ISO27701 完整線上課程", p: "課程動畫/iso27701完整線上課程", img: "arale-explain", bg: "linear-gradient(160deg,#9c36b5,#5f3dc4)" },
+  { big: "ISO<br>42001", badge: "AI 管理", name: "ISO42001 完整線上課程", p: "課程動畫/iso42001完整線上課程", img: "arale-wow", bg: "linear-gradient(160deg,#f76707,#c92a2a)" },
+  { big: "TISAX", badge: "汽車產業", name: "TISAX 要求完整解說", p: "課程動畫/tisax要求完整解說", img: "allan-think", bg: "linear-gradient(160deg,#495057,#212529)" },
+  { big: "3<br>MIN", badge: "快速入門", name: "3 分鐘和 ISO27001", p: "課程動畫/3分鐘和iso27001", img: "arale-laugh", bg: "linear-gradient(160deg,#37b24d,#087f5b)" },
+  { big: "MIND<br>MAP", badge: "心智圖", name: "用心智圖了解 ISO27001", p: "課程動畫/用心智圖了解iso27001", img: "arale-think", bg: "linear-gradient(160deg,#fab005,#e67700)" },
+  { big: "資安<br>宣導", badge: "年度必修", name: "Allan 的年度資安宣導", p: "課程動畫/allan的年度資安宣導", img: "allan-laugh", bg: "linear-gradient(160deg,#15aabf,#1864ab)" },
+  { big: "TISAX<br>EN", badge: "English", name: "ISA 2027 for TISAX — Requirements Explained", p: "課程動畫/tisax要求完整解說_英文版", img: "allan-smile", bg: "linear-gradient(160deg,#1864ab,#212529)" },
+  { big: "資安法", badge: "事件通報", name: "資通安全法－資安事件通報", p: "課程動畫/資通安全法-資安事件通報", img: "allan-surprised", bg: "linear-gradient(160deg,#e03131,#862e9c)" }
+];
+const FLOWS = [["治理", "🏛️"], ["人員安全", "👥"], ["資訊保護", "🔐"], ["資產管理", "📦"], ["存取管理", "🔑"], ["保全組態", "⚙️"], ["實體安全", "🏢"],
+  ["威脅與弱點管理", "🛡️"], ["應用程式安全", "🧩"], ["系統與網路安全", "🌐"], ["供應者安全管理", "🤝"], ["資安事件管理", "🚨"], ["持續性", "♻️"], ["資訊安全保證", "✅"], ["遵循性", "📜"]];
+const QUIZ = [["📋 ISMS 導入專案課後測驗", "課後測驗專區/isms導入專案課後測驗"], ["🧠 資安課程課後測驗", "課後測驗專區/資安課程課後測驗"], ["🕵️ ISMS Auditor 知識測驗", "課後測驗專區/isms-auditor知識測驗"], ["💻 Allan's IT 知識測驗", "課後測驗專區/allans-it知識測驗"]];
+const RES = [
+  ["27001", "ISO27001 教學資源", "教學網站", "https://sites.google.com/123hi.org/iso27001/", "#1d4ed8"],
+  ["27701", "ISO27701 教學資源", "條文解說簡報", "https://sites.google.com/view/allanlo-iso27701/iso27701%E6%A2%9D%E6%96%87%E8%A7%A3%E8%AA%AA%E7%B0%A1%E5%A0%B1", "#9c36b5"],
+  ["TX", "TISAX 教學資源", "汽車產業資安", "https://sites.google.com/123hi.org/tisax/", "#495057"],
+  ["展示", "ISMS 系統化展示", "系統實作範例", "https://sites.google.com/view/allantest001/", "#0b7285"],
+  ["▶", "YouTube－AllanLo", "上課影音", "https://www.youtube.com/channel/UCnsy7Lewl-4BIw4T5J2vV4Q", "#e03131"],
+  ["iT", "iT 邦幫忙文章", "Allan 的技術文章", "https://ithelp.ithome.com.tw/users/20151950/articles", "#2b8a3e"],
+  ["影音", "資安教學影音整理", "分類影音資源", "教學資源/allan的資安教學分類影音資源整理", "#e67700"],
+  ["地圖", "內外部情資地圖", "資安情資", "資安情資/內外部情資地圖", "#c92a2a"]
+];
+const SRC = [
+  ["NICS", "國家資通安全研究院", "漏洞新聞、漏洞公告", "https://www.nics.nat.gov.tw/", "#1d4ed8"],
+  ["TW", "TWCERT/CC", "資安新聞、通報", "https://www.twcert.org.tw/", "#0f766e"],
+  ["H", "H-ISAC", "衛福部資安分享中心", "https://hisac.nat.gov.tw/", "#be123c"],
+  ["F", "F-ISAC", "金融資安分享", "https://www.fisac.tw/", "#a16207"],
+  ["iT", "iThome 資安", "資安日報、週報", "https://www.ithome.com.tw/security", "#c2410c"],
+  ["TN", "TechNews 資安", "科技新報資安快報", "https://infosecu.technews.tw/", "#334155"],
+  ["TM", "趨勢科技研究", "威脅研究報告", "https://www.trendmicro.com/zh_tw/research.html", "#dc2626"],
+  ["月報", "政府機關資安月報", "數位發展部資安署", "https://moda.gov.tw/ACS/press/report/670", "#4338ca"]
+];
+
+
+
+/* 八個地球資安標本＝八個分類。x/y 是標本在舷窗裡的位置（%），後排四個、前排四個。
+   spec 是 Zorg 給標本取的名字；talk：[誰, 表情, 台詞]，z＝Zorg 外星觀察員（先誤解），a/b＝Allan／阿拉蕾（解釋） */
+const TABS = [
+  { id: "intel", e: "📡", t: "資安情資", spec: "神秘訊號接收器", x: 14, y: 64, c: "#b6ff3b", face: "arale-wave", d: "客戶每月必下載，留存作為 ISO/IEC 27001:2022 A.5.7 威脅情資紀錄",
+    talk: [["z", "", "偵測到地球人每月固定下載一種叫 Excel 的發光文件。推測：宗教儀式。"], ["a", "allan-point", "不是儀式啦！那是 A.5.7 威脅情資紀錄，稽核會看的。"], ["b", "arale-thumb", "每月下載留存，地球就多一層護盾 🛡️"]] },
+  { id: "courses", e: "📺", t: "課程動畫", spec: "會說話的發光盒", x: 38, y: 63, c: "#3df2ff", face: "arale-explain", d: "Allan 與阿拉蕾主演的完整線上課程與互動教材",
+    talk: [["z", "", "這個盒子裡有兩個地球人一直講話，九集都講不停。"], ["b", "arale-explain", "那是我們的課程動畫！27001、27701、42001、TISAX 都有～"], ["a", "allan-smile", "外星朋友想學 ISMS，從第一集看起就對了。"]] },
+  { id: "flows", e: "🗿", t: "ISMS 流程", spec: "十五層流程圖騰", x: 62, y: 63, c: "#8b9dff", face: "arale-mini", d: "15 個運作流程，一站一支動畫，看懂整個 ISMS",
+    talk: [["z", "", "地球人把工作刻成 15 層圖騰，A01 到 A15。非常神秘。"], ["a", "allan-point", "那是 ISMS 的 15 個運作流程，一層一支動畫。"], ["b", "arale-cheer", "串起來就是整個 ISMS，一點都不神秘！"]] },
+  { id: "park", e: "🎡", t: "主題樂園", spec: "旋轉式學習裝置", x: 86, y: 64, c: "#7ee081", face: "allan-laugh", d: "ISMS 工作觀：用動畫、地圖和遊戲，玩出對 ISMS 的整體感",
+    talk: [["z", "", "地球人竟然用遊戲學管理制度？我們星球只會用雷射。"], ["b", "arale-wow", "有小鎮、有大富翁，邊玩邊懂 ISMS！"], ["a", "allan-point", "工作地圖還有系統體驗版，點一下就留紀錄。"]] },
+  { id: "cases", e: "🗂️", t: "個案研究", spec: "地球事故檔案", x: 24, y: 81, c: "#ffb703", face: "allan-think", d: "真實事件改編的企業個案、新聞拆解的「資安日報」，以及 AI 開發個案（協作開發、安全檢測、情資蒐集自動化）",
+    talk: [["z", "", "截收大量地球事故檔案：密碼外洩、勒索、供應鏈……地球好危險。"], ["a", "allan-think", "所以我們把新聞拆成個案，一起討論「如果是我們公司」。"], ["b", "arale-confused", "人物與公司都是虛構的，放心辦案 🕵️"]] },
+  { id: "quiz", e: "📜", t: "課後測驗", spec: "智力試煉石板", x: 42, y: 82, c: "#ff7a59", face: "allan-point", d: "上完課了嗎？來檢查學習成果",
+    talk: [["z", "", "發現試煉石板。地球人必須通過它才能取得……證照？"], ["a", "allan-point", "上完課來測一下，看看學到多少。"], ["b", "arale-cheer", "答對送你一顆外星糖果 🍬"]] },
+  { id: "res", e: "📚", t: "教學資源", spec: "超重知識堆疊塊", x: 59, y: 82, c: "#c58bff", face: "allan-smile", d: "教學網站、影音文章，以及常用的外部情資來源",
+    talk: [["z", "", "警告：這堆知識塊重量超標，母艦快載不動了。"], ["a", "allan-smile", "教學網站、影音、文章都在這，還有常用的外部情資來源。"], ["b", "arale-think", "外部情資來源像電波望遠鏡，24 小時幫你聽 📡"]] },
+  { id: "arcade", e: "🕹️", t: "AI 遊樂場", spec: "時間吞噬裝置", x: 76, y: 81, c: "#ff3df2", face: "arale-laugh", d: "下課時間！Allan 用 AI 做的遊戲與小作品",
+    talk: [["z", "", "警告：此裝置會讓地球人忘記下班時間。"], ["b", "arale-laugh", "下課時間！來玩 Allan 用 AI 做的遊戲～"], ["a", "allan-oops", "有幾款藏了資安梗，外星人玩了也會笑。"]] }
+];
+
+/* ================= 共用 ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const siteUrl = p => /^(https?:|#)/.test(p) ? p : SITE + p.split("/").map(encodeURIComponent).join("/");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const row = (href, ic, t, d, c, icCls = "") => `<a class="row" ${c ? `style="--c:${c}"` : ""} href="${esc(href)}" rel="noopener"><span class="ic ${icCls}">${ic}</span><span class="tx">${t}${d ? `<small>${d}</small>` : ""}</span></a>`;
+
+
+/* ================= 外星文與翻譯機 ================= */
+const RUNES = Array.from("ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟᚣᚤᚥᛯᛰ");
+const glyph = s => Array.from(String(s)).map(ch => /[\s·｜|，。、！？：「」（）()0-9A-Za-z.]/.test(ch) || ch.codePointAt(0) > 0xFFFF ? ch : RUNES[(ch.codePointAt(0) * 7) % RUNES.length]).join("");
+let xlOn = true;
+const timers = new WeakMap();
+/* 文字先以外星符文出現，再一個字一個字解碼成中文；翻譯機關掉時只顯示符文 */
+function decode(el, text, speed = 22) {
+  el.dataset.t = text; clearInterval(timers.get(el));
+  if (!xlOn) { el.textContent = glyph(text); return; }
+  if (reduce) { el.textContent = text; return; }
+  const chars = Array.from(text), g = Array.from(glyph(text)); let n = 0;
+  el.textContent = g.join("");
+  timers.set(el, setInterval(() => {
+    n += 1; el.textContent = chars.slice(0, n).join("") + g.slice(n).join("");
+    if (n >= chars.length) clearInterval(timers.get(el));
+  }, speed));
+}
+$("#xlBtn").addEventListener("click", () => {
+  xlOn = !xlOn;
+  $("#xlBtn").setAttribute("aria-pressed", xlOn); $("#xlBtn").textContent = xlOn ? "🔤 翻譯機 ON" : "👽 翻譯機 OFF";
+  document.querySelectorAll(".xl,[data-t]").forEach(el => { if (el.dataset.t) { clearInterval(timers.get(el)); el.textContent = xlOn ? el.dataset.t : glyph(el.dataset.t); } });
+  toast(xlOn ? "翻譯機已開啟：歡迎回到地球語 🌏" : "翻譯機已關閉：你現在看到的是外星原文 👽");
+});
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+setInterval(function tick() { const d = new Date(), p = n => String(n).padStart(2, "0"); $("#clock").textContent = `地球時間 ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; return tick; }(), 1000);
+
+/* ================= 舷窗場景 ================= */
+let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+{ let x = 0, s = ""; while (x < 400) { const w = 6 + rnd() * 16, h = 8 + rnd() * 30; s += `<rect x="${x.toFixed(1)}" y="${(40 - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`;
+    if (rnd() < .6) s += `<rect x="${(x + w / 3).toFixed(1)}" y="${(40 - h + 4).toFixed(1)}" width="1.6" height="1.6" fill="#ffe066"/>`; x += w + rnd() * 4; }
+  $("#skyline").innerHTML = `<g fill="#1c1236">${s}</g>`; }
+$("#glass").insertAdjacentHTML("beforeend", TABS.map((t, i) => `<button class="spc" role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="false" style="--x:${t.x};--y:${t.y};--c:${t.c};--lift:${t.y > 70 ? 36 : 20}cqw"><span class="o">${t.e}</span><span class="lb"><small>${String(i + 1).padStart(2, "0")}</small><span class="xl" data-t="${esc(t.t)}">${esc(t.t)}</span></span></button>`).join(""));
+$("#dots").innerHTML = TABS.map(() => "<span></span>").join("");
+$("#cow").addEventListener("click", () => {
+  const c = $("#cow"); c.classList.remove("up"); void c.offsetWidth; c.classList.add("up");
+  say(["z", "", "這是乳牛，不是資安標本。依星際公約，放回去。🐄"]);
+});
+
+/* ================= 面板內容 ================= */
+$("#lvs").innerHTML = LEVELS.map((l, i) => row(siteUrl(l.p), l.ic, `<span class="tg">Lv.${i + 1}</span>${esc(l.t)}`, "", l.c)).join("");
+$("#courses").innerHTML = COURSES.map(c => `<a class="row" href="${esc(siteUrl(c.p))}" rel="noopener"><span class="ic txt wide" style="background:${c.bg}">${c.big}</span><span class="tx">${esc(c.name)}<small>${esc(c.badge)}</small></span></a>`).join("");
+$("#flows").innerHTML = FLOWS.map(([f, ic], i) => {
+  const no = String(i + 1).padStart(2, "0");
+  return `<a class="tile" href="${esc(siteUrl(`課程動畫/isms運作流程課程解說/a${no}_${f}流程`))}" rel="noopener"><span class="e">${ic}</span><small>A${no}</small><b>${esc(f)}</b></a>`;
+}).join("");
+$("#park").innerHTML = PARK.map(a => row(siteUrl(a.p), a.ic, `<span class="tg">${esc(a.tag)}</span>${esc(a.t)}`, esc(a.d), a.c)).join("");
+$("#files").innerHTML = CASES.map(c => `<article class="case"><span class="no">CASE ${esc(c.id)} · ${esc(c.cat)}</span><b>${esc(c.t)}</b><small>改編自：${esc(c.o)}</small>
+  <div class="acts"><a class="btn sm gold" href="${CASE_URL}#${esc(c.id)}-read" rel="noopener">📖 開始閱讀</a><a class="btn sm" href="${CASE_URL}#${esc(c.id)}-discuss" rel="noopener">💬 討論互動</a></div></article>`).join("");
+$("#news").innerHTML = NEWS.map(n => `<a class="case" href="${NEWS_URL}cases/${esc(n.slug)}/" rel="noopener"><span class="no"><span class="tg sev ${n.sev === "緊急" ? "urgent" : ""}">${esc(n.sev)}</span>${esc(n.date.replace(/-/g, "/"))} · ${esc(n.src)}</span><b>${esc(n.t)}</b><small>${esc(n.d)}</small></a>`).join("");
+$("#aicase").innerHTML = AICASE.map(a => row(siteUrl(a.p), a.ic, esc(a.t), esc(a.d))).join("");
+$("#heroThink").href = siteUrl(THINKTANK);
+$("#caseRoom").href = siteUrl("ai寫的個案/資安個案研究室");
+$("#newsAll").href = siteUrl("ai寫的個案/從新聞看個案");
+$("#seg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("#seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  ["files", "news", "aicase"].forEach(v => $("#" + v).hidden = b.dataset.v !== v);
+});
+$("#quiz").innerHTML = QUIZ.map(([t, p]) => { const [ic, ...rest] = t.split(" "); return row(siteUrl(p), ic, esc(rest.join(" ")), ""); }).join("");
+const lk = ([ic, t, d, u, c]) => row(siteUrl(u), esc(ic), esc(t), esc(d), c, "txt");
+$("#resList").innerHTML = RES.map(lk).join("");
+$("#srcList").innerHTML = SRC.map(lk).join("");
+/* 系列作品（有 sub 的項目）：整列顯示，主入口與附屬遊戲各是一格等寬的連結（手機兩欄） */
+const serChip = "display:flex;align-items:center;justify-content:center;padding:6px 8px;border:1px solid currentColor;border-radius:12px;font-size:13px;font-weight:700;line-height:1.35;text-align:center;text-decoration:none;color:inherit";
+const serLinks = g => `<a style="${serChip};background:${g.c};color:#1b1230;border-color:${g.c}" href="${esc(g.u)}" rel="noopener">${esc(g.main)}</a>` + g.sub.map(([t, u]) => `<a style="${serChip}" href="${esc(u)}" rel="noopener">${esc(t)}</a>`).join("");
+$("#arcade").innerHTML = ARCADE.map(g => g.sub
+  ? `<div class="tile" style="--c:${g.c};grid-column:1/-1"><span class="e">${g.ic}</span><b>${esc(g.t)}</b><span class="d clamp">${esc(g.d)}</span><span style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(138px,22%),1fr));gap:6px;width:100%;margin-top:6px">${serLinks(g)}</span></div>`
+  : `<a class="tile" style="--c:${g.c}" href="${esc(g.u)}" rel="noopener"><span class="e">${g.ic}</span><b>${esc(g.t)}</b><span class="d clamp">${esc(g.d)}</span></a>`).join("");
+
+
+document.querySelectorAll(".think").forEach(a => a.href = siteUrl(THINKTANK));
+
+/* ================= 通訊：Zorg 先誤解，Allan／阿拉蕾解釋 ================= */
+const WHO = { z: ["Zorg", "外星觀察員"], a: ["Allan", "地球聯絡官"], b: ["阿拉蕾", "AI 翻譯官"] };
+let talk = TABS[0].talk, ti = 0, loopTimer;
+function say([w, face, text]) {
+  $("#cAlien").hidden = w !== "z"; $("#cFace").hidden = w === "z";
+  if (w !== "z") $("#cFace").src = `assets/img/${face}.webp`;
+  $("#cName").textContent = WHO[w][0]; $("#cRole").textContent = WHO[w][1];
+  $("#say").className = "say" + (w === "z" ? " z" : "");
+  decode($("#say"), text, 32);
+  document.querySelectorAll(".holo").forEach(h => h.classList.toggle("talk", h.dataset.w === w));
+  clearTimeout(loopTimer); loopTimer = setTimeout(next, 6000);
+}
+function next() { say(talk[ti++ % talk.length]); }
+function sayAs(w) {
+  for (let k = 0; k < talk.length; k++) if (talk[(ti + k) % talk.length][0] === w) { ti += k; break; }
+  next();
+}
+document.querySelectorAll("[data-w]").forEach(b => b.addEventListener("click", () => sayAs(b.dataset.w)));
+$("#say").addEventListener("click", next);
+
+/* ================= 採集標本（換分類） ================= */
+const N = TABS.length, got = new Set();
+let cur = -1, liftT;
+function show(i, byUser) {
+  i = (i + N) % N;
+  const t = TABS[i], prev = TABS[(i - 1 + N) % N], nx = TABS[(i + 1) % N];
+  const ufo = $("#ufo"), beam = $("#beam");
+  /* 飛碟先飛過去，再打光束把標本吸起來 */
+  ufo.style.setProperty("--x", t.x); beam.style.setProperty("--x", t.x); beam.style.setProperty("--y", t.y);
+  const moved = cur !== i && cur >= 0 && !reduce;
+  beam.classList.remove("on"); clearTimeout(liftT);
+  TABS.forEach((x, k) => { $(`#t-${x.id}`).setAttribute("aria-selected", "false"); $(`#t-${x.id}`).tabIndex = k === i ? 0 : -1; $(`#p-${x.id}`).hidden = k !== i; });
+  liftT = setTimeout(() => { beam.classList.add("on"); $(`#t-${t.id}`).setAttribute("aria-selected", "true"); }, moved ? 600 : 0);
+  cur = i;
+  got.add(i); $(`#t-${t.id}`).classList.add("got");
+  document.querySelectorAll("#dots span").forEach((d, k) => d.classList.toggle("on", got.has(k)));
+  $("#pCount").textContent = `${got.size}/${N}`;
+  if (got.size === N && !$("#pMsg").dataset.done) {
+    $("#pMsg").dataset.done = 1; $("#pMsg").innerHTML = "🏅 <b>採集完成！</b>地球資安文明等級：<b>A</b>";
+    setTimeout(() => toast("🏅 八個標本採集完成！Zorg：此星球值得保護。"), 900);
+  }
+  $("#panel").style.setProperty("--tc", t.c);
+  $("#sSp").textContent = t.e;
+  $("#sNo").textContent = `標本 #${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")} · ${t.spec}`;
+  decode($("#sTitle"), t.t, 60); decode($("#sDesc"), t.d, 14);
+  $("#sRune").textContent = glyph(t.spec + t.d).slice(0, 40);
+  $("#prevBtn").innerHTML = `◀ #${String((i - 1 + N) % N + 1).padStart(2, "0")}<b>${esc(prev.t)}</b>`;
+  $("#nextBtn").innerHTML = `#${String((i + 1) % N + 1).padStart(2, "0")} ▶<b>${esc(nx.t)}</b>`;
+  talk = t.talk; ti = 0; next();
+  if (byUser) {
+    history.replaceState(null, "", "#" + t.id);
+    const r = $("#panel").getBoundingClientRect();
+    if (r.top > innerHeight * .85) setTimeout(() => $("#panel").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), moved ? 900 : 300);
+  }
+}
+$("#glass").addEventListener("click", e => { const b = e.target.closest(".spc"); if (b) show(TABS.findIndex(t => "t-" + t.id === b.id), true); });
+$("#glass").addEventListener("keydown", e => {
+  const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d || !e.target.closest(".spc")) return;
+  e.preventDefault(); show(cur + d, true); $(`#t-${TABS[cur].id}`).focus();
+});
+$("#prevBtn").addEventListener("click", () => show(cur - 1, true));
+$("#nextBtn").addEventListener("click", () => show(cur + 1, true));
+$("#goIntel").addEventListener("click", () => { show(0, true); setTimeout(() => $("#panel").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 300); });
+const fromHash = () => Math.max(0, TABS.findIndex(t => "#" + t.id === location.hash));
+addEventListener("hashchange", () => show(fromHash()));
+decode($(".title p"), $(".title p").dataset.t, 18);
+show(fromHash());
+
+const fab = $("#fab");
+new IntersectionObserver(([e]) => fab.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)).observe($("#port"));
+fab.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
+
+/* 地球威脅指數：本月高風險比例（0–40% 對應指針左到右） */
+function updateGauge(total, high, kev, latest) {
+  const r = total ? high / total : 0, lv = r < .1 ? ["低", "#b6ff3b"] : r < .25 ? ["中", "#ffb703"] : ["高", "#ff3d5a"];
+  $("#needle").style.transform = `rotate(${-90 + 180 * Math.min(1, r / .4)}deg)`;
+  $("#gLevel").innerHTML = `威脅等級：<b style="color:${lv[1]}">${lv[0]}</b>（高風險 ${Math.round(r * 100)}%）`;
+  $("#gTotal").textContent = total; $("#gHigh").textContent = high; $("#gKev").textContent = kev;
+  $("#gMonth").textContent = `${latest.year}/${String(latest.month).padStart(2, "0")}`;
+}
+
+/* ================= 情資：每月下載與焦點（讀取情資蒐集紀錄網站，邏輯同其他版首頁） ================= */
+const TODAY = (() => { const m = location.search.match(/[?&]today=(\d{4})-(\d{1,2})-(\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3], 23, 59) : new Date(); })();
+$("#btnXlsx").href = $("#btnOpen").href = siteUrl(INTEL_PAGE);   /* 讀不到資料時，按鈕都帶到查詢與下載專區 */
+
+/* 以中文檔名下載（跨網域連結無法指定檔名，所以先抓成 blob）；失敗就直接開啟原連結 */
+function bindDownload(a, url, name) {
+  a.href = url; a.hidden = false;
+  a.onclick = async e => {
+    if (a.dataset.busy) return e.preventDefault();
+    e.preventDefault(); a.dataset.busy = 1;
+    try {
+      const blob = await (await fetch(url)).blob(), t = document.createElement("a");
+      t.href = URL.createObjectURL(blob); t.download = name; t.target = "_self";
+      document.body.appendChild(t); t.click(); t.remove(); setTimeout(() => URL.revokeObjectURL(t.href), 4000);
+    } catch (err) { window.open(url, "_blank", "noopener"); }
+    delete a.dataset.busy;
+  };
+}
+const ymd = s => { const m = String(s || "").match(/(\d{4})-(\d{1,2})-(\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+
+(async () => {
+  const fail = () => { $("#gLevel").textContent = "訊號中斷，請到查詢與下載專區"; $("#focusList").innerHTML = `<div class="ph">請點「查詢與下載專區」查看最新情資。</div>`; };
+  let idx;
+  try { idx = await (await fetch(`${INTEL}data/index.json`, { cache: "no-store" })).json(); } catch (e) { return fail(); }
+  const nowKey = TODAY.getFullYear() * 12 + TODAY.getMonth();
+  const months = Object.entries(idx.years || {}).flatMap(([y, v]) => (v.months || []).map(m => ({ ...m, year: +y })))
+    .filter(m => m.count > 0 && m.year * 12 + m.month - 1 <= nowKey).sort((a, b) => b.year * 12 + b.month - (a.year * 12 + a.month));
+  if (!months.length) return fail();
+  const latest = months[0];
+  const isThisMonth = latest.year === TODAY.getFullYear() && latest.month === TODAY.getMonth() + 1;
+
+  /* 主要下載＝客戶要留存的「完整月份」：每月 1–15 日是上個月，16 日起換成本月（累計中）；另一個月份放在旁邊 */
+  const full = months.find(m => m.year * 12 + m.month - 1 < nowKey), prog = isThisMonth ? latest : null;
+  const main = (prog && (TODAY.getDate() > 15 || !full)) ? prog : (full || latest), side = main === prog ? full : prog;
+  const yr = m => m.year === TODAY.getFullYear() ? "" : `${m.year} 年 `;
+  const label = m => m === prog ? `${yr(m)}${m.month} 月 Excel（本月累計中）` : `${yr(m)}${m.month} 月 Excel（完整月份）`;
+  $("#fileYear").textContent = `${main.year}年${main.month}月`;
+  $("#btnXlsx").textContent = `⬇️ 下載 ${label(main)}`;
+  bindDownload($("#btnXlsx"), INTEL + main.xlsx, main.xlsxName);
+  $("#heroXlsx").textContent = `📥 前往下載 ${main.year === TODAY.getFullYear() ? "" : main.year + " 年 "}${main.month} 月情資`;   /* 頁首情資列：跳到下載區 */
+  const other = $("#btnOther");
+  if (side) { other.textContent = `⬇️ ${label(side)}`; bindDownload(other, INTEL + side.xlsx, side.xlsxName); } else other.hidden = true;
+
+  let recs;
+  try { recs = await (await fetch(INTEL + latest.data, { cache: "no-store" })).json(); } catch (e) { return fail(); }
+  const items = recs.map(r => ({ ...r, d: ymd(r.date) })).filter(x => x.title && x.d && x.d <= TODAY).sort((a, b) => b.d - a.d);
+  if (!items.length) return fail();
+  const last = items[0].d, high = items.filter(x => x.severity === "高").length, kev = items.filter(x => x.kev === "是").length;
+  $("#focusTitle").textContent = isThisMonth ? "本月焦點情資" : `最新情資（${latest.year}年${latest.month}月）`;
+  $("#monthLabel").textContent = `🗓️ ${latest.year}年${latest.month}月 · 已整理 ${items.length} 筆 · 最新 ${last.getMonth() + 1}/${last.getDate()}`;
+  $("#heroMeta").innerHTML = `${latest.year}年${latest.month}月已整理 <b class="n">${items.length}</b> 筆・最新 ${last.getMonth() + 1}/${last.getDate()}` + (high || kev ? `・<span class="rk">高風險 ${high}・KEV ${kev}</span>` : "") + `<br>每月下載留存，就是 A.5.7 威脅情資的稽核佐證`;
+  if (high || kev) { $("#riskPill").hidden = false; $("#riskPill").textContent = `🚨 威脅程度高 ${high} 筆 · KEV ${kev} 筆`; }
+  TABS[0].talk[0][2] = `偵測到地球 ${latest.month} 月情資 ${items.length} 筆，其中 KEV ${kev} 筆。推測：地球人每月要下載它。`;
+  updateGauge(items.length, high, kev, latest);
+  const link = (x, inner) => /^https?:\/\//i.test(x.url) ? `<a href="${esc(x.url)}" rel="noopener">${inner}</a>` : `<div class="ph">${inner}</div>`;
+  const badge = x => (x.kev === "是" ? `<span class="bd kev">KEV</span>` : "") + (x.severity === "高" ? `<span class="bd">高</span>` : "");
+  $("#focusList").innerHTML = items.slice(0, 3).map(x => link(x, `<small>${x.d.getMonth() + 1}/${x.d.getDate()} · ${esc(x.source)}${badge(x)}</small>${esc(x.title)}`)).join("");
+})();
+</script>
+<script>
+/* 頁首的情資列：不直接下載，打開「資安情資」分類並捲到下載區（Allan 指定），下載區閃一下提示位置 */
+(function () {
+  const a = document.getElementById("heroXlsx"); if (!a) return;
+  a.addEventListener("click", e => {
+    e.preventDefault(); show(0);
+    const t = document.querySelector("#p-intel .ticket") || document.getElementById("panel");
+    setTimeout(() => { t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); t.classList.remove("dlflash"); void t.offsetWidth; t.classList.add("dlflash"); }, 60);
+  });
+})();
+</script>
+</body>
+</html>
+
