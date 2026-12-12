@@ -31,6 +31,7 @@ export const ISLANDS = [
       { t: "ISMS·普拉斯 首頁", d: "情資、課程、測驗、遊戲一頁看完", tag: "首頁", u: HOME, std: ["27001"] },
       { t: "ISMS 知識庫網站", d: "Google Sites 完整版", tag: "網站", u: SITE, std: ["27001", "27701", "42001", "TISAX", "CSMA"] },
       { t: "Allan's ISMS智庫", d: "每月一期：本期宣導、內部 ISMS、外部法規、情資雷達與小遊戲", tag: "月刊", u: site("isms智庫"), std: ["27001"] },
+      { t: "Allan's專案入口", d: "Allan 輔導專案的入口網站", tag: "專案", u: "https://iso.123hi.org/" },
       { t: "來信與 Allan 討論", d: "isms@123hi.org", tag: "Email", u: "mailto:isms@123hi.org" }
     ]
   },
