@@ -12,6 +12,7 @@ window.HOME_VERSIONS = [
   { id: "tarot", emo: "🔮", name: "塔羅牌版", file: "home-tarot.html" },
   { id: "greek", emo: "🏛️", name: "希臘神話版", file: "home-greek.html" },
   { id: "alien", emo: "👽", name: "外星人風格版", file: "home-alien.html" },
+  { id: "manga", emo: "💥", name: "鳥山明漫畫風版", file: "home-manga.html", daily: false },   /* 鳥山明經典漫畫風；尚未排入每日輪替（等 Allan 指定星期幾） */
   { id: "classic", emo: "🌌", name: "經典版", file: "home-classic.html", daily: false },   /* Allan 指定：經典版不參加每日輪替 */
   { id: "sky", emo: "☁️", name: "天空白雲版", file: "home-sky.html", daily: false }   /* Allan 指定：純粹乾淨版，放最後，不參加每日輪替 */
 ];
