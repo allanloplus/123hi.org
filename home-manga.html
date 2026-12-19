@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISMS·普拉斯·AllanLo｜經典漫畫風・資安村</title>
+<title>ISMS·普拉斯·AllanLo｜鳥山明致敬版・資安村</title>
 <meta name="description" content="Allan 幫客戶整理及分享的資安知識庫：每月資安內外部情資、課程動畫、課後測驗與教學資源。歡迎光臨資安村！">
 <base target="_blank">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* 經典漫畫風首頁「資安村」（Allan 指定：鳥山明經典漫畫風格；星期日的輪替版本）。
+/* 鳥山明致敬版首頁「資安村」（Allan 指定：鳥山明經典漫畫風格，名稱「鳥山明致敬版」；星期日的輪替版本）。
    一幅彩色扉頁：晴空、平底的白雲、紅土岩柱、綠色丘陵、彎彎的土路，路邊八棟圓頂小屋＝八個分類；
    點小屋，懸浮小車沿著土路開過去，下方面板換成那一「話」。乾淨的黑色線稿＋平塗色塊，只用通用的漫畫表現手法，
-   不放任何既有漫畫的角色、道具或標誌。場景全部由程式畫（SVG，座標 1000×620；手機只取房子那一段 120,290 起 760×330）。
+   不放任何既有漫畫的角色、道具或標誌。場景全部由程式畫（SVG，座標 1000×620；手機只取房子那一段 188,290 起 624×330）。
    其他版本見 versions.js；資料陣列與各版首頁相同。 */
 :root{
   --ink:#222; --muted:#5e6270; --paper:#fdf6e3; --sky:#7fd0ff; --red:#ff4d3d; --yel:#ffd23a; --blue:#2f7de1; --grn:#3fae4f; --tc:#ff4d3d;
@@ -65,10 +65,10 @@ h1{margin:0;font-family:var(--pop);font-weight:400;font-size:clamp(28px,4.6vw,54
 h1 .y{color:var(--yel)}h1 .r{color:#ff8a3d}h1 i{font-style:normal;color:var(--red)}
 .tagline{display:inline-block;margin:10px 0 0;padding:3px 16px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;font-weight:900;font-size:clamp(13px,1.5vw,16px)}
 .cta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.who{position:absolute;bottom:0;z-index:2;height:54%;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+.who{position:absolute;bottom:0;z-index:2;height:64%;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
 .who img{height:100%;width:auto;transform-origin:bottom center;filter:drop-shadow(0 4px 0 rgba(34,34,34,.25))}
 .who.a{left:.5%}.who.a img{animation:sway 5s ease-in-out infinite}
-.who.b{right:.5%;height:46%}.who.b img{animation:hop 3.2s ease-in-out infinite}
+.who.b{right:.5%;height:58%}.who.b img{animation:hop 3.2s ease-in-out infinite}
 .who.talk img{animation:talk .5s ease-in-out 2}
 @keyframes sway{50%{transform:rotate(1.5deg) translateY(-4px)}}
 @keyframes hop{0%,40%,100%{transform:translateY(0)}20%{transform:translateY(-12px) rotate(-1deg)}}
@@ -102,6 +102,13 @@ h1 .y{color:var(--yel)}h1 .r{color:#ff8a3d}h1 i{font-style:normal;color:var(--re
 .wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap 1.1s ease-in-out infinite}
 @keyframes flap{50%{transform:scaleY(.55)}}
 .carbody{animation:hover 1.2s ease-in-out infinite}
+.blink{animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.15) rotate(10deg)}}
+.smoke circle{transform-box:fill-box;transform-origin:center;animation:smoke 3s ease-in-out infinite}
+.smoke circle:nth-child(2){animation-delay:-1s}.smoke circle:nth-child(3){animation-delay:-2s}
+@keyframes smoke{0%{opacity:0;transform:translateY(6px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(-10px) scale(1.15)}}
 @keyframes hover{50%{transform:translateY(-3px)}}
 .puff{font-family:var(--pop);font-size:15px;fill:#fff;stroke:var(--ink);stroke-width:4;paint-order:stroke;opacity:0;transition:opacity .2s}
 .moving .puff{opacity:1}
@@ -189,6 +196,7 @@ footer{max-width:1100px;margin:22px auto 0;padding:0 16px 28px;font-size:13.5px}
 .rules li{counter-increment:r;padding:3px 12px 3px 4px;border:2px solid var(--ink);border-radius:999px;background:#fffbe6;font-weight:700}
 .rules li::before{content:counter(r);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--ink);color:var(--yel);font-size:12px;font-weight:900}
 .rules p{margin:0;color:var(--muted);font-size:12.5px}
+.rules .tribute{grid-column:1/-1;margin-top:4px;padding-top:8px;border-top:2px dotted #d6d0c0;text-align:center;font-weight:700;color:#8a5a2b}
 .contact{text-align:center;color:var(--muted)}
 .contact a{color:var(--ink);font-weight:700}
 .fab{position:fixed;right:12px;bottom:12px;z-index:10;display:flex;align-items:center;gap:4px;padding:6px 14px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yel);box-shadow:0 3px 0 var(--ink);font-weight:900;font-size:13px;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease}
@@ -220,7 +228,7 @@ footer{max-width:1100px;margin:22px auto 0;padding:0 16px 28px;font-size:13.5px}
   .bubble::after{display:none}
   .bubble .face{width:42px;height:42px}
   .bubble .say{font-size:14px}
-  .scene{position:relative;order:2;aspect-ratio:760/330}
+  .scene{position:relative;order:2;aspect-ratio:624/330}
   .who{display:none}
   .hs .e{width:26px;height:26px;font-size:14px;border-width:2px}
   .hs b{font-size:10.5px;padding:0 4px;border-width:2px;border-radius:6px}
@@ -336,6 +344,7 @@ footer{max-width:1100px;margin:22px auto 0;padding:0 16px 28px;font-size:13.5px}
     <h3>資安村<br>村規</h3>
     <ol><li>密碼不借人</li><li>更新不拖延</li><li>可疑連結不點</li><li>重要資料要備份</li><li>出事馬上通報</li></ol>
     <p>村長 Allan、AI 小幫手阿拉蕾與全體村民 敬啟</p>
+    <p class="tribute">本版向漫畫家鳥山明老師致敬：晴空、岩柱、圓頂小屋與懸浮小車，皆為本站原創繪製。</p>
   </div>
   <div id="who"></div>
   <div class="contact">🌐 <a href="https://www.123hi.org/">www.123hi.org</a> · ✉️ <a href="mailto:isms@123hi.org">isms@123hi.org</a></div>
@@ -481,7 +490,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const row = (href, ic, t, d, c, icCls = "") => `<a class="row" ${c ? `style="--c:${c}"` : ""} href="${esc(href)}" rel="noopener"><span class="ic ${icCls}">${ic}</span><span class="tx">${t}${d ? `<small>${d}</small>` : ""}</span></a>`;
 
 /* ================= 資安村場景（SVG 座標 1000×620） ================= */
-const HS = TABS.map((t, i) => ({ x: 190 + i * 88.6, y: i % 2 ? 528 : 478 }));   /* 每棟小屋門口在土路上的位置，高低交錯 */
+const HS = TABS.map((t, i) => ({ x: 255 + i * 70, y: i % 2 ? 528 : 478 }));   /* 每棟小屋門口在土路上的位置，高低交錯：後排（上）畫在土路後面，前排（下）站在土路上 */
 const L = 'class="ln"';
 /* 白雲：先畫一層黑色外框（圓＋平底），再疊白色，外框只留在外緣——平底、圓頂、粗線，漫畫扉頁的雲 */
 function cloud(x, y, s, dur, delay) {
@@ -498,24 +507,41 @@ function mesa(x, w, top, base, far) {
 }
 const tree = (x, y, r, c = "#5cc15a") => `<rect x="${x - 3}" y="${y - 4}" width="6" height="${r + 6}" fill="#a0612b" ${L} stroke-width="2"/><circle cx="${x}" cy="${y - r * .6}" r="${r}" fill="${c}" ${L}/><circle cx="${x - r * .35}" cy="${y - r}" r="${r * .3}" fill="#fff" opacity=".45"/>`;
 const pine = (x, y, h) => `<rect x="${x - 2.5}" y="${y - 4}" width="5" height="9" fill="#a0612b" ${L} stroke-width="2"/><path d="M${x},${y - h} L${x + h * .32},${y - 2} L${x - h * .32},${y - 2} Z" fill="#3e9e55" ${L}/>`;
-/* 圓頂小屋：彩色底座、白色圓頂、圓窗、拱門；屋頂配件四種輪流（天線、潛望管、碟形天線、小旗） */
+/* 圓頂小屋：彩色底座、白色圓頂（接縫、鉚釘帶、頂蓋）、兩個舷窗、拱門與台階、格子窗，門前有信箱或盆栽；
+   屋頂配件依分類不同（ACC），幾棟有煙囪冒煙。座標以門口為原點，圓頂圓心 (0,-24)、半徑 31 */
+const ACC = [
+  /* 情資瞭望塔：碟形雷達＋閃燈天線 */ `<line x1="10" y1="-50" x2="10" y2="-78" ${L}/><path d="M-3,-86 A13,13 0 0 0 21,-72 Z" fill="#e9eef3" ${L} stroke-width="2"/><line x1="9" y1="-79" x2="5" y2="-84" ${L} stroke-width="2"/><line x1="-16" y1="-46" x2="-16" y2="-70" ${L} stroke-width="2"/><circle class="blink" cx="-16" cy="-73" r="4" fill="#ff4d3d" ${L} stroke-width="1.8"/>`,
+  /* 動畫放映館：電影膠捲招牌 */ `<line x1="18" y1="-44" x2="18" y2="-62" ${L}/><circle cx="18" cy="-73" r="11" fill="#fff" ${L}/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${(18 + Math.cos(a * Math.PI / 180) * 5.5).toFixed(1)}" cy="${(-73 + Math.sin(a * Math.PI / 180) * 5.5).toFixed(1)}" r="2.3" fill="#222"/>`).join("")}<circle cx="18" cy="-73" r="1.3" fill="#222"/>`,
+  /* 流程驛站：紅黃綠號誌 */ `<line x1="-16" y1="-46" x2="-16" y2="-70" ${L}/><rect x="-22.5" y="-96" width="13" height="27" rx="4" fill="#3a3a3a" ${L} stroke-width="2"/><circle cx="-16" cy="-89" r="3" fill="#7a2a24"/><circle cx="-16" cy="-82.5" r="3" fill="#7a5a1c"/><circle class="blink" cx="-16" cy="-76" r="3.2" fill="#5cf07a"/>`,
+  /* 樂園遊戲屋：一串氣球 */ `<path d="M8,-54 Q4,-70 2,-80 M10,-54 Q16,-72 18,-84 M12,-54 Q22,-64 30,-72" fill="none" stroke="#222" stroke-width="1.3"/><ellipse cx="2" cy="-87" rx="7" ry="8.5" fill="#ff6b6b" ${L} stroke-width="2"/><ellipse cx="18" cy="-91" rx="7" ry="8.5" fill="#ffd23a" ${L} stroke-width="2"/><ellipse cx="30" cy="-79" rx="6.5" ry="8" fill="#4dabf7" ${L} stroke-width="2"/><circle cx="0" cy="-90" r="1.8" fill="#fff"/><circle cx="16" cy="-94" r="1.8" fill="#fff"/>`,
+  /* 偵探事務所：放大鏡招牌 */ `<line x1="18" y1="-46" x2="18" y2="-60" ${L}/><line x1="24" y1="-66" x2="32" y2="-58" stroke="#222" stroke-width="7" stroke-linecap="round"/><line x1="24" y1="-66" x2="32" y2="-58" stroke="#a0612b" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="-72" r="9" fill="#c8efff" ${L}/><path d="M13,-75 A6,6 0 0 1 18,-79" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+  /* 測驗道場：打勾的旗幟 */ `<line x1="-8" y1="-54" x2="-8" y2="-92" ${L}/><path d="M-8,-92 H17 L12,-85 L17,-78 H-8 Z" fill="${"@C@"}" ${L} stroke-width="2"/><path d="M-3,-85 l3.5,3.5 l6,-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  /* 村立圖書館：鐘樓小時鐘 */ `<rect x="-8" y="-66" width="16" height="12" fill="#fffdf6" ${L} stroke-width="2"/><circle cx="0" cy="-74" r="10" fill="#fff" ${L}/><line x1="0" y1="-74" x2="0" y2="-80.5" ${L} stroke-width="2"/><line x1="0" y1="-74" x2="5" y2="-72" ${L} stroke-width="2"/><circle cx="0" cy="-74" r="1.3" fill="#222"/>`,
+  /* 電玩小屋：星星霓虹招牌 */ `<line x1="16" y1="-46" x2="16" y2="-62" ${L}/><path class="twinkle" d="${Array.from({ length: 10 }, (_, k) => { const r = k % 2 ? 5 : 11.5, a = -Math.PI / 2 + k * Math.PI / 5; return (k ? "L" : "M") + (16 + Math.cos(a) * r).toFixed(1) + "," + (-73 + Math.sin(a) * r).toFixed(1); }).join("")}Z" fill="#ffd23a" ${L} stroke-width="2"/><path d="M31,-84 l4,-4 M33,-76 h5 M2,-86 l-4,-4" stroke="#222" stroke-width="1.8" stroke-linecap="round"/>`
+];
+const SMOKE = [1, 4, 7];   /* 有煙囪冒煙的小屋 */
 function house(i) {
-  const { x, y } = HS[i], c = TABS[i].c, v = i % 4;
-  const extra = [
-    `<line x1="0" y1="-57" x2="0" y2="-76" ${L}/><circle cx="0" cy="-79" r="5" fill="#ff4d3d" ${L} stroke-width="2"/>`,
-    `<path d="M-22,-40 V-64 H-10 V-56" fill="none" stroke="#222" stroke-width="7" stroke-linejoin="round"/><path d="M-22,-40 V-64 H-10 V-56" fill="none" stroke="#cfd6de" stroke-width="3" stroke-linejoin="round"/>`,
-    `<line x1="14" y1="-50" x2="22" y2="-64" ${L}/><path d="M12,-70 A12,12 0 0 0 34,-58 Z" fill="#e9eef3" ${L} stroke-width="2"/>`,
-    `<line x1="-4" y1="-56" x2="-4" y2="-84" ${L}/><path d="M-4,-84 L16,-78 L-4,-72 Z" fill="${c}" ${L} stroke-width="2"/>`
-  ][v];
-  return `<g transform="translate(${x},${y - 11}) scale(1.32)"><g class="house" id="h${i}">
-    <ellipse cx="0" cy="2" rx="36" ry="5" fill="rgba(0,0,0,.12)"/>${extra}
+  const { x, y } = HS[i], c = TABS[i].c, odd = i % 2;
+  const rivets = [200, 222, 244, 266, 288, 310, 332].map(a => { const r = a * Math.PI / 180; return `<circle cx="${(Math.cos(r) * 28).toFixed(1)}" cy="${(-24 + Math.sin(r) * 28).toFixed(1)}" r="1.3" fill="#222"/>`; }).join("");
+  const smoke = SMOKE.includes(i) ? `<rect x="-24" y="-56" width="7" height="16" fill="#cfd6de" ${L} stroke-width="2"/><rect x="-26" y="-59" width="11" height="4" rx="1" fill="#9aa3ad" ${L} stroke-width="1.8"/><g class="smoke"><circle cx="-20" cy="-66" r="4" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="-16" cy="-74" r="5.5" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="-22" cy="-84" r="7" fill="#fff" stroke="#222" stroke-width="1.5"/></g>` : "";
+  const prop = odd
+    ? `<path d="M-41,-8 L-30,-8 L-32,0 L-39,0 Z" fill="#d9773a" ${L} stroke-width="2"/><circle cx="-35.5" cy="-13" r="6.5" fill="#5cc15a" ${L} stroke-width="2"/><circle cx="-38" cy="-15" r="1.8" fill="#ff6b6b"/>`
+    : `<line x1="35" y1="0" x2="35" y2="-12" ${L} stroke-width="2.2"/><rect x="28" y="-21" width="14" height="10" rx="4" fill="#fff" ${L} stroke-width="2"/><rect x="41" y="-25" width="2.5" height="7" fill="#ff4d3d" stroke="#222" stroke-width="1"/>`;
+  return `<g transform="translate(${x},${y - 11}) scale(1.2)"><g class="house" id="h${i}">
+    <ellipse cx="0" cy="2" rx="40" ry="5" fill="rgba(0,0,0,.12)"/>${ACC[i].replace("@C@", c)}${smoke}
     <path d="M-31,-24 A31,31 0 0 1 31,-24 Z" fill="#fffdf6"/><path d="M10,-53 A31,31 0 0 1 31,-24 L21,-24 A22,22 0 0 0 9,-47 Z" fill="rgba(0,0,0,.08)"/>
+    <path d="M-12,-52.5 Q-21,-40 -22,-24 M12,-52.5 Q21,-40 22,-24" fill="none" stroke="#b9b2a2" stroke-width="1.5"/>
     <path d="M-31,-24 A31,31 0 0 1 31,-24 Z" fill="none" ${L}/>
-    <path d="M-25,-36 A28,28 0 0 1 25,-36" fill="none" stroke="${c}" stroke-width="5"/>
-    <circle cx="-11" cy="-36" r="6.5" fill="#9bdcff" ${L} stroke-width="2"/><circle cx="-13" cy="-38" r="2" fill="#fff"/>
+    <path d="M-26.5,-33 A28,28 0 0 1 26.5,-33" fill="none" stroke="${c}" stroke-width="6"/>${rivets}
+    <ellipse cx="0" cy="-55" rx="7" ry="2.6" fill="${c}" ${L} stroke-width="1.8"/>
+    <circle cx="-12" cy="-40" r="6" fill="#9bdcff" ${L} stroke-width="2"/><circle cx="-14" cy="-42" r="1.8" fill="#fff"/>
+    <circle cx="4" cy="-44" r="4" fill="#9bdcff" ${L} stroke-width="1.8"/><circle cx="2.8" cy="-45.2" r="1.2" fill="#fff"/>
     <rect x="-27" y="-26" width="54" height="26" rx="4" fill="${c}" ${L}/>
-    <path d="M-8,0 V-11 A8,8 0 0 1 8,-11 V0" fill="#fff4d6" ${L} stroke-width="2"/><circle cx="4" cy="-6" r="1.4" fill="#222"/>
-    <rect x="13" y="-20" width="9" height="9" rx="2" fill="#9bdcff" ${L} stroke-width="2"/>
+    <path d="M-26,-17 H26" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/><path d="M-23,-22 h5 M-23,-20 h5" stroke="rgba(255,255,255,.7)" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M-10,0 V-12 A10,10 0 0 1 10,-12 V0" fill="#fff" ${L} stroke-width="2"/><path d="M-7,0 V-11.5 A7,7 0 0 1 7,-11.5 V0" fill="#fff4d6" stroke="#222" stroke-width="1.6"/><path d="M0,-17 V0" stroke="#e2cf9f" stroke-width="1.2"/><circle cx="4" cy="-7" r="1.4" fill="#222"/>
+    <rect x="-12" y="-1" width="24" height="4" rx="1.5" fill="#d8d2c4" ${L} stroke-width="1.6"/>
+    <rect x="13" y="-21" width="10" height="10" rx="2" fill="#9bdcff" ${L} stroke-width="2"/><path d="M18,-21 V-11 M13,-16 H23" stroke="#222" stroke-width="1.3"/>
+    ${prop}
   </g></g>`;
 }
 /* 懸浮小車：蛋形車身、泡泡座艙、尾端噴氣口，沒有輪子 */
@@ -547,9 +573,10 @@ $("#svg").innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1
   <path d="M-10,430 C120,385 230,402 360,410 S600,380 720,400 S920,388 1010,408 V620 H-10 Z" fill="#a7e07f" ${L}/>
   ${tree(250, 404, 13)}${tree(272, 408, 9, "#79cf5c")}${pine(560, 398, 34)}${pine(578, 402, 26)}${tree(760, 397, 12)}${pine(395, 408, 28)}
   <path d="M-10,470 C140,440 300,455 500,452 S820,440 1010,455 V620 H-10 Z" fill="#8ed46b" ${L}/>
-  ${HS.map((_, i) => house(i)).join("")}
+  ${[0, 2, 4, 6].map(house).join("")}
   <path d="${roadD}" fill="none" stroke="#222" stroke-width="31" stroke-linecap="round"/><path id="road" d="${roadD}" fill="none" stroke="#f7e3b4" stroke-width="25" stroke-linecap="round"/>
   <path d="${roadD}" fill="none" stroke="#e8cc8e" stroke-width="2" stroke-dasharray="2 22" stroke-linecap="round"/>
+  ${[1, 3, 5, 7].map(house).join("")}
   ${[[60, 590, 12], [130, 575, 9], [470, 600, 11], [650, 596, 8], [905, 588, 13], [980, 560, 9]].map(([a, b, r]) => `<path d="M${a - r},${b} a${r},${r * .8} 0 0 1 ${r * 2},0 Z" fill="#5cc15a" ${L} stroke-width="2"/>`).join("")}
   ${[[110, 545], [348, 596], [608, 572], [868, 560]].map(([a, b]) => `<g transform="translate(${a},${b})">${[0, 72, 144, 216, 288].map(r => `<ellipse rx="3.4" ry="5.5" cy="-5" transform="rotate(${r})" fill="#fff" stroke="#222" stroke-width="1.3"/>`).join("")}<circle r="3" fill="#ffd23a" stroke="#222" stroke-width="1.3"/></g>`).join("")}
   ${CAR}`;
@@ -559,20 +586,20 @@ const sceneEl = $("#scene"), svg = $("#svg");
 sceneEl.insertAdjacentHTML("beforeend", TABS.map((t, i) => `<button class="hs" role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="false" style="--c:${t.c}"><span class="e">${t.e}</span><b>${esc(t.t)}</b></button>`).join(""));
 const phone = matchMedia("(max-width:760px)");
 function layout() {
-  const vb = phone.matches ? [120, 290, 760, 330] : [0, 0, 1000, 620];
+  const vb = phone.matches ? [188, 290, 624, 330] : [0, 0, 1000, 620];
   svg.setAttribute("viewBox", vb.join(" "));
   const [vx, vy, vw, vh] = vb;
   HS.forEach((h, i) => {
     const b = $(`#t-${TABS[i].id}`).style;
     b.left = (h.x - vx) / vw * 100 + "%"; b.top = (h.y - 172 - vy) / vh * 100 + "%";
-    b.height = 214 / vh * 100 + "%"; b.width = 86 / vw * 100 + "%";
+    b.height = 214 / vh * 100 + "%"; b.width = 78 / vw * 100 + "%";
   });
 }
 layout(); phone.addEventListener("change", layout);
 
 /* 懸浮小車沿土路開到選到的小屋門口 */
 const road = $("#road"), RL = road.getTotalLength(), car = $("#car"), flip = $("#carFlip");
-const PARK_AT = 46;   /* 小車停在門口右邊一點，不擋住房子 */
+const PARK_AT = 30;   /* 小車停在門口右邊一點，不擋住房子 */
 const at = HS.map(h => { let best = 0, bd = 1e9; for (let s = 0; s <= RL; s += 2) { const p = road.getPointAtLength(s), d = (p.x - h.x) ** 2 + (p.y - h.y) ** 2; if (d < bd) { bd = d; best = s; } } return Math.min(RL - 10, best + PARK_AT); });
 let carLen = at[0], carRaf, face = 1;
 function putCar(len) {

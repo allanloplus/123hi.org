@@ -11,8 +11,8 @@ window.HOME_VERSIONS = [
   { id: "poem", emo: "🖌️", name: "詩情畫意版", file: "home-poem.html" },
   { id: "tarot", emo: "🔮", name: "塔羅牌版", file: "home-tarot.html" },
   { id: "greek", emo: "🏛️", name: "希臘神話版", file: "home-greek.html" },
-  { id: "manga", emo: "💥", name: "經典漫畫風", file: "home-manga.html" },   /* Allan 指定：鳥山明經典漫畫風格，排星期日 */
-  { id: "alien", emo: "👽", name: "外星人風格版", file: "home-alien.html", daily: false },   /* 星期日讓給經典漫畫風後，暫不參加輪替 */
+  { id: "manga", emo: "💥", name: "鳥山明致敬版", file: "home-manga.html" },   /* Allan 指定：鳥山明經典漫畫風格，排星期日 */
+  { id: "alien", emo: "👽", name: "外星人風格版", file: "home-alien.html", daily: false },   /* 星期日讓給鳥山明致敬版後，暫不參加輪替 */
   { id: "classic", emo: "🌌", name: "經典版", file: "home-classic.html", daily: false },   /* Allan 指定：經典版不參加每日輪替 */
   { id: "sky", emo: "☁️", name: "天空白雲版", file: "home-sky.html", daily: false }   /* Allan 指定：純粹乾淨版，放最後，不參加每日輪替 */
 ];
