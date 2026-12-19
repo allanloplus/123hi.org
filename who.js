@@ -39,18 +39,18 @@
     "#who .w-head h2 small{display:block;font-size:12px;font-weight:700;letter-spacing:.3em;opacity:.75;margin-bottom:2px}" +
     "#who .w-head p{margin:0;font-size:13px;opacity:.8}" +
     "#who .w-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,28px)}" +
-    "#who .w-card{display:grid;grid-template-columns:minmax(150px,40%) 1fr;gap:18px 22px;padding:22px 22px 20px;background:linear-gradient(160deg,#fffdf7,#f8f1e1);color:var(--wi);border:1px solid var(--wl);border-radius:6px;box-shadow:0 12px 28px rgba(40,30,10,.14)}" +
+    "#who .w-card{display:grid;grid-template-columns:150px 1fr;gap:16px 22px;padding:22px 22px 20px;background:linear-gradient(160deg,#fffdf7,#f8f1e1);color:var(--wi);border:1px solid var(--wl);border-radius:6px;box-shadow:0 12px 28px rgba(40,30,10,.14)}" +
     "#who .w-left{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}" +
-    "#who .w-avatar{display:block;width:100%;max-width:190px;aspect-ratio:13/16;padding:0;margin:0;border:2px solid #d9c290;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fffaf0,#f3e6c8);box-shadow:0 0 0 6px #fffaf0,0 0 0 7px #e8d9b4,0 8px 18px rgba(80,60,20,.16);overflow:hidden;cursor:pointer;transition:transform .2s ease}" +
+    "#who .w-avatar{display:block;width:100%;max-width:118px;aspect-ratio:13/16;padding:0;margin:0;border:2px solid #d9c290;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fffaf0,#f3e6c8);box-shadow:0 0 0 4px #fffaf0,0 0 0 5px #e8d9b4,0 6px 14px rgba(80,60,20,.14);overflow:hidden;cursor:pointer;transition:transform .2s ease}" +
     "#who .w-avatar:hover{transform:translateY(-3px)}" +
     "#who .w-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border:0;border-radius:0;background:none;max-width:none}" +
-    "#who .w-say{margin:4px 0 0;min-height:2.9em;font-size:13.5px;line-height:1.55;font-style:italic;color:var(--wa);text-align:center}" +
-    "#who .w-faces{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;max-width:210px}" +
+    "#who .w-say{margin:2px 0 0;min-height:2.9em;font-size:12.5px;line-height:1.55;font-style:italic;color:var(--wa);text-align:center}" +
+    "#who .w-faces{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%;max-width:140px}" +
     "#who .w-faces button{display:block;width:100%;aspect-ratio:1;padding:0;margin:0;border:1px solid var(--wl);border-radius:50%;background:#fffaf0;overflow:hidden;cursor:pointer;opacity:.62;transition:opacity .15s,transform .15s,box-shadow .15s}" +
     "#who .w-faces button:hover{opacity:1;transform:scale(1.08)}" +
     "#who .w-faces button.on{opacity:1;box-shadow:0 0 0 2px var(--wa)}" +
     "#who .w-faces img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border:0;border-radius:0;background:none;max-width:none}" +
-    "#who .w-hint{font-size:11.5px;letter-spacing:.2em;color:var(--wm)}" +
+    "#who .w-hint{font-size:11px;letter-spacing:.2em;color:var(--wm)}" +
     "#who .w-right{min-width:0}" +
     "#who .w-right h3{margin:4px 0 2px;font-family:'Noto Serif TC',serif;font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.2;color:var(--wi);letter-spacing:.04em}" +
     "#who .w-role{font-size:12px;letter-spacing:.25em;color:var(--wa);margin-bottom:12px}" +
@@ -66,7 +66,7 @@
     "#who .fade{animation:whoFade .35s ease}" +
     "@keyframes whoFade{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}" +
     "@media (max-width:960px){#who .w-grid{grid-template-columns:1fr}}" +
-    "@media (max-width:560px){#who .w-card{grid-template-columns:1fr;padding:18px 16px}#who .w-avatar{max-width:150px}#who .w-right h3{text-align:center}#who .w-role{text-align:center}#who .w-tabs{justify-content:center}}" +
+    "@media (max-width:560px){#who .w-card{grid-template-columns:1fr;padding:18px 16px}#who .w-avatar{max-width:104px}#who .w-right h3{text-align:center}#who .w-role{text-align:center}#who .w-tabs{justify-content:center}}" +
     "@media (prefers-reduced-motion:reduce){#who .fade{animation:none}#who .w-avatar,#who .w-faces button{transition:none}}";
 
   function el(tag, attrs, kids) {
