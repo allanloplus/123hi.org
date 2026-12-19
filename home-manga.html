@@ -3,308 +3,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISMS·普拉斯·AllanLo｜經典漫畫風</title>
-<meta name="description" content="Allan 幫客戶整理及分享的資安知識庫：每月資安內外部情資、課程動畫、課後測驗與教學資源。">
+<title>ISMS·普拉斯·AllanLo｜經典漫畫風・資安村</title>
+<meta name="description" content="Allan 幫客戶整理及分享的資安知識庫：每月資安內外部情資、課程動畫、課後測驗與教學資源。歡迎光臨資安村！">
 <base target="_blank">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* 經典漫畫風首頁（Allan 指定：鳥山明經典漫畫風格）：粗墨線、硬陰影、網點、放射集中線、片假名擬聲字、分格；分類是「第N話」，下一個分類是「つづく…」。
-   結構、資料與程式和貼紙漫畫版相同（一個舞台＋八個分類分頁），只換樣式並加幾個裝飾元素（.lines、.sfx、.mag）。星期日的輪替版本。其他版本見 versions.js */
+/* 經典漫畫風首頁「資安村」（Allan 指定：鳥山明經典漫畫風格；星期日的輪替版本）。
+   一幅彩色扉頁：晴空、平底的白雲、紅土岩柱、綠色丘陵、彎彎的土路，路邊八棟圓頂小屋＝八個分類；
+   點小屋，懸浮小車沿著土路開過去，下方面板換成那一「話」。乾淨的黑色線稿＋平塗色塊，只用通用的漫畫表現手法，
+   不放任何既有漫畫的角色、道具或標誌。場景全部由程式畫（SVG，座標 1000×620；手機只取房子那一段 120,290 起 760×330）。
+   其他版本見 versions.js；資料陣列與各版首頁相同。 */
 :root{
-  --ink:#1c2340; --muted:#5a6178; --paper:#fff7e6; --card:#fff; --sun:#ffd24a;
-  --coral:#ee4f38; --teal:#0e9d97; --tc:#ee4f38;
-  --bd:2.5px solid var(--ink); --sh:4px 4px 0 var(--ink); --r:18px;
+  --ink:#222; --muted:#5e6270; --paper:#fdf6e3; --sky:#7fd0ff; --red:#ff4d3d; --yel:#ffd23a; --blue:#2f7de1; --grn:#3fae4f; --tc:#ff4d3d;
+  --pop:"Mochiy Pop One","Noto Sans TC",sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"Microsoft JhengHei",sans-serif;font-weight:500;line-height:1.55;overflow-x:hidden;
-  background:radial-gradient(rgba(28,35,64,.09) 1.2px,transparent 1.4px) 0 0/18px 18px,var(--paper)}
+  background:linear-gradient(180deg,#bfe8ff 0,#e9f7ff 260px,var(--paper) 620px) no-repeat,var(--paper)}
 img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 0}
-:focus-visible{outline:3px solid #3b6cf0;outline-offset:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 16px 0}
 
-/* ---------- 舞台 ---------- */
-.stage{position:relative;display:grid;grid-template-columns:170px minmax(0,1fr) 236px;grid-template-areas:"a title b" "a bubble b" "a cta b";column-gap:18px;align-items:center;
-  padding:22px 22px 0;border:var(--bd);border-radius:28px;box-shadow:var(--sh);overflow:hidden;
-  background:radial-gradient(rgba(255,255,255,.55) 2px,transparent 2.4px) 0 0/16px 16px,linear-gradient(180deg,#ffdc66,#ffc934)}
-.deco{position:absolute;font-size:26px;opacity:.9;animation:float 5s ease-in-out infinite;pointer-events:none}
-@keyframes float{50%{transform:translateY(-10px) rotate(8deg)}}
-.who{align-self:end;display:flex;justify-content:center;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
-.who img{width:auto;transform-origin:bottom center;filter:drop-shadow(3px 4px 0 rgba(28,35,64,.25))}
-.who.a{grid-area:a}.who.a img{height:300px;animation:sway 5s ease-in-out infinite}
-.who.b{grid-area:b}.who.b img{height:286px;animation:hop 3.4s ease-in-out infinite}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:0 3px 0 var(--ink);font-weight:900;font-size:14.5px;line-height:1.3;text-decoration:none;text-align:center;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.yel{background:var(--yel)}
+.btn.sm{padding:5px 12px;font-size:13px;box-shadow:0 2px 0 var(--ink)}
+
+/* ---------- 村公告欄（頁首情資列；Allan 指定情資下載要醒目） ---------- */
+.dlbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 14px;padding:12px 18px;border:4px solid #8a5a2b;border-radius:12px;background:repeating-linear-gradient(0deg,rgba(138,90,43,.06) 0 2px,transparent 2px 9px),#fff8e1;box-shadow:0 4px 0 #5c3a17}
+.dlbar::before,.dlbar::after{content:"";position:absolute;top:7px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+.dlbar::before{left:8px}.dlbar::after{right:8px}
+.dl-l{display:flex;align-items:center;gap:12px;min-width:0}
+.dl-ic{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:2.5px solid var(--ink);background:var(--yel);font-size:25px}
+.dl-l b{display:block;font-family:var(--pop);font-weight:400;font-size:19px;letter-spacing:.06em}
+.dl-l b em{font-style:normal;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:12px;letter-spacing:.16em;margin-left:8px;color:#8a5a2b}
+.dlbar small{display:block;font-size:13px;line-height:1.5}
+.dlbar small b.n{display:inline;font-family:inherit;font-size:inherit;letter-spacing:0}
+.dlbar small .rk{font-weight:700;color:#d62f20}
+.dlbar .btn.dl{flex:none;padding:10px 20px;font-size:16px;animation:dlbob 2.6s ease-in-out infinite}
+@keyframes dlbob{50%{transform:translateY(-3px);box-shadow:0 6px 0 var(--ink)}}
+
+/* ---------- 扉頁舞台 ---------- */
+.stage{position:relative;aspect-ratio:1000/620;border:4px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--sky);box-shadow:0 6px 0 rgba(34,34,34,.18)}
+.scene{position:absolute;inset:0}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;left:50%;top:3.2%;transform:translateX(-50%);width:64%;text-align:center;z-index:3;pointer-events:none}
+.top>*{pointer-events:auto}
+.ch{position:absolute;left:1.8%;top:4%;z-index:3;writing-mode:vertical-rl;padding:12px 7px;background:#fff;border:3px solid var(--ink);border-radius:6px;font-family:var(--pop);font-size:15px;letter-spacing:.12em;line-height:1.3}
+.ch b{display:block;margin-left:4px;padding:6px 3px;background:var(--red);color:#fff;border-radius:4px;font-weight:400}
+h1{margin:0;font-family:var(--pop);font-weight:400;font-size:clamp(28px,4.6vw,54px);line-height:1.1;white-space:nowrap;letter-spacing:.02em;color:#fff;
+  text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),0 7px 0 var(--ink)}
+h1 .y{color:var(--yel)}h1 .r{color:#ff8a3d}h1 i{font-style:normal;color:var(--red)}
+.tagline{display:inline-block;margin:10px 0 0;padding:3px 16px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;font-weight:900;font-size:clamp(13px,1.5vw,16px)}
+.cta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.who{position:absolute;bottom:0;z-index:2;height:54%;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+.who img{height:100%;width:auto;transform-origin:bottom center;filter:drop-shadow(0 4px 0 rgba(34,34,34,.25))}
+.who.a{left:.5%}.who.a img{animation:sway 5s ease-in-out infinite}
+.who.b{right:.5%;height:46%}.who.b img{animation:hop 3.2s ease-in-out infinite}
 .who.talk img{animation:talk .5s ease-in-out 2}
-@keyframes sway{50%{transform:rotate(1.5deg) translateY(-5px)}}
+@keyframes sway{50%{transform:rotate(1.5deg) translateY(-4px)}}
 @keyframes hop{0%,40%,100%{transform:translateY(0)}20%{transform:translateY(-12px) rotate(-1deg)}}
 @keyframes talk{50%{transform:translateY(-10px) scale(1.03)}}
-.title{grid-area:title;text-align:center;align-self:end}
-h1{margin:0;font-size:clamp(26px,4.6vw,48px);font-weight:900;line-height:1.15;white-space:nowrap;letter-spacing:.01em}
-h1 i{font-style:normal;color:var(--coral)}
-h1 em{font-style:normal;background:linear-gradient(transparent 62%,#fff 62%)}
-.tagline{margin:6px 0 0;font-weight:700;font-size:clamp(13px,1.6vw,17px)}
-.bubble{grid-area:bubble;position:relative;display:flex;align-items:center;gap:12px;min-height:84px;margin:14px 0;padding:10px 16px 10px 12px;background:#fff;border:var(--bd);border-radius:20px;box-shadow:var(--sh)}
-.bubble::after{content:"";position:absolute;top:50%;width:16px;height:16px;background:#fff;border:var(--bd);border-top:0;border-right:0;margin-top:-8px}
-.bubble.from-a::after{left:-10px;transform:rotate(45deg)}
-.bubble.from-b::after{right:-10px;transform:rotate(-135deg)}
-.bubble .face{flex:none;width:54px;height:54px;border-radius:50%;border:var(--bd);background:#dff3ff;object-fit:cover;object-position:top}
+.bubble{position:absolute;left:23%;width:54%;top:33.5%;z-index:3;display:flex;align-items:center;gap:12px;min-height:70px;padding:8px 22px 8px 10px;background:#fff;border:3px solid var(--ink);border-radius:40px;cursor:pointer}
+.bubble::after{content:"";position:absolute;top:50%;width:20px;height:20px;margin-top:-10px;background:#fff;border:3px solid var(--ink)}
+.bubble.from-a::after{left:-12px;border-top:0;border-right:0;transform:rotate(45deg)}
+.bubble.from-b::after{right:-12px;border-bottom:0;border-left:0;transform:rotate(45deg)}
+.bubble .face{flex:none;width:50px;height:50px;border-radius:50%;border:2.5px solid var(--ink);background:#dff3ff;object-fit:cover;object-position:top}
 .bubble.from-b .face{background:#fff1b8}
-.bubble .nm{display:block;font-size:12px;font-weight:900;color:var(--muted)}
+.bubble .nm{display:block;font-size:12px;font-weight:900;color:var(--red)}
 .bubble .say{font-weight:700;font-size:16px;line-height:1.45}
-.cta{grid-area:cta;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-self:start;padding-bottom:24px}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border:var(--bd);border-radius:999px;box-shadow:3px 3px 0 var(--ink);background:#fff;font-weight:900;font-size:15px;line-height:1.3;text-decoration:none;text-align:center;transition:transform .12s ease,box-shadow .12s ease}
-.btn:hover{transform:translate(-1px,-2px);box-shadow:5px 6px 0 var(--ink)}
-.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
-.btn.hot{background:var(--coral);color:#fff}
-.btn.sea{background:var(--teal);color:#fff}
-.btn.sun{background:var(--sun)}
-.btn.sm{padding:6px 12px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
-.wig{animation:wig 3.2s ease-in-out infinite}
-@keyframes wig{0%,86%,100%{rotate:0deg}90%{rotate:-3deg}95%{rotate:3deg}}
+/* 圓頂小屋＝八個分類（位置由程式依 SVG 座標換算） */
+.hs{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:0;border:0;background:none;z-index:2;-webkit-tap-highlight-color:transparent}
+.hs .e{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font-size:20px;transition:transform .2s ease}
+.hs b{padding:1px 8px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;font-family:var(--pop);font-weight:400;font-size:13px;white-space:nowrap;transition:transform .15s ease}
+.hs:hover .e{transform:translateY(-4px) rotate(-8deg)}
+.hs:hover b{transform:translateY(-2px)}
+.hs[aria-selected="true"] .e{background:var(--yel);animation:bob 1.4s ease-in-out infinite}
+.hs[aria-selected="true"] b{background:var(--c);color:#fff}
+@keyframes bob{50%{transform:translateY(-6px)}}
+/* SVG 場景 */
+.ln{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.house{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.house.on{transform:translateY(-6px)}
+.cloud{animation:cloud linear infinite}
+@keyframes cloud{from{transform:translateX(-160px)}to{transform:translateX(1160px)}}
+.ptero{animation:fly 46s linear infinite}
+@keyframes fly{from{transform:translate(1120px,170px)}to{transform:translate(-140px,120px)}}
+.wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap 1.1s ease-in-out infinite}
+@keyframes flap{50%{transform:scaleY(.55)}}
+.carbody{animation:hover 1.2s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-3px)}}
+.puff{font-family:var(--pop);font-size:15px;fill:#fff;stroke:var(--ink);stroke-width:4;paint-order:stroke;opacity:0;transition:opacity .2s}
+.moving .puff{opacity:1}
 
-/* ---------- 分類 ---------- */
-.tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:18px 0 16px;scroll-margin-top:8px}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border:var(--bd);border-radius:var(--r);background:#fff;box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:15px;line-height:1.25;transition:transform .12s ease,box-shadow .12s ease,background .12s ease;-webkit-tap-highlight-color:transparent}
-.tab .e{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 22%,#fff);transition:transform .2s ease}
-.tab small{font-size:11px;font-weight:700;color:var(--muted)}
-.tab:hover{transform:translate(-1px,-3px);box-shadow:5px 7px 0 var(--ink)}
-.tab:hover .e{transform:rotate(-10deg) scale(1.12)}
-.tab[aria-selected="true"]{background:var(--c);color:#fff;transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
-.tab[aria-selected="true"] .e{background:#fff}
-.tab[aria-selected="true"] small{color:#fff;opacity:.92}
-
-/* ---------- 內容面板 ---------- */
-.panel{position:relative;background:var(--card);border:var(--bd);border-radius:24px;box-shadow:var(--sh);padding:20px;border-top:10px solid var(--tc)}
-.panel section{animation:pop .28s ease-out}
+/* ---------- 內容面板（每個分類是一「話」） ---------- */
+.panel{margin-top:18px;background:#fff;border:4px solid var(--ink);border-radius:16px;overflow:hidden;scroll-margin-top:8px}
+.sign{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px 16px;border-bottom:4px solid var(--ink);color:#fff;
+  background:radial-gradient(rgba(255,255,255,.22) 1.4px,transparent 1.9px) 0 0/9px 9px,var(--tc)}
+.sign .mid{display:flex;align-items:center;gap:12px;min-width:0}
+.sign .mid img{flex:none;width:60px;height:60px;border-radius:50%;border:3px solid var(--ink);background:#fff;object-fit:cover;object-position:top}
+.sign small{display:inline-block;padding:0 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;font-weight:900;letter-spacing:.08em}
+.sign h2{margin:4px 0 0;font-family:var(--pop);font-weight:400;font-size:clamp(22px,3vw,30px);line-height:1.2;color:#fff;
+  text-shadow:2px 0 0 var(--ink),-2px 0 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),0 4px 0 var(--ink)}
+.sign p{margin:4px 0 0;font-size:13.5px;font-weight:700}
+.nb{border:0;background:none;padding:6px 4px;color:#fff;font-size:12.5px;font-weight:700;line-height:1.3;text-align:left}
+.nb b{display:inline-block;margin-top:2px;padding:1px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-size:14px}
+.nb.next{text-align:right;justify-self:end}
+.nb:hover b{background:var(--yel)}
+.body{padding:18px}
+.body section{animation:pop .28s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
-.phead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.phead img{flex:none;width:60px;height:60px;border-radius:50%;border:var(--bd);background:color-mix(in srgb,var(--tc) 18%,#fff);object-fit:cover;object-position:top}
-.phead h2{margin:0;font-size:clamp(20px,2.6vw,26px);font-weight:900;line-height:1.25}
-.phead p{margin:2px 0 0;color:var(--muted);font-size:14px}
-.sub{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:20px 0 10px;font-size:17px;font-weight:900}
-.sub small{font-size:13px;font-weight:500;color:var(--muted)}
+.sub{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:22px 0 10px;font-family:var(--pop);font-weight:400;font-size:18px}
+.sub small{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:500;color:var(--muted)}
 .grid{display:grid;gap:10px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
 
-.row{position:relative;display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
-.row:hover{transform:translate(-1px,-2px);box-shadow:3px 4px 0 var(--ink);background:color-mix(in srgb,var(--c,var(--tc)) 10%,#fff)}
-.row .ic{flex:none;min-width:42px;height:42px;padding:0 6px;border-radius:12px;display:grid;place-items:center;text-align:center;font-size:22px;background:color-mix(in srgb,var(--c,var(--tc)) 20%,#fff)}
-.row .ic.txt{font-size:12px;font-weight:900;color:#fff;background:var(--c);line-height:1.15}
-.row .ic.wide{width:66px;height:46px}
+.row{display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;text-decoration:none;transition:transform .12s ease,background .12s ease}
+.row:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c,var(--tc)) 10%,#fff)}
+.row .ic{flex:none;min-width:42px;height:42px;padding:0 6px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:21px;background:color-mix(in srgb,var(--c,var(--tc)) 22%,#fff)}
+.row .ic.txt{border-radius:10px;font-size:12px;font-weight:900;color:#fff;background:var(--c);line-height:1.15}
+.row .ic.wide{width:66px;height:46px;border-radius:10px}
 .row .tx{min-width:0;font-weight:700;font-size:15px;line-height:1.35}
 .row .tx small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);line-height:1.4}
-.row .tg{display:table;margin-bottom:2px;padding:0 7px;border-radius:999px;background:var(--c,var(--tc));color:#fff;font-size:11px;font-weight:900;vertical-align:1px}
+.tg{display:table;margin-bottom:2px;padding:0 8px;border:1.5px solid var(--ink);border-radius:999px;background:var(--c,var(--tc));color:#fff;font-size:11px;font-weight:900}
 .clamp{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-
-.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:2px solid var(--ink);border-radius:14px;text-align:center;text-decoration:none;background:#fff;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
-.tile:hover{transform:translate(-1px,-3px) rotate(-1deg);box-shadow:3px 4px 0 var(--ink);background:color-mix(in srgb,var(--c,var(--tc)) 12%,#fff)}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:2px solid var(--ink);border-radius:12px;text-align:center;text-decoration:none;background:#fff;transition:transform .12s ease,background .12s ease}
+.tile:hover{transform:translateY(-3px) rotate(-1deg);background:color-mix(in srgb,var(--c,var(--tc)) 12%,#fff)}
 .tile .e{font-size:28px;line-height:1.2}
 .tile small{font-size:11px;font-weight:900;color:var(--c,var(--tc));letter-spacing:.06em}
 .tile b{font-size:14px;line-height:1.3}
 .tile .d{font-size:12px;color:var(--muted);line-height:1.4}
 
-/* 情資 */
+/* 情資：村公所的配給單 */
 .intel{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
-.dl{padding:16px;border:var(--bd);border-radius:var(--r);background:#fff3c9}
-.pill{display:inline-block;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12.5px;font-weight:700;margin:0 4px 4px 0}
-.pill.risk{background:var(--coral);color:#fff}
-.dl h3{margin:6px 0 4px;font-size:clamp(18px,2.2vw,22px);font-weight:900;line-height:1.3}
-.dl h3 span{display:inline-block;padding:0 8px;border-radius:8px;background:var(--ink);color:var(--sun);font-size:.72em;vertical-align:2px}
-.dl p{margin:0 0 12px;font-size:13.5px;color:#4a4f63}
+.notice{position:relative;padding:14px 18px 16px;border:3px solid var(--ink);border-radius:14px;background:radial-gradient(rgba(34,34,34,.07) 1px,transparent 1.5px) 0 0/7px 7px,#fff6cf}
+.notice .kind{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;padding-bottom:5px;border-bottom:2px dashed var(--ink);font-size:11.5px;font-weight:900;letter-spacing:.14em;color:#c2410c}
+.notice h3{margin:0 0 6px;font-family:var(--pop);font-weight:400;font-size:clamp(18px,2.2vw,22px);line-height:1.35}
+.notice h3 span{display:inline-block;padding:0 8px;border-radius:6px;background:var(--ink);color:var(--yel);font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:.7em;vertical-align:2px}
+.pill{display:inline-block;padding:1px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12.5px;font-weight:700;margin:0 4px 6px 0}
+.pill.risk{background:var(--red);color:#fff}
+.notice p{margin:0 0 12px;font-size:13.5px;color:#4a4f63}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
-.focus{padding:14px;border:var(--bd);border-radius:var(--r);background:#fff}
+.focus{padding:14px;border:3px solid var(--ink);border-radius:14px;background:#fff}
 .focus h3{margin:0 0 6px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}
-.live{width:9px;height:9px;border-radius:50%;background:var(--coral);animation:ping 1.8s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(238,79,56,.6)}70%,100%{box-shadow:0 0 0 9px rgba(238,79,56,0)}}
-.focus a,.focus .ph{display:block;padding:7px 8px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700;line-height:1.4}
-.focus a+a{border-top:1.5px dashed #d9dbe4}
-.focus a:hover{background:#fff3c9}
+.live{width:10px;height:10px;border-radius:50%;background:var(--red);border:1.5px solid var(--ink);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,77,61,.6)}70%,100%{box-shadow:0 0 0 9px rgba(255,77,61,0)}}
+.focus a,.focus .ph{display:block;padding:7px 8px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;line-height:1.4}
+.focus a+a{border-top:2px dotted #c9c9c9}
+.focus a:hover{background:#fff3b8}
 .focus small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
 .focus .ph{color:var(--muted);font-weight:500}
 .bd{display:inline-block;margin-left:4px;padding:0 5px;border-radius:4px;background:#ffe1dc;color:#c0321d;font-size:11px;font-weight:900}
 .bd.kev{background:#c0321d;color:#fff}
 
 /* 個案 */
-.seg{display:inline-flex;border:var(--bd);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.seg{display:inline-flex;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:12px}
 .seg button{border:0;background:#fff;padding:7px 16px;font-weight:900;font-size:14px}
-.seg button+button{border-left:var(--bd)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.case{display:flex;flex-direction:column;gap:4px;padding:12px;border:2px solid var(--ink);border-radius:14px;background:#fffaf0}
+.seg button+button{border-left:2.5px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--yel)}
+.case{display:flex;flex-direction:column;gap:4px;padding:12px;border:2px solid var(--ink);border-radius:12px;background:#fffaf0;text-decoration:none}
 .case .no{font-size:11.5px;font-weight:900;letter-spacing:.06em;color:#8a5a1c}
+.case .no .tg{display:inline-block;margin:0 6px 0 0}
 .case b{font-size:15px;line-height:1.4}
 .case small{font-size:12.5px;color:var(--muted);line-height:1.4}
 .case .acts{margin-top:auto;padding-top:6px;gap:8px}
-.news .sev{background:#e8590c}.news .sev.urgent{background:#c0321d}
+.sev{background:#e8590c}.sev.urgent{background:#c0321d}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
 .foot .note{flex:1 1 260px;margin:0;font-size:12px;color:var(--muted)}
-.next{display:flex;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:2px dashed #d9dbe4}
 
-/* ---------- 頁尾 ---------- */
-footer{max-width:1080px;margin:22px auto 0;padding:0 16px 28px;font-size:13.5px}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.about div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff}
-.about img{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:#dff3ff;object-fit:cover;object-position:top}
-.about div+div img{background:#fff1b8}
-.about b{display:block;font-size:15px}
-.about small{color:var(--muted)}
+/* ---------- 頁尾：資安村村規 ---------- */
+footer{max-width:1100px;margin:22px auto 0;padding:0 16px 28px;font-size:13.5px}
+.rules{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 18px;margin-bottom:16px;padding:14px 18px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.rules h3{grid-row:span 2;margin:0;padding:8px 12px;border:2.5px solid var(--ink);border-radius:10px;background:var(--grn);color:#fff;font-family:var(--pop);font-weight:400;font-size:19px;line-height:1.3;text-align:center}
+.rules ol{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;padding:3px 12px 3px 4px;border:2px solid var(--ink);border-radius:999px;background:#fffbe6;font-weight:700}
+.rules li::before{content:counter(r);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--ink);color:var(--yel);font-size:12px;font-weight:900}
+.rules p{margin:0;color:var(--muted);font-size:12.5px}
 .contact{text-align:center;color:var(--muted)}
 .contact a{color:var(--ink);font-weight:700}
-.fab{position:fixed;right:12px;bottom:12px;z-index:10;display:flex;align-items:center;gap:4px;padding:4px 12px 4px 4px;border:var(--bd);border-radius:999px;background:var(--sun);box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:13px;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease}
+.fab{position:fixed;right:12px;bottom:12px;z-index:10;display:flex;align-items:center;gap:4px;padding:6px 14px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yel);box-shadow:0 3px 0 var(--ink);font-weight:900;font-size:13px;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease}
 .fab.show{opacity:1;pointer-events:auto;transform:none}
-.fab img{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:cover;object-position:top}
 
-/* ---------- 手機 ---------- */
-@media (max-width:900px){
+/* ---------- 窄螢幕與手機 ---------- */
+@media (max-width:980px){
   .g5{grid-template-columns:repeat(3,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(2,1fr)}
-  .tab small{display:none}
+  .ch{display:none}
+  .top{width:76%}
+  .bubble{left:18%;width:64%;top:36%}
+  .hs b{font-size:11.5px;padding:1px 6px}
+  .hs .e{width:34px;height:34px;font-size:17px}
+  .sign{grid-template-columns:1fr 1fr;padding:12px}
+  .sign .mid{grid-column:1/-1;grid-row:1}
 }
-@media (max-width:700px){
-  .wrap{padding:10px 12px 0}
-  .stage{grid-template-columns:74px minmax(0,1fr) 108px;grid-template-areas:"title title title" "bubble bubble bubble" "a cta b";column-gap:8px;padding:12px 12px 0;border-radius:22px}
-  .deco{display:none}
-  .who.a img{height:148px}.who.b img{height:135px}
-  .tagline{margin-top:2px}
-  .bubble{min-height:72px;margin:10px 0 12px;padding:8px 12px 8px 10px;gap:10px;border-radius:16px}
-  .bubble::after{top:auto;bottom:-10px;margin:0}
-  .bubble.from-a::after{left:26px;transform:rotate(-45deg)}
-  .bubble.from-b::after{right:42px;transform:rotate(-45deg)}
-  .bubble .face{width:46px;height:46px}
+@media (max-width:760px){
+  .wrap{padding:8px 10px 0}
+  .dlbar{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+  .dl-ic{width:40px;height:40px;font-size:20px}
+  .dlbar .btn.dl{font-size:15px}
+  .stage{aspect-ratio:auto;display:flex;flex-direction:column;border-radius:14px;background:linear-gradient(180deg,var(--sky),#c9eeff)}
+  .top{position:static;transform:none;width:auto;padding:12px 8px 4px}
+  .tagline{margin-top:8px;font-size:12.5px;padding:2px 12px}
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+  .cta .btn{padding:6px 6px;font-size:12.5px}
+  .cta .btn:first-child{grid-column:1/-1}
+  .bubble{position:static;order:3;width:auto;margin:0;min-height:58px;padding:7px 12px 7px 8px;gap:10px;border:0;border-top:3px solid var(--ink);border-radius:0}
+  .bubble::after{display:none}
+  .bubble .face{width:42px;height:42px}
   .bubble .say{font-size:14px}
-  .cta{flex-direction:column;align-items:stretch;gap:8px;align-self:center;padding-bottom:10px}
-  .cta .btn{padding:8px 6px;font-size:13px}
-  .tabs{grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-  .tab{padding:7px 2px 6px;font-size:13px;border-radius:14px}
-  .tab .e{width:36px;height:36px;font-size:20px}
-  .panel{padding:14px 12px 16px;border-radius:20px}
-  .phead img{width:50px;height:50px}
+  .scene{position:relative;order:2;aspect-ratio:760/330}
+  .who{display:none}
+  .hs .e{width:26px;height:26px;font-size:14px;border-width:2px}
+  .hs b{font-size:10.5px;padding:0 4px;border-width:2px;border-radius:6px}
+  .panel{margin-top:12px;border-radius:14px}
+  .sign .mid img{width:50px;height:50px}
+  .body{padding:14px 12px 16px}
   .intel,.g3,.g2.stack{grid-template-columns:1fr}
   .acts .btn.wide{flex:1 1 100%}
-  .tile .d,.dl p{display:none!important}
+  .tile .d,.notice p{display:none!important}
   .seg button{padding:7px 9px;font-size:13px}
-  .dl h3{margin-bottom:10px}
-  .about{grid-template-columns:1fr}
-  footer{padding-bottom:76px}   /* 讓頁尾的版本切換不被右下角「分類」浮動鈕蓋住 */
+  .rules{grid-template-columns:1fr}.rules h3{grid-row:auto}
+  footer{padding-bottom:70px}
 }
-@media (max-width:370px){.who.b img{height:118px}.stage{grid-template-columns:68px minmax(0,1fr) 94px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* 前往情資下載（Allan 指定：舞台加一顆按鈕，跳到下載區，不直接下載） */
 .dlflash{animation:dlflash 2.2s ease-out}
-@keyframes dlflash{0%,100%{box-shadow:none}20%,55%{box-shadow:0 0 0 5px rgba(255,190,40,.95),0 0 30px rgba(255,190,40,.6)}}
-/* ================= 經典漫畫風（蓋在上面的樣式） ================= */
-:root{--ink:#111;--muted:#3f3f3f;--paper:#fffdf3;--sun:#ffd400;--coral:#e8262d;--teal:#2f6fdc;--tc:#e8262d;--bd:3px solid #111;--sh:6px 6px 0 #111;--r:6px}
-body{background:radial-gradient(rgba(0,0,0,.085) 1px,transparent 1.5px) 0 0/7px 7px,var(--paper)}
-.stage{border-width:4px;border-radius:6px;box-shadow:9px 9px 0 #111;background:radial-gradient(circle at 50% 38%,#fffbe0 0 14%,#ffc21a 44%,#ff7a00 100%)}
-.stage>*:not(.lines):not(.sfx){position:relative;z-index:1}
-.lines{position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,255,255,.8) 0deg 1.3deg,transparent 1.3deg 4.4deg);-webkit-mask-image:radial-gradient(circle at 50% 38%,transparent 18%,#000 60%);mask-image:radial-gradient(circle at 50% 38%,transparent 18%,#000 60%)}
-.sfx{position:absolute;z-index:0;pointer-events:none;font:900 clamp(26px,3.2vw,44px)/1 "Noto Sans TC",sans-serif;letter-spacing:-.04em;text-shadow:3px 3px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111}
-.sfx.s1{left:3%;top:14px;color:#fff;transform:rotate(-12deg)}
-.sfx.s2{right:3%;top:16px;color:var(--coral);transform:rotate(10deg);text-shadow:3px 3px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111,6px 6px 0 #fff}
-.sfx.s3{right:22%;bottom:10px;font-size:clamp(18px,2vw,26px);color:#fff;transform:rotate(-6deg)}
-.who img{filter:drop-shadow(6px 6px 0 rgba(17,17,17,.85))}
-.mag{display:inline-block;margin-bottom:8px;padding:2px 12px;background:#111;color:var(--sun);font-weight:900;font-size:13px;letter-spacing:.12em;transform:skew(-10deg)}
-h1{font-family:"Bangers","Noto Sans TC",sans-serif;letter-spacing:.05em;color:#fff;text-shadow:3px 3px 0 #111,-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111,7px 7px 0 #111}
-h1 i{color:var(--coral)}
-h1 em{background:none;color:var(--sun)}
-.tagline{display:inline-block;margin-top:10px;padding:2px 12px;background:#fff;border:3px solid #111;box-shadow:3px 3px 0 #111;font-weight:900}
-.bubble{border-radius:28px;box-shadow:5px 5px 0 #111}
-.bubble .face{border-width:3px}
-.bubble .nm{color:var(--coral)}
-.btn{border-radius:8px;box-shadow:4px 4px 0 #111}
-.btn:hover{box-shadow:6px 7px 0 #111}
-.btn.sm{box-shadow:3px 3px 0 #111}
-/* 分類＝第N話 */
-.tabs{counter-reset:ep}
-.tab{counter-increment:ep;position:relative;border-radius:4px;box-shadow:4px 4px 0 #111;padding-top:22px}
-.tab::before{content:"第" counter(ep) "話";position:absolute;top:-2px;left:-2px;right:-2px;padding:1px 0;background:#111;color:var(--sun);font-size:11px;font-weight:900;letter-spacing:.1em}
-.tab .e{border:2px solid #111;border-radius:50%}
-.tab[aria-selected="true"]{background:radial-gradient(rgba(255,255,255,.3) 1.3px,transparent 1.8px) 0 0/8px 8px,var(--c)}
-.tab[aria-selected="true"]::before{background:var(--sun);color:#111}
-/* 內容分格 */
-.panel{border-width:4px;border-radius:4px;border-top-width:4px;box-shadow:9px 9px 0 #111;background:#fff}
-.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(-45deg,var(--tc) 0 10px,#111 10px 14px)}
-.phead{padding-top:6px}
-.phead img{border-width:3px;box-shadow:3px 3px 0 #111}
-.phead h2{display:inline-block;padding:0 12px;background:#111;color:#fff;transform:skew(-8deg);box-shadow:4px 4px 0 var(--tc)}
-.phead p{margin-top:6px;color:#333}
-.sub{padding-left:10px;border-left:6px solid #111}
-.row,.tile,.case{border-width:2.5px;border-radius:4px;box-shadow:3px 3px 0 #111}
-.row:hover,.tile:hover{box-shadow:6px 6px 0 #111}
-.row .ic,.row .ic.txt{border:2px solid #111;border-radius:4px}
-.dl{border-radius:4px;box-shadow:5px 5px 0 #111;background:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.5px) 0 0/6px 6px,#fff3b0}
-.dl h3 span{background:#111}
-.pill{border-radius:4px}
-.focus{border-radius:4px;box-shadow:5px 5px 0 #111}
-.focus a:hover{background:#ffe766}
-.seg{border-radius:4px;box-shadow:3px 3px 0 #111}
-.seg button[aria-pressed="true"]{background:#111;color:var(--sun)}
-.next{align-items:center;justify-content:space-between;border-top:3px solid #111}
-.next::before{content:"つづく…";font:900 22px/1 "Noto Sans TC",sans-serif;color:#111;transform:rotate(-4deg);text-shadow:2px 2px 0 var(--sun)}
-/* 頁尾、浮動鈕、今日 3 分鐘 */
-body #who .w-card{border:3px solid #111;border-radius:4px;box-shadow:6px 6px 0 #111;background:#fff}
-.contact a{color:var(--coral)}
-.fab{border-radius:8px;box-shadow:4px 4px 0 #111}
-body #dailyBar{border-bottom-color:#111}
-body #dailyBar .db-d,body #dailyBar .db-go{background:#111}
-body #daily{border:3px solid #111;border-radius:6px;box-shadow:8px 8px 0 #111}
-@media (max-width:700px){
-  .stage{box-shadow:6px 6px 0 #111}
-  .sfx{display:none}
-  .mag{font-size:11px;margin-bottom:4px}
-  .tab{padding-top:20px}
-  .tab::before{font-size:10px;letter-spacing:.02em}
-  .panel{box-shadow:6px 6px 0 #111}
-}
+@keyframes dlflash{0%,100%{box-shadow:none}20%,55%{box-shadow:0 0 0 5px rgba(255,210,58,.95),0 0 32px rgba(255,210,58,.65)}}
 </style>
 </head>
 <body>
 <div class="wrap">
+<!-- ================= 村公告欄（頁首情資列） ================= -->
+<section class="dlbar" aria-label="本月資安情資下載">
+  <div class="dl-l"><span class="dl-ic" aria-hidden="true">📢</span><div><b>資安村公告欄<em>VILLAGE NOTICE</em></b><small id="heroMeta">資安內外部情資蒐集紀錄・每日更新・留存作為 A.5.7 稽核佐證</small></div></div>
+  <a class="btn red dl" id="heroXlsx" href="#p-intel" target="_self">📥 前往本月情資下載</a>
+</section>
 
-<!-- ================= 舞台：Allan × 阿拉蕾 ================= -->
+<!-- ================= 扉頁：資安村 ================= -->
 <header class="stage">
-  <div class="lines" aria-hidden="true"></div>
-  <span class="sfx s1" aria-hidden="true">ドドドド</span>
-  <span class="sfx s2" aria-hidden="true">ドーン!!</span>
-  <span class="sfx s3" aria-hidden="true">キラーン</span>
-  <button class="who a" id="whoA" aria-label="聽 Allan 說"><img src="assets/img/allan-main.webp" alt="Allan Lo 顧問" width="560" height="1128"></button>
-  <div class="title">
-    <span class="mag">週刊 資安漫畫 · 每月更新</span>
-    <h1>ISMS<i>·</i>普拉斯<i>·</i><em>AllanLo</em></h1>
+  <div class="ch" aria-hidden="true"><b>第一話</b>歡迎光臨資安村</div>
+  <div class="top">
+    <h1><span class="y">ISMS</span><i>·</i>普拉斯<i>·</i><span class="r">AllanLo</span></h1>
     <p class="tagline">Allan 幫客戶整理及分享的資安知識庫</p>
+    <div class="cta">
+      <a class="btn red" id="heroThink" href="#">📚 ISMS智庫 月刊</a>
+      <a class="btn blue" href="https://allanlo.123hi.org/isms_island/" rel="noopener">🏝️ 逛資安島</a>
+      <a class="btn yel" href="https://iso.123hi.org/" target="_blank" rel="noopener">🚪 Allan's專案入口</a>
+    </div>
   </div>
+  <nav class="scene" id="scene" role="tablist" aria-label="資安村：八棟小屋＝八個分類">
+    <svg id="svg" viewBox="0 0 1000 620" aria-hidden="true"></svg>
+  </nav>
+  <button class="who a" id="whoA" aria-label="聽 Allan 說"><img src="assets/img/allan-main.webp" alt="Allan Lo 顧問" width="560" height="1128"></button>
+  <button class="who b" id="whoB" aria-label="聽阿拉蕾說"><img src="assets/img/arale-wave.webp" alt="AI 小助手 阿拉蕾" width="560" height="1006"></button>
   <div class="bubble from-a" id="bubble" aria-live="polite">
     <img class="face" id="bFace" src="assets/img/allan-smile.webp" alt="">
-    <div><span class="nm" id="bName">Allan</span><span class="say" id="bSay">大家好，我是 Allan！</span></div>
+    <div><span class="nm" id="bName">Allan</span><span class="say" id="bSay">歡迎光臨資安村！</span></div>
   </div>
-  <div class="cta">
-    <a class="btn sun" id="goIntel" href="#intel" target="_self">📥 前往情資下載</a>
-    <a class="btn hot wig" id="heroThink" href="#">📚 ISMS智庫 月刊</a>
-    <a class="btn sea" href="https://allanlo.123hi.org/isms_island/" rel="noopener">🏝️ 逛資安島</a>
-    <a class="btn sea" href="https://iso.123hi.org/" target="_blank" rel="noopener">🚪 Allan's專案入口</a>
-  </div>
-  <button class="who b" id="whoB" aria-label="聽阿拉蕾說"><img src="assets/img/arale-tablet.webp" alt="AI 小助手 阿拉蕾" width="700" height="875"></button>
 </header>
 
-<!-- ================= 八個分類 ================= -->
-<nav class="tabs" id="tabs" role="tablist" aria-label="網站分類"></nav>
-
+<!-- ================= 面板：每個分類是一「話」 ================= -->
 <main class="panel" id="panel">
+  <div class="sign">
+    <button class="nb prev" id="prevBtn"></button>
+    <div class="mid"><img id="sFace" src="assets/img/arale-wave.webp" alt=""><div><small id="sStn"></small><h2 id="sTitle"></h2><p id="sDesc"></p></div></div>
+    <button class="nb next" id="nextBtn"></button>
+  </div>
+  <div class="body">
   <section id="p-intel" role="tabpanel">
-    <div class="phead"></div>
     <div class="intel">
-      <div class="dl">
-        <span class="pill" id="monthLabel">🗓️ 每日更新</span><span class="pill risk" id="riskPill" hidden></span>
+      <div class="notice">
+        <div class="kind"><span>資安村 每月配給</span><span>MONTHLY INTEL</span></div>
         <h3>資安內外部情資蒐集紀錄 <span id="fileYear">每月 Excel</span></h3>
+        <span class="pill" id="monthLabel">🗓️ 每日更新</span><span class="pill risk" id="riskPill" hidden></span>
         <p>每日自動蒐集 TWCERT、NICS、iThome、TechNews 的漏洞與安全事件，並評估弱點處置期限；每月 Excel 下載留存，就是稽核佐證。</p>
         <div class="acts">
-          <a class="btn hot wide" id="btnXlsx" href="#">⬇️ 下載本月 Excel</a>
+          <a class="btn red wide" id="btnXlsx" href="#">⬇️ 下載本月 Excel</a>
           <a class="btn sm" id="btnOther" href="#" hidden></a>
-          <a class="btn sm sun" id="btnOpen" href="#">🔎 查詢與下載專區</a>
+          <a class="btn sm yel" id="btnOpen" href="#">🔎 查詢與下載專區</a>
           <a class="btn sm" href="https://allanloplus.github.io/intelligence/" rel="noopener">📊 情資戰情看板</a>
         </div>
       </div>
@@ -316,47 +301,42 @@ body #daily{border:3px solid #111;border-radius:6px;box-shadow:8px 8px 0 #111}
     <h3 class="sub">🎖️ 情資官養成之路 <small>下載只是第一步，四關從看懂到實戰</small></h3>
     <div class="grid g4" id="lvs"></div>
   </section>
-
-  <section id="p-courses" role="tabpanel" hidden><div class="phead"></div><div class="grid g3" id="courses"></div></section>
-
-  <section id="p-flows" role="tabpanel" hidden><div class="phead"></div><div class="grid g5" id="flows"></div></section>
-
-  <section id="p-park" role="tabpanel" hidden><div class="phead"></div><div class="grid g2 stack" id="park"></div></section>
-
+  <section id="p-courses" role="tabpanel" hidden><div class="grid g3" id="courses"></div></section>
+  <section id="p-flows" role="tabpanel" hidden><div class="grid g5" id="flows"></div></section>
+  <section id="p-park" role="tabpanel" hidden><div class="grid g2 stack" id="park"></div></section>
   <section id="p-cases" role="tabpanel" hidden>
-    <div class="phead"></div>
     <div class="seg" id="seg">
       <button aria-pressed="true" data-v="files">🗂️ 企業個案</button><button aria-pressed="false" data-v="news">📰 資安日報</button><button aria-pressed="false" data-v="aicase">🤖 AI 開發個案</button>
     </div>
     <div class="grid g3" id="files"></div>
-    <div class="grid g3 news" id="news" hidden></div>
+    <div class="grid g3" id="news" hidden></div>
     <div class="grid g3" id="aicase" hidden></div>
     <div class="foot">
-      <a class="btn sm sun" id="caseRoom" href="#">🔍 進入資安個案研究室 ↗</a>
+      <a class="btn sm yel" id="caseRoom" href="#">🔍 進入資安個案研究室 ↗</a>
       <a class="btn sm" id="newsAll" href="#">📰 看全部新聞個案 ↗</a>
       <p class="note">每案含動畫閱讀、討論互動、決策模擬與教學手冊（90 分鐘）。個案改編自公開資料，人物與公司名稱均為虛構，僅供教學討論。</p>
     </div>
   </section>
-
-  <section id="p-quiz" role="tabpanel" hidden><div class="phead"></div><div class="grid g2 stack" id="quiz"></div></section>
-
+  <section id="p-quiz" role="tabpanel" hidden><div class="grid g2 stack" id="quiz"></div></section>
   <section id="p-res" role="tabpanel" hidden>
-    <div class="phead"></div>
     <h3 class="sub" style="margin-top:0">📚 教學資源</h3>
     <div class="grid g4" id="resList"></div>
     <h3 class="sub">📡 外部情資來源</h3>
     <div class="grid g4" id="srcList"></div>
   </section>
-
-  <section id="p-arcade" role="tabpanel" hidden><div class="phead"></div><div class="grid g5" id="arcade"></div></section>
-
-  <div class="next"><button class="btn sm" id="nextBtn"></button></div>
+  <section id="p-arcade" role="tabpanel" hidden><div class="grid g5" id="arcade"></div></section>
+  </div>
 </main>
 </div>
 
 <div id="daily"></div>
 <script src="daily.js?v=20261208b"></script>
 <footer>
+  <div class="rules">
+    <h3>資安村<br>村規</h3>
+    <ol><li>密碼不借人</li><li>更新不拖延</li><li>可疑連結不點</li><li>重要資料要備份</li><li>出事馬上通報</li></ol>
+    <p>村長 Allan、AI 小幫手阿拉蕾與全體村民 敬啟</p>
+  </div>
   <div id="who"></div>
   <div class="contact">🌐 <a href="https://www.123hi.org/">www.123hi.org</a> · ✉️ <a href="mailto:isms@123hi.org">isms@123hi.org</a></div>
   <div id="verSwitch" data-current="manga"></div>
@@ -364,10 +344,10 @@ body #daily{border:3px solid #111;border-radius:6px;box-shadow:8px 8px 0 #111}
 <script src="versions.js"></script>
 <script src="who.js?v=20261219c"></script>
 
-<button class="fab" id="fab" aria-label="回到分類"><img src="assets/img/arale-cheer.webp" alt="">分類 ↑</button>
+<button class="fab" id="fab" aria-label="回到資安村">🏘️ 回資安村 ↑</button>
 
 <script>
-/* ================= 資料（各版首頁相同；新增資源時 home-*.html 也要一起改） ================= */
+/* ================= 資料（各版首頁相同；新增資源時每個 home-*.html 都要一起改） ================= */
 const INTEL = "https://allanloplus.github.io/intelligence/";
 const INTEL_PAGE = "資安情資/資安情資蒐集紀錄";
 
@@ -473,24 +453,24 @@ const SRC = [
   ["月報", "政府機關資安月報", "數位發展部資安署", "https://moda.gov.tw/ACS/press/report/670", "#4338ca"]
 ];
 
-/* 八個分類：c 主色、face/d 面板標題、talk 為舞台上的對話（[誰, 表情, 台詞]） */
+/* 資安村八棟圓頂小屋＝八個分類，由左到右沿著土路排列。house：小屋名稱；talk：[誰, 表情, 台詞] */
 const TABS = [
-  { id: "intel", e: "📡", t: "資安情資", s: "每月下載", c: "#ee4f38", face: "arale-wave", d: "客戶每月必下載，留存作為 ISO/IEC 27001:2022 A.5.7 威脅情資紀錄",
-    talk: [["a", "allan-point", "每月情資都整理好了，Excel 一鍵下載！"], ["b", "arale-thumb", "留存下來，就是 A.5.7 威脅情資的佐證 👍"], ["a", "allan-think", "遇到高風險漏洞，記得走 A.8.8 修補流程。"]] },
-  { id: "courses", e: "🎬", t: "課程動畫", s: "9 門課", c: "#2f6fe0", face: "arale-explain", d: "Allan 與阿拉蕾主演的完整線上課程與互動教材",
-    talk: [["b", "arale-explain", "阿拉蕾幫腔上課囉！九門課任你挑～"], ["a", "allan-smile", "27001、27701、42001、TISAX 都有完整動畫。"]] },
-  { id: "flows", e: "🗺️", t: "ISMS 流程", s: "A01–A15", c: "#0e9d97", face: "arale-mini", d: "15 個運作流程，一站一支動畫，看懂整個 ISMS",
-    talk: [["b", "arale-cheer", "跟我走完 A01 到 A15，一站一支動畫！"], ["a", "allan-point", "十五個流程串起來，就是整個 ISMS。"]] },
-  { id: "park", e: "🎡", t: "主題樂園", s: "ISMS 工作觀", c: "#2f9e44", face: "allan-laugh", d: "ISMS 工作觀：用動畫、地圖和遊戲，玩出對 ISMS 的整體感",
-    talk: [["a", "allan-laugh", "歡迎光臨 ISMS 主題樂園！"], ["b", "arale-wow", "有小鎮、有大富翁，邊玩邊懂 ISMS！"], ["a", "allan-point", "工作地圖多了系統體驗版，點一下就留紀錄。"]] },
-  { id: "cases", e: "🕵️", t: "個案研究", s: "一起辦案", c: "#a0612b", face: "allan-think", d: "真實事件改編的企業個案、新聞拆解的「資安日報」，以及 AI 開發個案（協作開發、安全檢測、情資蒐集自動化）",
-    talk: [["a", "allan-think", "每一則資安新聞，都是一堂管理課。"], ["b", "arale-confused", "如果是我們公司遇到，該怎麼辦？"], ["a", "allan-wink", "進研究室，一起辦案就知道！"], ["b", "arale-explain", "新上架：AI 開發系統的安全檢測個案！"]] },
-  { id: "quiz", e: "📝", t: "課後測驗", s: "4 份測驗", c: "#e8590c", face: "allan-point", d: "上完課了嗎？來檢查學習成果",
-    talk: [["a", "allan-point", "上完課了嗎？來挑戰一下！"], ["b", "arale-cheer", "答對就送你一個阿拉蕾的讚 💪"]] },
-  { id: "res", e: "📚", t: "教學資源", s: "網站與來源", c: "#5b54d6", face: "allan-smile", d: "教學網站、影音文章，以及常用的外部情資來源",
-    talk: [["a", "allan-smile", "教學網站、影音、文章都收在這裡。"], ["b", "arale-think", "外部情資來源也幫你列好了～"]] },
-  { id: "arcade", e: "🕹️", t: "AI 遊樂場", s: "下課時間", c: "#c2379b", face: "arale-laugh", d: "下課時間！Allan 用 AI 做的遊戲與小作品",
-    talk: [["b", "arale-laugh", "下課時間！來玩 Allan 用 AI 做的遊戲～"], ["a", "allan-oops", "有幾款偷偷藏了資安梗，別說是我講的。"]] }
+  { id: "intel", e: "📡", t: "資安情資", house: "情資瞭望塔", c: "#ff4d3d", face: "arale-wave", d: "客戶每月必下載，留存作為 ISO/IEC 27001:2022 A.5.7 威脅情資紀錄",
+    talk: [["a", "allan-point", "第一話！瞭望塔每天看外面的情資，整理好給大家。"], ["b", "arale-thumb", "每月 Excel 下載留存，就是 A.5.7 威脅情資的佐證 👍"], ["a", "allan-think", "看到高風險、KEV 的漏洞，記得排進修補期限喔。"]] },
+  { id: "courses", e: "🎬", t: "課程動畫", house: "動畫放映館", c: "#2f7de1", face: "arale-explain", d: "Allan 與阿拉蕾主演的完整線上課程與互動教材",
+    talk: [["b", "arale-explain", "放映館今天上映：27001、27701、42001、TISAX！"], ["a", "allan-smile", "還有資安學堂和稽核實戰，挑一部看吧。"]] },
+  { id: "flows", e: "🗺️", t: "ISMS 流程", house: "流程驛站", c: "#1aa596", face: "arale-mini", d: "15 個運作流程，一站一支動畫，看懂整個 ISMS",
+    talk: [["b", "arale-cheer", "驛站有 15 個月台，A01 到 A15，一站一支動畫！"], ["a", "allan-point", "十五個流程串起來，就是整個 ISMS。"]] },
+  { id: "park", e: "🎡", t: "主題樂園", house: "樂園遊戲屋", c: "#3fae4f", face: "allan-laugh", d: "ISMS 工作觀：用動畫、地圖和遊戲，玩出對 ISMS 的整體感",
+    talk: [["a", "allan-laugh", "遊戲屋裡有小鎮、大富翁、還有稽核員來了！"], ["b", "arale-wow", "邊玩邊懂 ISMS，一點都不無聊～"]] },
+  { id: "cases", e: "🕵️", t: "個案研究", house: "偵探事務所", c: "#b0682e", face: "allan-think", d: "真實事件改編的企業個案、新聞拆解的「資安日報」，以及 AI 開發個案（協作開發、安全檢測、情資蒐集自動化）",
+    talk: [["a", "allan-think", "偵探事務所開張：每則資安新聞，都是一堂管理課。"], ["b", "arale-confused", "如果是我們公司遇到，該怎麼辦？"], ["a", "allan-wink", "進事務所一起辦案就知道了。"]] },
+  { id: "quiz", e: "📝", t: "課後測驗", house: "測驗道場", c: "#f08c00", face: "allan-point", d: "上完課了嗎？來檢查學習成果",
+    talk: [["a", "allan-point", "上完課的村民，來道場過招一下！"], ["b", "arale-cheer", "答對就拿到阿拉蕾的讚 👍"]] },
+  { id: "res", e: "📚", t: "教學資源", house: "村立圖書館", c: "#6c5ce7", face: "allan-smile", d: "教學網站、影音文章，以及常用的外部情資來源",
+    talk: [["a", "allan-smile", "圖書館收好了教學網站、影音和文章。"], ["b", "arale-think", "外部情資來源也在這，要找什麼都方便～"]] },
+  { id: "arcade", e: "🕹️", t: "AI 遊樂場", house: "電玩小屋", c: "#e64980", face: "arale-laugh", d: "下課時間！Allan 用 AI 做的遊戲與小作品",
+    talk: [["b", "arale-laugh", "下課時間！電玩小屋裡都是 Allan 用 AI 做的遊戲～"], ["a", "allan-oops", "有幾款偷偷藏了資安梗喔。"]] }
 ];
 
 /* ================= 共用 ================= */
@@ -500,21 +480,132 @@ const siteUrl = p => /^(https?:|#)/.test(p) ? p : SITE + p.split("/").map(encode
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const row = (href, ic, t, d, c, icCls = "") => `<a class="row" ${c ? `style="--c:${c}"` : ""} href="${esc(href)}" rel="noopener"><span class="ic ${icCls}">${ic}</span><span class="tx">${t}${d ? `<small>${d}</small>` : ""}</span></a>`;
 
+/* ================= 資安村場景（SVG 座標 1000×620） ================= */
+const HS = TABS.map((t, i) => ({ x: 190 + i * 88.6, y: i % 2 ? 528 : 478 }));   /* 每棟小屋門口在土路上的位置，高低交錯 */
+const L = 'class="ln"';
+/* 白雲：先畫一層黑色外框（圓＋平底），再疊白色，外框只留在外緣——平底、圓頂、粗線，漫畫扉頁的雲 */
+function cloud(x, y, s, dur, delay) {
+  const parts = [[-40, 0, 22], [-12, -15, 29], [21, -8, 24], [45, 3, 16]];
+  const shape = (pad, fill) => parts.map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r + pad}" fill="${fill}"/>`).join("") + `<rect x="${-60 - pad}" y="${-2 - pad}" width="${122 + pad * 2}" height="${18 + pad * 2}" rx="${9 + pad}" fill="${fill}"/>`;
+  return `<g class="cloud" style="animation-duration:${dur}s;animation-delay:${delay}s"><g transform="translate(${x},${y}) scale(${s})">${shape(2.6, "#222")}${shape(0, "#fff")}<rect x="-58" y="8" width="118" height="8" rx="4" fill="#dcf1ff"/></g></g>`;
+}
+/* 紅土岩柱：平頂、直壁，幾條地層線，右側陰影 */
+function mesa(x, w, top, base, far) {
+  const f = far ? "#f6d9a6" : "#f0c27b", sh = far ? "#e8c286" : "#d9a35c", st = far ? "#e2b778" : "#c98c48";
+  const d = `M${x},${base} L${x + 6},${top + 14} Q${x + 9},${top} ${x + 24},${top} L${x + w - 18},${top} Q${x + w - 6},${top} ${x + w - 8},${top + 16} L${x + w},${base} Z`;
+  const h = base - top, lines = [0.3, 0.55, 0.78].map((k, i) => { const yy = top + h * k; return `<path d="M${x + 8 + i * 2},${yy} q${w * .2},-5 ${w * .45},0 t${w * .4},0" fill="none" stroke="${st}" stroke-width="2.5" stroke-linecap="round"/>`; }).join("");
+  return `<path d="${d}" fill="${f}"/>${lines}<path d="M${x + w * .72},${top} L${x + w - 18},${top} Q${x + w - 6},${top} ${x + w - 8},${top + 16} L${x + w},${base} L${x + w * .8},${base} Z" fill="${sh}" opacity=".7"/><path d="${d}" fill="none" ${L}/>`;
+}
+const tree = (x, y, r, c = "#5cc15a") => `<rect x="${x - 3}" y="${y - 4}" width="6" height="${r + 6}" fill="#a0612b" ${L} stroke-width="2"/><circle cx="${x}" cy="${y - r * .6}" r="${r}" fill="${c}" ${L}/><circle cx="${x - r * .35}" cy="${y - r}" r="${r * .3}" fill="#fff" opacity=".45"/>`;
+const pine = (x, y, h) => `<rect x="${x - 2.5}" y="${y - 4}" width="5" height="9" fill="#a0612b" ${L} stroke-width="2"/><path d="M${x},${y - h} L${x + h * .32},${y - 2} L${x - h * .32},${y - 2} Z" fill="#3e9e55" ${L}/>`;
+/* 圓頂小屋：彩色底座、白色圓頂、圓窗、拱門；屋頂配件四種輪流（天線、潛望管、碟形天線、小旗） */
+function house(i) {
+  const { x, y } = HS[i], c = TABS[i].c, v = i % 4;
+  const extra = [
+    `<line x1="0" y1="-57" x2="0" y2="-76" ${L}/><circle cx="0" cy="-79" r="5" fill="#ff4d3d" ${L} stroke-width="2"/>`,
+    `<path d="M-22,-40 V-64 H-10 V-56" fill="none" stroke="#222" stroke-width="7" stroke-linejoin="round"/><path d="M-22,-40 V-64 H-10 V-56" fill="none" stroke="#cfd6de" stroke-width="3" stroke-linejoin="round"/>`,
+    `<line x1="14" y1="-50" x2="22" y2="-64" ${L}/><path d="M12,-70 A12,12 0 0 0 34,-58 Z" fill="#e9eef3" ${L} stroke-width="2"/>`,
+    `<line x1="-4" y1="-56" x2="-4" y2="-84" ${L}/><path d="M-4,-84 L16,-78 L-4,-72 Z" fill="${c}" ${L} stroke-width="2"/>`
+  ][v];
+  return `<g transform="translate(${x},${y - 11}) scale(1.32)"><g class="house" id="h${i}">
+    <ellipse cx="0" cy="2" rx="36" ry="5" fill="rgba(0,0,0,.12)"/>${extra}
+    <path d="M-31,-24 A31,31 0 0 1 31,-24 Z" fill="#fffdf6"/><path d="M10,-53 A31,31 0 0 1 31,-24 L21,-24 A22,22 0 0 0 9,-47 Z" fill="rgba(0,0,0,.08)"/>
+    <path d="M-31,-24 A31,31 0 0 1 31,-24 Z" fill="none" ${L}/>
+    <path d="M-25,-36 A28,28 0 0 1 25,-36" fill="none" stroke="${c}" stroke-width="5"/>
+    <circle cx="-11" cy="-36" r="6.5" fill="#9bdcff" ${L} stroke-width="2"/><circle cx="-13" cy="-38" r="2" fill="#fff"/>
+    <rect x="-27" y="-26" width="54" height="26" rx="4" fill="${c}" ${L}/>
+    <path d="M-8,0 V-11 A8,8 0 0 1 8,-11 V0" fill="#fff4d6" ${L} stroke-width="2"/><circle cx="4" cy="-6" r="1.4" fill="#222"/>
+    <rect x="13" y="-20" width="9" height="9" rx="2" fill="#9bdcff" ${L} stroke-width="2"/>
+  </g></g>`;
+}
+/* 懸浮小車：蛋形車身、泡泡座艙、尾端噴氣口，沒有輪子 */
+const CAR = `<g id="car"><g id="carFlip"><ellipse cx="0" cy="12" rx="22" ry="4" fill="rgba(0,0,0,.18)"/><g class="carbody">
+  <path d="M-12,-15 A13.5,13.5 0 0 1 14,-15 Z" fill="#c8efff" ${L}/><path d="M-6,-21 A7,7 0 0 1 2,-24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M-26,-1 Q-27,-15 -12,-16 L15,-16 Q28,-14 28,-1 Q28,6 21,6 L-19,6 Q-27,6 -26,-1 Z" fill="#ffd23a" ${L}/>
+  <path d="M-20,-6 H20" stroke="#ff4d3d" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="-28" cy="-3" r="4" fill="#ff8a3d" ${L} stroke-width="2"/><circle cx="23" cy="-8" r="3" fill="#fff" ${L} stroke-width="1.5"/>
+</g></g><text class="puff" x="-70" y="-26">噗噗噗～</text></g>`;
+const PTERO = `<g class="ptero"><g transform="scale(1.7)"><path class="wing" d="M-4,0 L-34,-22 L-8,-6 Z" fill="#8fc9b6" ${L} stroke-width="2"/>
+  <ellipse cx="0" cy="0" rx="16" ry="5" fill="#8fc9b6" ${L} stroke-width="2"/><path d="M-14,-2 L-28,-6 L-14,2 Z" fill="#ffd23a" ${L} stroke-width="1.5"/><path d="M-10,-4 L-2,-14" ${L} stroke-width="2"/>
+  <path class="wing" d="M4,0 L26,-26 L10,-4 Z" fill="#a9dccb" ${L} stroke-width="2"/></g></g>`;
+
+/* 土路：經過八棟小屋門口的平滑曲線（Catmull-Rom 轉成貝茲） */
+const RP = [[-30, 520], ...HS.map(h => [h.x, h.y]), [1030, 505]];
+const roadD = RP.slice(0, -1).reduce((d, p1, i) => {
+  const p0 = RP[i - 1] || p1, p2 = RP[i + 1], p3 = RP[i + 2] || p2;
+  const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+  return d + ` C${c1.map(n => n.toFixed(1))} ${c2.map(n => n.toFixed(1))} ${p2}`;
+}, `M${RP[0]}`);
+
+$("#svg").innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec4ff"/><stop offset=".55" stop-color="#9edcff"/><stop offset="1" stop-color="#d9f3ff"/></linearGradient></defs>
+  <rect width="1000" height="620" fill="url(#sky)"/>
+  <g transform="translate(905,78)"><g stroke="#222" stroke-width="2.5" stroke-linecap="round">${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<line x1="${Math.cos(a) * 44}" y1="${Math.sin(a) * 44}" x2="${Math.cos(a) * 58}" y2="${Math.sin(a) * 58}"/>`; }).join("")}</g><circle r="36" fill="#ffe14d" ${L}/><circle cx="-11" cy="-11" r="9" fill="#fff" opacity=".6"/></g>
+  ${cloud(140, 118, 1, 120, -30)}${cloud(420, 64, .8, 150, -95)}${cloud(700, 150, 1.15, 135, -60)}${cloud(260, 230, .7, 170, -120)}
+  ${PTERO}
+  ${mesa(28, 96, 248, 440, true)}${mesa(880, 110, 214, 440, true)}${mesa(640, 70, 290, 440, true)}${mesa(300, 60, 318, 440, true)}
+  ${mesa(-20, 120, 196, 460)}${mesa(830, 130, 168, 460)}
+  <path d="M-10,430 C120,385 230,402 360,410 S600,380 720,400 S920,388 1010,408 V620 H-10 Z" fill="#a7e07f" ${L}/>
+  ${tree(250, 404, 13)}${tree(272, 408, 9, "#79cf5c")}${pine(560, 398, 34)}${pine(578, 402, 26)}${tree(760, 397, 12)}${pine(395, 408, 28)}
+  <path d="M-10,470 C140,440 300,455 500,452 S820,440 1010,455 V620 H-10 Z" fill="#8ed46b" ${L}/>
+  ${HS.map((_, i) => house(i)).join("")}
+  <path d="${roadD}" fill="none" stroke="#222" stroke-width="31" stroke-linecap="round"/><path id="road" d="${roadD}" fill="none" stroke="#f7e3b4" stroke-width="25" stroke-linecap="round"/>
+  <path d="${roadD}" fill="none" stroke="#e8cc8e" stroke-width="2" stroke-dasharray="2 22" stroke-linecap="round"/>
+  ${[[60, 590, 12], [130, 575, 9], [470, 600, 11], [650, 596, 8], [905, 588, 13], [980, 560, 9]].map(([a, b, r]) => `<path d="M${a - r},${b} a${r},${r * .8} 0 0 1 ${r * 2},0 Z" fill="#5cc15a" ${L} stroke-width="2"/>`).join("")}
+  ${[[110, 545], [348, 596], [608, 572], [868, 560]].map(([a, b]) => `<g transform="translate(${a},${b})">${[0, 72, 144, 216, 288].map(r => `<ellipse rx="3.4" ry="5.5" cy="-5" transform="rotate(${r})" fill="#fff" stroke="#222" stroke-width="1.3"/>`).join("")}<circle r="3" fill="#ffd23a" stroke="#222" stroke-width="1.3"/></g>`).join("")}
+  ${CAR}`;
+
+/* 小屋按鈕：疊在 SVG 上，位置依目前的 viewBox 換算成百分比（手機只看房子那一段） */
+const sceneEl = $("#scene"), svg = $("#svg");
+sceneEl.insertAdjacentHTML("beforeend", TABS.map((t, i) => `<button class="hs" role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="false" style="--c:${t.c}"><span class="e">${t.e}</span><b>${esc(t.t)}</b></button>`).join(""));
+const phone = matchMedia("(max-width:760px)");
+function layout() {
+  const vb = phone.matches ? [120, 290, 760, 330] : [0, 0, 1000, 620];
+  svg.setAttribute("viewBox", vb.join(" "));
+  const [vx, vy, vw, vh] = vb;
+  HS.forEach((h, i) => {
+    const b = $(`#t-${TABS[i].id}`).style;
+    b.left = (h.x - vx) / vw * 100 + "%"; b.top = (h.y - 172 - vy) / vh * 100 + "%";
+    b.height = 214 / vh * 100 + "%"; b.width = 86 / vw * 100 + "%";
+  });
+}
+layout(); phone.addEventListener("change", layout);
+
+/* 懸浮小車沿土路開到選到的小屋門口 */
+const road = $("#road"), RL = road.getTotalLength(), car = $("#car"), flip = $("#carFlip");
+const PARK_AT = 46;   /* 小車停在門口右邊一點，不擋住房子 */
+const at = HS.map(h => { let best = 0, bd = 1e9; for (let s = 0; s <= RL; s += 2) { const p = road.getPointAtLength(s), d = (p.x - h.x) ** 2 + (p.y - h.y) ** 2; if (d < bd) { bd = d; best = s; } } return Math.min(RL - 10, best + PARK_AT); });
+let carLen = at[0], carRaf, face = 1;
+function putCar(len) {
+  const p = road.getPointAtLength(len), q = road.getPointAtLength(Math.min(RL, len + 1));
+  car.setAttribute("transform", `translate(${p.x.toFixed(1)},${(p.y - 6).toFixed(1)})`);
+  flip.setAttribute("transform", `scale(${face},1)`);
+  return q;
+}
+function driveTo(i, now) {
+  cancelAnimationFrame(carRaf);
+  const from = carLen, to = at[i];
+  if (now || reduce || from === to) { carLen = to; putCar(to); return; }
+  face = to > from ? 1 : -1;
+  const dur = Math.min(1700, 380 + Math.abs(to - from) * 1.25), t0 = performance.now();
+  car.classList.add("moving");
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    carLen = from + (to - from) * e; putCar(carLen);
+    if (k < 1) carRaf = requestAnimationFrame(step); else car.classList.remove("moving");
+  })(t0);
+}
+
 /* ================= 面板內容 ================= */
 $("#lvs").innerHTML = LEVELS.map((l, i) => row(siteUrl(l.p), l.ic, `<span class="tg">Lv.${i + 1}</span>${esc(l.t)}`, "", l.c)).join("");
-
 $("#courses").innerHTML = COURSES.map(c => `<a class="row" href="${esc(siteUrl(c.p))}" rel="noopener"><span class="ic txt wide" style="background:${c.bg}">${c.big}</span><span class="tx">${esc(c.name)}<small>${esc(c.badge)}</small></span></a>`).join("");
-
 $("#flows").innerHTML = FLOWS.map(([f, ic], i) => {
   const no = String(i + 1).padStart(2, "0");
   return `<a class="tile" href="${esc(siteUrl(`課程動畫/isms運作流程課程解說/a${no}_${f}流程`))}" rel="noopener"><span class="e">${ic}</span><small>A${no}</small><b>${esc(f)}</b></a>`;
 }).join("");
-
 $("#park").innerHTML = PARK.map(a => row(siteUrl(a.p), a.ic, `<span class="tg">${esc(a.tag)}</span>${esc(a.t)}`, esc(a.d), a.c)).join("");
-
 $("#files").innerHTML = CASES.map(c => `<article class="case"><span class="no">CASE ${esc(c.id)} · ${esc(c.cat)}</span><b>${esc(c.t)}</b><small>改編自：${esc(c.o)}</small>
-  <div class="acts"><a class="btn sm sun" href="${CASE_URL}#${esc(c.id)}-read" rel="noopener">📖 開始閱讀</a><a class="btn sm" href="${CASE_URL}#${esc(c.id)}-discuss" rel="noopener">💬 討論互動</a></div></article>`).join("");
-$("#news").innerHTML = NEWS.map(n => `<a class="case" style="text-decoration:none" href="${NEWS_URL}cases/${esc(n.slug)}/" rel="noopener"><span class="no"><span class="tg sev ${n.sev === "緊急" ? "urgent" : ""}">${esc(n.sev)}</span>${esc(n.date.replace(/-/g, "/"))} · ${esc(n.src)}</span><b>${esc(n.t)}</b><small>${esc(n.d)}</small></a>`).join("");
+  <div class="acts"><a class="btn sm gold" href="${CASE_URL}#${esc(c.id)}-read" rel="noopener">📖 開始閱讀</a><a class="btn sm" href="${CASE_URL}#${esc(c.id)}-discuss" rel="noopener">💬 討論互動</a></div></article>`).join("");
+$("#news").innerHTML = NEWS.map(n => `<a class="case" href="${NEWS_URL}cases/${esc(n.slug)}/" rel="noopener"><span class="no"><span class="tg sev ${n.sev === "緊急" ? "urgent" : ""}">${esc(n.sev)}</span>${esc(n.date.replace(/-/g, "/"))} · ${esc(n.src)}</span><b>${esc(n.t)}</b><small>${esc(n.d)}</small></a>`).join("");
 $("#aicase").innerHTML = AICASE.map(a => row(siteUrl(a.p), a.ic, esc(a.t), esc(a.d))).join("");
 $("#heroThink").href = siteUrl(THINKTANK);
 $("#caseRoom").href = siteUrl("ai寫的個案/資安個案研究室");
@@ -524,7 +615,6 @@ $("#seg").addEventListener("click", e => {
   $("#seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
   ["files", "news", "aicase"].forEach(v => $("#" + v).hidden = b.dataset.v !== v);
 });
-
 $("#quiz").innerHTML = QUIZ.map(([t, p]) => { const [ic, ...rest] = t.split(" "); return row(siteUrl(p), ic, esc(rest.join(" ")), ""); }).join("");
 const lk = ([ic, t, d, u, c]) => row(siteUrl(u), esc(ic), esc(t), esc(d), c, "txt");
 $("#resList").innerHTML = RES.map(lk).join("");
@@ -536,9 +626,7 @@ $("#arcade").innerHTML = ARCADE.map(g => g.sub
   ? `<div class="tile" style="--c:${g.c};grid-column:1/-1"><span class="e">${g.ic}</span><b>${esc(g.t)}</b><span class="d clamp">${esc(g.d)}</span><span style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(138px,22%),1fr));gap:6px;width:100%;margin-top:6px">${serLinks(g)}</span></div>`
   : `<a class="tile" style="--c:${g.c}" href="${esc(g.u)}" rel="noopener"><span class="e">${g.ic}</span><b>${esc(g.t)}</b><span class="d clamp">${esc(g.d)}</span></a>`).join("");
 
-TABS.forEach(t => $(`#p-${t.id} .phead`).innerHTML = `<img src="assets/img/${t.face}.webp" alt=""><div><h2>${t.e} ${esc(t.t)}</h2><p>${esc(t.d)}</p></div>`);
-
-/* ================= 舞台對話：切換分類時，Allan 與阿拉蕾輪流介紹 ================= */
+/* ================= 對話：Allan 與阿拉蕾輪流介紹 ================= */
 const who = { a: ["Allan", $("#whoA")], b: ["阿拉蕾", $("#whoB")] };
 let talk = TABS[0].talk, ti = 0, typeTimer, loopTimer;
 function speak() {
@@ -551,51 +639,56 @@ function speak() {
   const say = $("#bSay");
   if (reduce) say.textContent = text;
   else { let n = 0; say.textContent = ""; (function step() { say.textContent = text.slice(0, ++n); if (n < text.length) typeTimer = setTimeout(step, 45); })(); }
-  loopTimer = setTimeout(speak, 4600);
+  loopTimer = setTimeout(speak, 4800);
 }
-/* 點角色：讓他／她說下一句 */
 Object.entries(who).forEach(([w, [, el]]) => el.addEventListener("click", () => {
   for (let k = 0; k < talk.length; k++) if (talk[(ti + k) % talk.length][0] === w) { ti += k; break; }
   speak();
 }));
+$("#bubble").addEventListener("click", speak);
 
-/* ================= 分類切換 ================= */
-const tabsEl = $("#tabs");
-tabsEl.innerHTML = TABS.map(t => `<button class="tab" role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="false" style="--c:${t.c}"><span class="e">${t.e}</span>${esc(t.t)}<small>${esc(t.s)}</small></button>`).join("");
+/* ================= 換一話 ================= */
+const N = TABS.length;
 let cur = -1;
+const NUM = ["一", "二", "三", "四", "五", "六", "七", "八"];
 function show(i, byUser) {
-  i = (i + TABS.length) % TABS.length;
-  const t = TABS[i]; cur = i;
+  i = (i + N) % N;
+  const t = TABS[i], prev = TABS[(i - 1 + N) % N], next = TABS[(i + 1) % N];
+  driveTo(i, cur < 0); cur = i;
   TABS.forEach((x, k) => {
     $(`#p-${x.id}`).hidden = k !== i;
     const b = $(`#t-${x.id}`); b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1;
+    $("#h" + k).classList.toggle("on", k === i);
   });
   $("#panel").style.setProperty("--tc", t.c);
-  const n = TABS[(i + 1) % TABS.length];
-  $("#nextBtn").textContent = `下一站：${n.e} ${n.t} →`;
+  $("#sFace").src = `assets/img/${t.face}.webp`;
+  $("#sStn").textContent = `第${NUM[i]}話・${t.house}`;
+  $("#sTitle").textContent = `${t.e} ${t.t}`; $("#sDesc").textContent = t.d;
+  $("#prevBtn").innerHTML = `◀ 上一話<br><b>${esc(prev.t)}</b>`;
+  $("#nextBtn").innerHTML = `下一話 ▶<br><b>${esc(next.t)}</b>`;
   talk = t.talk; ti = 0; speak();
   if (byUser) {
     history.replaceState(null, "", "#" + t.id);
-    /* 手機：分類列捲到畫面頂端，內容就在下方；桌機則只在分類列被捲出畫面時才捲回 */
-    const top = tabsEl.getBoundingClientRect().top;
-    if (top < 0 || (innerWidth <= 700 && top > 12)) tabsEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    const r = $("#panel").getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * .6) $("#panel").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
 }
-tabsEl.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) show(TABS.findIndex(t => "t-" + t.id === b.id), true); });
-tabsEl.addEventListener("keydown", e => {
-  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+sceneEl.addEventListener("click", e => { const b = e.target.closest(".hs"); if (b) show(TABS.findIndex(t => "t-" + t.id === b.id), true); });
+sceneEl.addEventListener("keydown", e => {
+  const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return;
   e.preventDefault(); show(cur + d, true); $(`#t-${TABS[cur].id}`).focus();
 });
+$("#prevBtn").addEventListener("click", () => show(cur - 1, true));
 $("#nextBtn").addEventListener("click", () => show(cur + 1, true));
 const fromHash = () => Math.max(0, TABS.findIndex(t => "#" + t.id === location.hash));
 addEventListener("hashchange", () => show(fromHash()));
 show(fromHash());
 
 const fab = $("#fab");
-new IntersectionObserver(([e]) => fab.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(tabsEl);
-fab.addEventListener("click", () => tabsEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
+new IntersectionObserver(([e]) => fab.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(sceneEl);
+fab.addEventListener("click", () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
 
-/* ================= 情資：每月下載與焦點（讀取情資蒐集紀錄網站，邏輯同 home-classic.html） ================= */
+/* ================= 情資：每月下載與焦點（讀取情資蒐集紀錄網站，邏輯同其他版首頁） ================= */
 const TODAY = (() => { const m = location.search.match(/[?&]today=(\d{4})-(\d{1,2})-(\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3], 23, 59) : new Date(); })();
 $("#btnXlsx").href = $("#btnOpen").href = siteUrl(INTEL_PAGE);   /* 讀不到資料時，按鈕都帶到查詢與下載專區 */
 
@@ -634,6 +727,7 @@ const ymd = s => { const m = String(s || "").match(/(\d{4})-(\d{1,2})-(\d{1,2})/
   $("#fileYear").textContent = `${main.year}年${main.month}月`;
   $("#btnXlsx").textContent = `⬇️ 下載 ${label(main)}`;
   bindDownload($("#btnXlsx"), INTEL + main.xlsx, main.xlsxName);
+  $("#heroXlsx").textContent = `📥 前往下載 ${main.year === TODAY.getFullYear() ? "" : main.year + " 年 "}${main.month} 月情資`;   /* 頁首情資列：跳到下載區 */
   const other = $("#btnOther");
   if (side) { other.textContent = `⬇️ ${label(side)}`; bindDownload(other, INTEL + side.xlsx, side.xlsxName); } else other.hidden = true;
 
@@ -644,20 +738,24 @@ const ymd = s => { const m = String(s || "").match(/(\d{4})-(\d{1,2})-(\d{1,2})/
   const last = items[0].d, high = items.filter(x => x.severity === "高").length, kev = items.filter(x => x.kev === "是").length;
   $("#focusTitle").textContent = isThisMonth ? "本月焦點情資" : `最新情資（${latest.year}年${latest.month}月）`;
   $("#monthLabel").textContent = `🗓️ ${latest.year}年${latest.month}月 · 已整理 ${items.length} 筆 · 最新 ${last.getMonth() + 1}/${last.getDate()}`;
+  $("#heroMeta").innerHTML = `${latest.year}年${latest.month}月已整理 <b class="n">${items.length}</b> 筆・最新 ${last.getMonth() + 1}/${last.getDate()}` + (high || kev ? `・<span class="rk">高風險 ${high}・KEV ${kev}</span>` : "") + `<br>每月下載留存，就是 A.5.7 威脅情資的稽核佐證`;
   if (high || kev) { $("#riskPill").hidden = false; $("#riskPill").textContent = `🚨 威脅程度高 ${high} 筆 · KEV ${kev} 筆`; }
-  TABS[0].talk[0][2] = `${latest.month} 月情資已整理 ${items.length} 筆，Excel 一鍵下載！`;
+  TABS[0].talk[0][2] = `第一話！瞭望塔整理好 ${latest.month} 月情資 ${items.length} 筆了。`;
   const link = (x, inner) => /^https?:\/\//i.test(x.url) ? `<a href="${esc(x.url)}" rel="noopener">${inner}</a>` : `<div class="ph">${inner}</div>`;
   const badge = x => (x.kev === "是" ? `<span class="bd kev">KEV</span>` : "") + (x.severity === "高" ? `<span class="bd">高</span>` : "");
   $("#focusList").innerHTML = items.slice(0, 3).map(x => link(x, `<small>${x.d.getMonth() + 1}/${x.d.getDate()} · ${esc(x.source)}${badge(x)}</small>${esc(x.title)}`)).join("");
 })();
 </script>
 <script>
-/* 「📥 前往情資下載」：打開資安情資分類並捲到下載區，下載區閃一下提示位置 */
-$("#goIntel").addEventListener("click", e => {
-  e.preventDefault(); show(0); history.replaceState(null, "", "#intel");
-  const d = document.querySelector("#p-intel .dl");
-  setTimeout(() => { d.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); d.classList.remove("dlflash"); void d.offsetWidth; d.classList.add("dlflash"); }, 60);
-});
+/* 公告欄的情資按鈕：不直接下載，打開「資安情資」並捲到下載區（Allan 指定），下載區閃一下提示位置 */
+(function () {
+  const a = document.getElementById("heroXlsx"); if (!a) return;
+  a.addEventListener("click", e => {
+    e.preventDefault(); show(0);
+    const t = document.querySelector("#p-intel .notice") || document.getElementById("panel");
+    setTimeout(() => { t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); t.classList.remove("dlflash"); void t.offsetWidth; t.classList.add("dlflash"); }, 60);
+  });
+})();
 </script>
 </body>
 </html>
