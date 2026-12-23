@@ -499,6 +499,7 @@ const COURSES = [
   { big: "資安<br>宣導", badge: "年度必修", name: "Allan 的年度資安宣導", p: "課程動畫/allan的年度資安宣導", img: "allan-laugh", bg: "linear-gradient(160deg,#15aabf,#1864ab)" },
   { big: "TISAX<br>EN", badge: "English", name: "ISA 2027 for TISAX — Requirements Explained", p: "課程動畫/tisax要求完整解說_英文版", img: "allan-smile", bg: "linear-gradient(160deg,#1864ab,#212529)" },
   { big: "資安法", badge: "事件通報", name: "資通安全法－資安事件通報", p: "課程動畫/資通安全法-資安事件通報", img: "allan-surprised", bg: "linear-gradient(160deg,#e03131,#862e9c)" },
+  { big: "防火牆", badge: "防火牆實戰互動課", name: "我和我的防火牆", p: "isms工作觀/我和我的防火牆", img: "allan-talk", bg: "linear-gradient(160deg,#e8590c,#7f1d1d)" },
   { big: "稽核<br>ISMS", badge: "稽核員來了", name: "稽核實戰・資安 ISMS", p: "isms工作觀/稽核員來了/稽核實戰_資安isms", img: "allan-point", bg: "linear-gradient(160deg,#1d4ed8,#0b7285)" },
   { big: "稽核<br>PIMS", badge: "稽核員來了", name: "稽核實戰・個資 PIMS", p: "isms工作觀/稽核員來了/稽核實戰_個資pims", img: "arale-explain", bg: "linear-gradient(160deg,#9c36b5,#862e9c)" },
   { big: "稽核<br>AIMS", badge: "稽核員來了", name: "稽核實戰・AI AIMS", p: "isms工作觀/稽核員來了/稽核實戰_aiaims", img: "arale-cheer", bg: "linear-gradient(160deg,#f76707,#e67700)" }
@@ -540,7 +541,7 @@ const TABS = [
   { id: "courses", e: "🎬", t: "課程動畫", poet: "陶淵明", title: "移居", scene: "hut", cv: "#6b4a33", c: "#8a5a2b", face: "arale-explain", seal: "學",
     cols: ["鄰曲時時來", "抗言談在昔", "奇文共欣賞", "疑義相與析"], full: "鄰曲時時來，抗言談在昔。奇文共欣賞，疑義相與析。",
     eye: "奇文共欣賞，疑義相與析：課程動畫，一起看、一起討論。", d: "Allan 與阿拉蕾主演的完整線上課程與互動教材",
-    talk: [["a", "allan-smile", "奇文共欣賞，疑義相與析：九門課程動畫，一起看、一起討論。"], ["b", "arale-explain", "27001、27701、42001、TISAX 都有，看不懂就來問我～"]] },
+    talk: [["a", "allan-smile", "奇文共欣賞，疑義相與析：十四門課程動畫，一起看、一起討論。"], ["b", "arale-explain", "27001、27701、42001、TISAX 都有，看不懂就來問我～"]] },
   { id: "flows", e: "🗺️", t: "ISMS 流程", poet: "王維", title: "終南別業", scene: "stream", cv: "#3f5e4f", c: "#4e7d62", face: "arale-mini", seal: "行",
     cols: ["興來每獨往", "勝事空自知", "行到水窮處", "坐看雲起時"], full: "興來每獨往，勝事空自知。行到水窮處，坐看雲起時。",
     eye: "行到水窮處，坐看雲起時：一個流程走完，下一輪 PDCA 又起。", d: "15 個運作流程，一站一支動畫，看懂整個 ISMS",
@@ -871,9 +872,9 @@ const ymd = s => { const m = String(s || "").match(/(\d{4})-(\d{1,2})-(\d{1,2})/
   const latest = months[0];
   const isThisMonth = latest.year === TODAY.getFullYear() && latest.month === TODAY.getMonth() + 1;
 
-  /* 主要下載＝客戶要留存的「完整月份」：每月 1–15 日是上個月，16 日起換成本月（累計中）；另一個月份放在旁邊 */
+  /* 主要下載＝客戶要留存的「完整月份」：每月 1–10 日是上個月，11 日起換成本月（累計中）；另一個月份放在旁邊 */
   const full = months.find(m => m.year * 12 + m.month - 1 < nowKey), prog = isThisMonth ? latest : null;
-  const main = (prog && (TODAY.getDate() > 15 || !full)) ? prog : (full || latest), side = main === prog ? full : prog;
+  const main = (prog && (TODAY.getDate() > 10 || !full)) ? prog : (full || latest), side = main === prog ? full : prog;
   const yr = m => m.year === TODAY.getFullYear() ? "" : `${m.year} 年 `;
   const label = m => m === prog ? `${yr(m)}${m.month} 月 Excel（本月累計中）` : `${yr(m)}${m.month} 月 Excel（完整月份）`;
   $("#fileYear").textContent = `${main.year}年${main.month}月`;

@@ -563,6 +563,7 @@ const COURSES = [
   { big: "資安<br>宣導", badge: "年度必修", name: "Allan 的年度資安宣導", p: "課程動畫/allan的年度資安宣導", img: "allan-laugh", bg: "linear-gradient(160deg,#15aabf,#1864ab)" },
   { big: "TISAX<br>EN", badge: "English", name: "ISA 2027 for TISAX — Requirements Explained", p: "課程動畫/tisax要求完整解說_英文版", img: "allan-smile", bg: "linear-gradient(160deg,#1864ab,#212529)" },
   { big: "資安法", badge: "事件通報", name: "資通安全法－資安事件通報", p: "課程動畫/資通安全法-資安事件通報", img: "allan-surprised", bg: "linear-gradient(160deg,#e03131,#862e9c)" },
+  { big: "防火牆", badge: "防火牆實戰互動課", name: "我和我的防火牆", p: "isms工作觀/我和我的防火牆", img: "allan-talk", bg: "linear-gradient(160deg,#e8590c,#7f1d1d)" },
   { big: "稽核<br>ISMS", badge: "稽核員來了", name: "稽核實戰・資安 ISMS", p: "isms工作觀/稽核員來了/稽核實戰_資安isms", img: "allan-point", bg: "linear-gradient(160deg,#1d4ed8,#0b7285)" },
   { big: "稽核<br>PIMS", badge: "稽核員來了", name: "稽核實戰・個資 PIMS", p: "isms工作觀/稽核員來了/稽核實戰_個資pims", img: "arale-explain", bg: "linear-gradient(160deg,#9c36b5,#862e9c)" },
   { big: "稽核<br>AIMS", badge: "稽核員來了", name: "稽核實戰・AI AIMS", p: "isms工作觀/稽核員來了/稽核實戰_aiaims", img: "arale-cheer", bg: "linear-gradient(160deg,#f76707,#e67700)" }
@@ -807,9 +808,9 @@ const ymd = s => { const m = String(s || "").match(/(\d{4})-(\d{1,2})-(\d{1,2})/
   const latest = months[0];
   const isThisMonth = latest.year === TODAY.getFullYear() && latest.month === TODAY.getMonth() + 1;
 
-  /* 主要下載＝客戶要留存的「完整月份」：每月 1–15 日是上個月，16 日起換成本月（累計中）；另一個月份放在旁邊 */
+  /* 主要下載＝客戶要留存的「完整月份」：每月 1–10 日是上個月，11 日起換成本月（累計中）；另一個月份放在旁邊 */
   const full = months.find(m => m.year * 12 + m.month - 1 < nowKey), prog = isThisMonth ? latest : null;
-  const main = (prog && (TODAY.getDate() > 15 || !full)) ? prog : (full || latest), side = main === prog ? full : prog;
+  const main = (prog && (TODAY.getDate() > 10 || !full)) ? prog : (full || latest), side = main === prog ? full : prog;
   const yr = m => m.year === TODAY.getFullYear() ? "" : `${m.year} 年 `;
   const label = m => m === prog ? `${yr(m)}${m.month} 月 Excel（本月累計中）` : `${yr(m)}${m.month} 月 Excel（完整月份）`;
   $("#fileYear").textContent = `${main.year}年${main.month}月`;
