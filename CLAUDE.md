@@ -56,5 +56,6 @@
 - 選單「Allan's Tools」底下的項目（Allan's AI Map、隨意畫流程圖、簽名工作坊、Allan Lo的今天和明天等）**不放進首頁與資安島**（Allan 指定）。
 - **知識庫連結一律用 123hi 網域**：各版首頁與兩座資安島的 `SITE` 都是 `https://www.123hi.org/`（Allan 指定，不再用 `sites.google.com/123hi.org/isms/`；兩者路徑相同，例如 `https://www.123hi.org/isms工作觀/isms大富翁遊戲`）。ISO27001、TISAX、ISO27701、系統化展示等是另外的 Google 網站，維持原網址。
 - 新增連結前，先抓 https://www.123hi.org/ 的選單比對實際網址。
+- 選單「ISMS工作觀／互動體驗-需要的技能」底下的實戰互動課（防火牆、Logs、主機、應用系統、安全區域…）**同時放進 `COURSES` 與 `PARK`**，兩座資安島也同時放「動畫影城」與「主題樂園」。新增課程時，各版文案裡的「N 門課」要跟著改；經典版樂園地圖的站點座標（`PARK` 的 x/y，三排蛇行）與道路路徑也要重排。Google Sites 選單搬動頁面會改網址，舊網址直接 404，記得比對既有連結。
 - 嵌入的 GitHub 作品可 clone `https://github.com/allanloplus/<repo>` 讀內容（預設分支多半是 `claude/...`，不是 `main`）。
 - 推送前確認：桌機／手機無橫向捲動、手機嵌入框（約 390×575）精簡卡片正常、站內連結都回應 200。
