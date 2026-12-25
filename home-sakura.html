@@ -431,6 +431,7 @@ const PARK = [
   { ic: "🖥️", t: "主機運作的安全", tag: "運作安全實戰互動課", d: "3D 維運中心：變更管理、容量與備援、惡意軟體與弱點、備份還原、日誌與校時", p: "isms工作觀/互動體驗-需要的技能/主機運作的安全", c: "#364fc7" },
   { ic: "🧩", t: "別讓應用系統掛了", tag: "應用程式安全互動課", d: "應用程式安全的標準要求、管理實作與稽核準備：八個闖關遊戲、六個情境演練", p: "isms工作觀/互動體驗-需要的技能/別讓應用系統掛了", c: "#a61e4d" },
   { ic: "🚪", t: "管好每個安全區域的門", tag: "實體安全實戰互動課", d: "3D 廠區、辦公室、機房與設備管理區：八個闖關遊戲、六個情境演練，學會實體安全", p: "isms工作觀/互動體驗-需要的技能/管好每個安全區域的門", c: "#5c7c0f" },
+  { ic: "🌪️", t: "AI 資安風暴實戰", tag: "AI 資安風險實戰學程", d: "一場 94 小時的事故、五門課：知、攻、護、守、治，從 AI 風險全景、紅隊藍隊實作到事故應變與 AI 治理", p: "isms工作觀/互動體驗-需要的技能/ai資安風暴實戰", c: "#5f3dc4" },
   { ic: "🔍", t: "稽核實戰・資安 ISMS", tag: "稽核員來了", d: "ISO 27001 現場稽核：你是受稽方，三位稽核員任你挑；12 個流程涵蓋條文 4～10 與附錄 A 93 項，當場判定結果並出報告", p: "isms工作觀/稽核員來了/稽核實戰_資安isms", c: "#1d4ed8" },
   { ic: "🔐", t: "稽核實戰・個資 PIMS", tag: "稽核員來了", d: "ISO 27701 現場稽核：你是受稽方，Allan 當稽核員、阿拉蕾幫腔；13 個流程面，當場判定結果並出報告", p: "isms工作觀/稽核員來了/稽核實戰_個資pims", c: "#9c36b5" },
   { ic: "🤖", t: "稽核實戰・AI AIMS", tag: "稽核員來了", d: "ISO 42001 第二階段稽核：帶稽核員走過會議室、研發部與機房；8 個流程涵蓋條文 4～10 與附錄 A 38 項", p: "isms工作觀/稽核員來了/稽核實戰_aiaims", c: "#f76707" }
@@ -496,6 +497,7 @@ const COURSES = [
   { big: "主機<br>安全", badge: "運作安全實戰互動課", name: "主機運作的安全", p: "isms工作觀/互動體驗-需要的技能/主機運作的安全", img: "allan-wink", bg: "linear-gradient(160deg,#4263eb,#1b1f4b)" },
   { big: "應用<br>系統", badge: "應用程式安全互動課", name: "別讓應用系統掛了", p: "isms工作觀/互動體驗-需要的技能/別讓應用系統掛了", img: "arale-surprised", bg: "linear-gradient(160deg,#d6336c,#5f1a37)" },
   { big: "安全<br>區域", badge: "實體安全實戰互動課", name: "管好每個安全區域的門", p: "isms工作觀/互動體驗-需要的技能/管好每個安全區域的門", img: "arale-explain", bg: "linear-gradient(160deg,#74b816,#2b5a1d)" },
+  { big: "AI<br>風暴", badge: "AI 資安風險實戰學程", name: "AI 資安風暴實戰", p: "isms工作觀/互動體驗-需要的技能/ai資安風暴實戰", img: "allan-surprised", bg: "linear-gradient(160deg,#7048e8,#1a1038)" },
   { big: "稽核<br>ISMS", badge: "稽核員來了", name: "稽核實戰・資安 ISMS", p: "isms工作觀/稽核員來了/稽核實戰_資安isms", img: "allan-point", bg: "linear-gradient(160deg,#1d4ed8,#0b7285)" },
   { big: "稽核<br>PIMS", badge: "稽核員來了", name: "稽核實戰・個資 PIMS", p: "isms工作觀/稽核員來了/稽核實戰_個資pims", img: "arale-explain", bg: "linear-gradient(160deg,#9c36b5,#862e9c)" },
   { big: "稽核<br>AIMS", badge: "稽核員來了", name: "稽核實戰・AI AIMS", p: "isms工作觀/稽核員來了/稽核實戰_aiaims", img: "arale-cheer", bg: "linear-gradient(160deg,#f76707,#e67700)" }
@@ -535,7 +537,7 @@ const TABS = [
     talk: [["a", "allan-point", "櫻花每年準時開，情資也每月準時整理好了。"], ["b", "arale-thumb", "下載留存，就是 A.5.7 威脅情資的佐證 🌸"], ["a", "allan-think", "遇到高風險漏洞，記得走 A.8.8 修補流程。"]] },
   { id: "courses", e: "🎬", t: "課程動畫", no: "其二", kigo: "花下講堂", seal: "學", x: 155, y: 267, len: 52, mx: 36, my: 13, c: "#5b6bbf", face: "arale-explain",
     poem: "花下聽講學　春風化雨時", d: "Allan 與阿拉蕾主演的完整線上課程與互動教材",
-    talk: [["b", "arale-explain", "在櫻花樹下上課，心情都變好了～十八門課任你挑！"], ["a", "allan-smile", "27001、27701、42001、TISAX 都有完整動畫。"]] },
+    talk: [["b", "arale-explain", "在櫻花樹下上課，心情都變好了～十九門課任你挑！"], ["a", "allan-smile", "27001、27701、42001、TISAX 都有完整動畫。"]] },
   { id: "flows", e: "🗺️", t: "ISMS 流程", no: "其三", kigo: "花徑", seal: "徑", x: 240, y: 316, len: 28, mx: 59, my: 18, c: "#3f8f6b", face: "arale-mini",
     poem: "十五道花徑　步步見全貌", d: "15 個運作流程，一站一支動畫，看懂整個 ISMS",
     talk: [["b", "arale-cheer", "A01 到 A15，像十五道花徑，一條一支動畫。"], ["a", "allan-point", "走完一圈，就看見整個 ISMS 的風景。"]] },
