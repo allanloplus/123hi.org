@@ -9,7 +9,9 @@
 - 原因：曾有多個對話各自推送到不同分支，Pages 來源在分支間切換，導致網站沒更新或變回舊版。
 
 ## 結構
-- `index.html`：首頁（Google Sites「整頁嵌入」用）。各區塊資料在底部 `<script>` 的陣列（PORTALS、COURSES、LEVELS、PARK、CASES、ARCADE、QUIZ、RES、SRC…）。
+- `index.html`：首頁（Google Sites「整頁嵌入」用）。各區塊資料在底部 `<script>` 的陣列（COURSES、LEVELS、FLOWS、PARK、CASES、NEWS、ARCADE、QUIZ、RES、SRC…）。
+  - 2026/12 改版為「稽核員的工作底稿 × 編輯刊物」風格（Allan 交由 Claude 全權設計）：紙色底、墨色字、唯一強調色是印章朱紅；標題用襯線體（Fraunces＋Noto Serif TC）、編號與條文用等寬字（IBM Plex Mono）；章節以 § 01–§ 09 編號。新增內容時維持這套語彙，不要加回漸層、彩色卡片或大量 emoji（只有「下課時間」保留 emoji）。
+  - `classic.html`：改版前的舊首頁，凍結保存供對照（頁尾有連結），**不需同步更新**；Allan 說不要了就可刪除。
 - `isms_island/`：Allan's 資安島（3D 資源島），資源清單在 `isms_island/data.js`；首頁新增資源時這裡也要補。
 - `medsigtw-island/`：米數資科客製版資安島。**`isms_island/data.js` 新增資源時，這裡也要同步加入**（人物改「米數顧問／AI小助手」，連到外部作品的名稱維持原樣，總部連米數官網）。
 - 資安島快取：兩座島的 `index.html`（`island.css?v=`、`app.js?v=`）與 `app.js`（`data.js?v=`、`scene.js?v=`）都帶版本號。**每次修改島的檔案，就把兩座島的版本號一起換成新值**（例如日期＋字母 `20261101b`），否則瀏覽器與 Google Sites 嵌入框會沿用舊的 data.js。
