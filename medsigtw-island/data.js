@@ -2,7 +2,7 @@
    內容複製自 isms_island/data.js：人物改為米數顧問／AI小助手，總部改連米數官網與資安業務信箱；
    連到外部頁面的資源名稱維持原樣。isms_island 新增資源時，這裡也要一起補上。 */
 
-export const SITE = "https://sites.google.com/123hi.org/isms/";
+export const SITE = "https://www.123hi.org/";
 /* 情資來源：每日自動蒐集的「資安內外部情資蒐集紀錄」（查詢與每月 Excel 下載），頁面嵌在知識庫網站 */
 const INTEL_PAGE = SITE + ["資安情資", "資安情資蒐集紀錄"].map(encodeURIComponent).join("/");
 const WARROOM = "https://allanloplus.github.io/intelligence/";
@@ -31,6 +31,7 @@ export const ISLANDS = [
     items: [
       { t: "米數官網", d: "米數資科官方網站", tag: "官網", u: HOME },
       { t: "ISMS 知識庫網站", d: "Google Sites 完整版", tag: "網站", u: SITE, std: ["27001", "27701", "42001", "TISAX", "CSMA"] },
+      { t: "Allan's ISMS智庫", d: "每月一期：本期宣導、內部 ISMS、外部法規、情資雷達與小遊戲", tag: "月刊", u: site("isms智庫"), std: ["27001"] },
       { t: "資安業務聯絡", d: "isms@medsigtw.com", tag: "Email", u: "mailto:isms@medsigtw.com" }
     ]
   },
@@ -73,6 +74,7 @@ export const ISLANDS = [
     iso: ["A.6.3 資安認知、教育及訓練", "7.3 認知"],
     cta: ["▶ 先看 3 分鐘快速了解 ISO27001", site("課程動畫/3分鐘快速了解iso27001")],
     items: [
+      { t: "資安學堂", d: "企業資安教育訓練平台：新進人員、年度宣導、專業課程，含線上簽到、課後測驗與完訓證明", tag: "訓練平台", u: site("資安學堂"), std: ["27001", "CSMA"] },
       { t: "ISO27001 完整線上互動教材", d: "條文與控制措施互動學習", tag: "互動教材", u: site("課程動畫/iso27001完整線上互動教材"), std: ["27001"] },
       { t: "ISO27701 完整線上課程", d: "隱私資訊管理系統", tag: "隱私管理", u: site("課程動畫/iso27701完整線上課程"), std: ["27701"] },
       { t: "ISO42001 完整線上課程", d: "AI 管理系統", tag: "AI 管理", u: site("課程動畫/iso42001完整線上課程"), std: ["42001"] },
@@ -81,7 +83,16 @@ export const ISLANDS = [
       { t: "3 分鐘快速了解 ISO27001", d: "第一次接觸 ISMS 從這裡開始", tag: "快速入門", u: site("課程動畫/3分鐘快速了解iso27001"), std: ["27001"] },
       { t: "用心智圖了解 ISO27001", d: "一張圖看懂條文架構", tag: "心智圖", u: site("課程動畫/用心智圖了解iso27001"), std: ["27001"] },
       { t: "Allan 的年度資安宣導", d: "全員資安教育訓練", tag: "年度必修", u: site("課程動畫/allan的年度資安宣導"), std: ["27001", "CSMA"] },
-      { t: "資通安全法－資安事件通報", d: "事件分級與通報時限", tag: "事件通報", u: site("課程動畫/資通安全法-資安事件通報"), std: ["CSMA"] }
+      { t: "資通安全法－資安事件通報", d: "事件分級與通報時限", tag: "事件通報", u: site("課程動畫/資通安全法-資安事件通報"), std: ["CSMA"] },
+      { t: "我和我的防火牆", d: "防火牆實戰互動課：3D 機房、八個闖關遊戲、六個情境演練與稽核發現，通過測驗可得證明書", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/我和我的防火牆"), std: ["27001"] },
+      { t: "Logs 要怎麼管", d: "3D 日誌流水線與時間同步動畫：ISO 27001 與資安法對日誌的要求、管理實作與稽核準備", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/logs要怎麼管"), std: ["27001", "CSMA"] },
+      { t: "主機運作的安全", d: "3D 維運中心：變更管理、容量與備援、惡意軟體與弱點、備份還原、日誌與校時", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/主機運作的安全"), std: ["27001"] },
+      { t: "別讓應用系統掛了", d: "應用程式安全的標準要求、管理實作與稽核準備：八個闖關遊戲、六個情境演練", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/別讓應用系統掛了"), std: ["27001"] },
+      { t: "管好每個安全區域的門", d: "3D 廠區、辦公室、機房與設備管理區：八個闖關遊戲、六個情境演練，學會實體安全", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/管好每個安全區域的門"), std: ["27001"] },
+      { t: "AI 資安風暴實戰", d: "一場 94 小時的事故、五門課：知、攻、護、守、治，從 AI 風險全景、紅隊藍隊實作到事故應變與 AI 治理", tag: "實戰學程", u: site("isms工作觀/互動體驗-需要的技能/ai資安風暴實戰"), std: ["27001", "42001"] },
+      { t: "稽核實戰・資安 ISMS", d: "ISO 27001 現場稽核：12 個流程、附錄 A 93 項，當場判定並出報告", tag: "稽核員來了", u: site("isms工作觀/稽核員來了/稽核實戰_資安isms"), std: ["27001"] },
+      { t: "稽核實戰・個資 PIMS", d: "ISO 27701 現場稽核：13 個流程面，當場判定並出報告", tag: "稽核員來了", u: site("isms工作觀/稽核員來了/稽核實戰_個資pims"), std: ["27701"] },
+      { t: "稽核實戰・AI AIMS", d: "ISO 42001 第二階段稽核：8 個流程、附錄 A 38 項", tag: "稽核員來了", u: site("isms工作觀/稽核員來了/稽核實戰_aiaims"), std: ["42001"] }
     ]
   },
   {
@@ -116,6 +127,16 @@ export const ISLANDS = [
         ["#002", "2026-10-91app-breach", "91APP 資料庫遭 AI 代理攻擊：一個未更新的內部工具，波及 1,329 個品牌", "今周刊 2026/10/30"],
         ["#001", "2026-10-php2shell", "AI 揪出潛藏十多年的 PHP 漏洞：PHP2Shell 與資安雙面刃", "非凡商業台 2026/10/29"]
       ].map(([no, slug, t, src]) => ({ t, d: `從新聞，看個案｜${src}`, tag: `新聞${no}`, u: `https://allanloplus.github.io/case_isnews/cases/${slug}/`, std: ["27001", "27701"] })))
+      .concat([{ t: "上集：AI 協作開發過程紀錄", d: "ISMS 顧問與 AI 小助理約 49 小時，把一張心智圖變成上線系統", tag: "AI 協作", u: site("ai寫的個案/ai協作開發系統個案"), std: ["27001", "42001"] }])
+      .concat([
+        ["下集：AI 開發系統之安全檢測（總覽）", "同一套系統從盤點、檢測到報告的完整案例", "總覽ai系統安全檢測個案"],
+        ["XBOM 對話教學", "XBOM 是什麼、怎麼做、能證明什麼", "xbom-對話教學"],
+        ["安全檢測對話教學", "源碼檢測、存取控制測試、滲透測試各自證明什麼", "安全檢測對話教學"],
+        ["解讀第三方檢測報告", "先看的五件事、逐節讀法與品質判斷", "解讀第三方檢測報告"],
+        ["延伸：安全檢測顧問輔導實務", "顧問如何帶客戶從接案做到移交", "延伸安全檢測顧問輔導實務"]
+      ].map(([t, d, p]) => ({ t, d, tag: "AI 檢測", u: site("ai寫的個案/ai開發系統之安全檢測個案/" + p), std: ["27001"] })))
+      .concat([{ t: "本個案的 PMS 系統", d: "以 ISMS 為基礎的專案安全管理系統", tag: "系統", u: "https://pms.medsigtw.com/", std: ["27001"] }])
+      .concat([{ t: "AI 開發個案：資安情資蒐集自動化", d: "會自我檢查的自動化：從一張表長成每日自動蒐集的情資網站", tag: "AI 開發", u: site("ai寫的個案/ai開發個案-資安情資蒐集自動化"), std: ["27001", "42001"] }])
   },
   {
     id: "park", t: "ISMS 主題樂園", en: "THEME PARK", ic: "🎡", c: "#2f9e44", row: 2, col: 1, kind: "park",
@@ -126,9 +147,20 @@ export const ISLANDS = [
     items: [
       { t: "ISMS 的一年", d: "每天、每月、每年的 ISMS 工作節奏", tag: "動畫", u: site("isms工作觀/isms工作的一年"), std: ["27001"] },
       { t: "ISMS 工作地圖", d: "時間、流程、工作類別三種視角", tag: "互動動畫", u: site("isms工作觀/isms工作地圖"), std: ["27001"] },
+      { t: "ISMS 工作地圖－系統體驗", d: "把程序書變成每天做得完的工作，點一下留紀錄", tag: "系統體驗", u: site("isms工作觀/isms工作地圖_系統體驗"), std: ["27001"] },
       { t: "ISMS 資安小鎮", d: "點建築，認識各部門的 ISMS 工作與稽核準備度", tag: "互動地圖", u: site("isms工作觀/isms資安小鎮"), std: ["27001"] },
       { t: "ISMS 大富翁", d: "擲骰子走完資安一年，年底外部稽核拿驗證", tag: "桌遊 1～4 人", u: site("isms工作觀/isms大富翁遊戲"), std: ["27001"] },
-      { t: "實體安全大冒險", d: "探索 16 個 A.7 實體安全控制項", tag: "自由探索", u: site("isms工作觀/實體安全大冒險"), std: ["27001"] }
+      { t: "實體安全視覺管理", d: "佈置圖、機櫃視圖、門禁與日常查檢，A.7 管理一眼看清楚", tag: "視覺化系統", u: site("isms工作觀/實體安全視覺管理"), std: ["27001"] },
+      { t: "實體安全大冒險", d: "探索 16 個 A.7 實體安全控制項", tag: "自由探索", u: site("isms工作觀/實體安全大冒險"), std: ["27001"] },
+      { t: "我和我的防火牆", d: "防火牆實戰互動課：3D 機房、八個闖關遊戲、六個情境演練與稽核發現，通過測驗可得證明書", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/我和我的防火牆"), std: ["27001"] },
+      { t: "Logs 要怎麼管", d: "3D 日誌流水線與時間同步動畫：ISO 27001 與資安法對日誌的要求、管理實作與稽核準備", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/logs要怎麼管"), std: ["27001", "CSMA"] },
+      { t: "主機運作的安全", d: "3D 維運中心：變更管理、容量與備援、惡意軟體與弱點、備份還原、日誌與校時", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/主機運作的安全"), std: ["27001"] },
+      { t: "別讓應用系統掛了", d: "應用程式安全的標準要求、管理實作與稽核準備：八個闖關遊戲、六個情境演練", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/別讓應用系統掛了"), std: ["27001"] },
+      { t: "管好每個安全區域的門", d: "3D 廠區、辦公室、機房與設備管理區：八個闖關遊戲、六個情境演練，學會實體安全", tag: "實戰互動", u: site("isms工作觀/互動體驗-需要的技能/管好每個安全區域的門"), std: ["27001"] },
+      { t: "AI 資安風暴實戰", d: "一場 94 小時的事故、五門課：知、攻、護、守、治，從 AI 風險全景、紅隊藍隊實作到事故應變與 AI 治理", tag: "實戰學程", u: site("isms工作觀/互動體驗-需要的技能/ai資安風暴實戰"), std: ["27001", "42001"] },
+      { t: "稽核實戰・資安 ISMS", d: "ISO 27001 現場稽核：12 個流程、附錄 A 93 項，當場判定並出報告", tag: "稽核員來了", u: site("isms工作觀/稽核員來了/稽核實戰_資安isms"), std: ["27001"] },
+      { t: "稽核實戰・個資 PIMS", d: "ISO 27701 現場稽核：13 個流程面，當場判定並出報告", tag: "稽核員來了", u: site("isms工作觀/稽核員來了/稽核實戰_個資pims"), std: ["27701"] },
+      { t: "稽核實戰・AI AIMS", d: "ISO 42001 第二階段稽核：8 個流程、附錄 A 38 項", tag: "稽核員來了", u: site("isms工作觀/稽核員來了/稽核實戰_aiaims"), std: ["42001"] }
     ]
   },
   {
@@ -175,8 +207,19 @@ export const ISLANDS = [
       { t: "資安大富翁－快樂遊台灣", d: "22 縣市環島，把韌性指數推到 100%", tag: "大富翁", u: "https://allanloplus.github.io/Monopoly/" },
       { t: "Allan 在哪裡？要吃甚麼？", d: "阿拉蕾從 373 道台灣美食幫你挑", tag: "美食", u: "https://allanloplus.github.io/What-to-eat/" },
       { t: "Allan 下南洋（光榮徽章版）", d: "馬來西亞駐外 878 天的人生紀念頁", tag: "南洋", u: "https://allanloplus.github.io/AllanWentToNayang/" },
-      { t: "Allan Lo 和你逛文化", d: "臺灣文化資產知性旅遊地圖", tag: "文化", u: "https://cultural.123hi.org/" },
-      { t: "影片導讀：嘉義與臺南車站", d: "Allan's 文化知識學習", tag: "導讀", u: "https://allanlo-g.github.io/Train_Station" }
+      { t: "Allan Lo 和你逛文化", d: "臺灣文化資產知性旅遊地圖", tag: "文化", u: "https://cultural.123hi.org/guide/" },
+      { t: "影片導讀：嘉義與臺南車站", d: "Allan's 文化知識學習", tag: "導讀", u: "https://allanlo-g.github.io/Train_Station/" },
+      { t: "Allan's 城市烏托邦", d: "把「陪伴」當成市政的想像城市", tag: "城市", u: "https://allanloplus.github.io/City_Vision/" },
+      { t: "Allan's Card：守護台灣的一年", d: "八張可以玩的節日賀卡，把資安藏在節日裡", tag: "賀卡", u: "https://allanloplus.github.io/Greeting_Cards/cards/" },
+      /* Allan's 幻想工廠是一個系列：「工廠活動」是主要入口，其餘是附屬遊戲 */
+      { t: "Allan's 幻想工廠：工廠活動", d: "系列主入口：3D 廠區與廠區活動", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/site.html" },
+      { t: "幻想工廠｜工廠生產線", d: "磁鐵工廠 9 大工段 3D 互動模擬", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/" },
+      { t: "幻想工廠｜AI 智慧工廠建構構想", d: "願景、架構、AI 代理人與 AI 時代資安架構", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/ai_factory.html" },
+      { t: "幻想工廠｜MES 建置藍圖", d: "ERP × 工段報工 × 生產履歷 × AI", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/mes_plan.html" },
+      { t: "幻想工廠｜機器手臂導入", d: "包裝工段六軸協作型手臂的試運行紀錄", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/robot_arm.html" },
+      { t: "幻想工廠｜排列自動化", d: "成型工段視覺定位與取放的專案完成報告", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/arrange_auto.html" },
+      { t: "幻想工廠｜拿督公祈福卡", d: "寫下祝福，產生一張馬來風光祈福卡", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/blessing.html" },
+      { t: "幻想工廠｜無人機夜空表演", d: "4,000 架無人機在工廠夜空排出感謝", tag: "工廠", u: "https://allanlo-g.github.io/Magnet_plant/drone_show.html" }
     ]
   }
 ];
@@ -222,7 +265,7 @@ export const YEAR_PLAN = [
   { t: "營運持續演練", d: "備份還原與營運持續演練（A.5.30、A.8.13），參考勒索軟體個案", isl: ["flow", "cases"] },
   { t: "社交工程演練", d: "釣魚郵件演練與宣導，複習年度資安宣導", isl: ["cinema", "quiz"] },
   { t: "權限審查", d: "帳號與存取權限審查、離職帳號清查（A.5.18、A.6.5）", isl: ["flow", "cases"] },
-  { t: "內部稽核", d: "依 9.2 執行內部稽核，先用 Auditor 測驗暖身", isl: ["quiz", "flow"] },
+  { t: "內部稽核", d: "依 9.2 執行內部稽核，先用稽核實戰與 Auditor 測驗暖身", isl: ["park", "quiz"] },
   { t: "管理審查", d: "矯正措施追蹤（10.2）與管理審查（9.3）", isl: ["hq", "library"] },
   { t: "外部稽核", d: "驗證／追查稽核：備妥紀錄與佐證，含每月情資紀錄", isl: ["intel", "park"] },
   { t: "年度檢討", d: "檢討成效、規劃明年。辛苦一年，下課囉！", isl: ["hq", "arcade"] }
